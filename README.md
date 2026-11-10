@@ -14,7 +14,7 @@
 **Dataset elegido:** 'GARBAGE CLASSIFICATION 3', en roboflow. 
 **Link:** https://universe.roboflow.com/material-identification/garbage-classification-3/dataset/2
 
-La solución a implementar buscará resolver la segmentación de objetos y clasificación de ellos en las categorías de residuos propuestas en el dataset, que son:
+La solución a implementar buscará resolver la detección de objetos y clasificación de ellos en las categorías que propone el dataset. Estas son:
 
 * Plástico.
 * Cartón.
