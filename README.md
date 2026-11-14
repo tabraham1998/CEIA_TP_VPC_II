@@ -105,14 +105,25 @@ El dataset **no se versiona** (pesa unos 254 MB): se baja con un script desde Ro
 **Pasos:**
 
 1. Creá una cuenta gratuita en [Roboflow](https://roboflow.com) y copiá tu clave de la API (*Settings → API Keys*).
-2. Con el entorno del paso 2 activado, definí la clave en tu terminal y corré el script desde la raíz del repo:
+2. Guardá la clave de **una** de estas dos formas:
+
+   - **Archivo `.env` (recomendado):** copiá la plantilla y completá la línea `ROBOFLOW_API_KEY=`.
+
+     ```bash
+     cp .env.example .env
+     # editá .env y pegá tu clave después del signo =
+     ```
+
+     El `.env` está en el `.gitignore`: **nunca se sube al repo**. Dejá en el repo solo `.env.example`, que no tiene ninguna clave.
+   - **Variable de entorno:** `export ROBOFLOW_API_KEY="<tu clave>"` en la terminal. Si está definida, tiene prioridad sobre el `.env`.
+
+3. Con el entorno del paso 2 activado, corré el script desde la raíz del repo:
 
    ```bash
-   export ROBOFLOW_API_KEY="<tu clave>"
    python src/download_dataset.py
    ```
 
-   La clave se lee solo de esa variable de entorno: no la escribas en el código, en un notebook ni en un archivo del repo.
+   Nunca escribas la clave en el código, en un notebook ni en un archivo versionado.
 
 El script deja el dataset en `data/raw/garbage-classification-3-v2/` y, al terminar, **verifica** que los conteos sean los originales. Es idempotente: si el dataset ya está completo, no descarga nada. Otras opciones:
 
