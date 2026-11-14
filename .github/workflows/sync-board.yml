@@ -1,0 +1,47 @@
+name: Sincronizar tablero
+
+# Deja el Status de los tickets del Project de acuerdo con el estado de los issues:
+# cerrado -> Hecho, abierto sin bloqueantes abiertos -> Lista, abierto con bloqueantes abiertos -> Bloqueada.
+# Necesita el secret PROJECT_TOKEN (ver docs/tablero.md). Sin el secret, avisa y termina sin error.
+
+on:
+  issues:
+    types: [closed, reopened]
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+  schedule:
+    # Marcar «Bloqueado por» en un issue no dispara eventos: este horario cubre ese caso.
+    - cron: "17 * * * *"
+
+concurrency:
+  group: sync-board
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    # Un PR cerrado sin mergear no cambia nada.
+    if: github.event_name != 'pull_request' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+    steps:
+      - name: Aviso si falta el token
+        if: ${{ env.PROJECT_TOKEN == '' }}
+        run: echo "::notice::PROJECT_TOKEN no está configurado. Se omite la sincronización (ver docs/tablero.md)."
+
+      - uses: actions/checkout@v4
+        if: ${{ env.PROJECT_TOKEN != '' }}
+
+      - uses: actions/setup-python@v5
+        if: ${{ env.PROJECT_TOKEN != '' }}
+        with:
+          python-version: "3.11"
+
+      # sync_board.py usa solo la biblioteca estándar: no hay nada que instalar.
+      - name: Sincronizar
+        if: ${{ env.PROJECT_TOKEN != '' }}
+        run: python src/sync_board.py --apply
