@@ -4,18 +4,23 @@ Este archivo es **obligatorio** para las cuatro personas del grupo y para cualqu
 
 Plazo: exposición y entrega el **7 de diciembre de 2026** (paper y repo hasta las 23:59). Contexto, alcance y tareas están en los issues del repo y en el [Project «cv2 TP reciclaje»](https://github.com/users/fecheromero/projects/3).
 
-> **Estado de la automatización.** Algunas piezas que este documento menciona se incorporan con tickets posteriores: las plantillas de issue, de PR y de bitácora (T1.5), el helper `log_run` y su esquema (T1.6), y los checks del CI y `make check` (T1.7). Hasta que existan, las reglas de este documento se cumplen a mano.
+> **Estado de la automatización.** Las plantillas de issue, de PR y de bitácora ya existen. Todavía faltan el helper `log_run` y su esquema (T1.6), y los checks del CI y `make check` (T1.7). Mientras no estén mergeados:
+> - No hay checks que esperar: antes de abrir el PR, verificá a mano la rama, el título, `Closes #N` y la plantilla completa.
+> - Los tickets que generan corridas dependen de T1.6, así que no deberías tener métricas para registrar antes de que exista el helper.
+>
+> La rama principal de este repo es `main`.
 
 ## 1. Estructura del repo
 
 | Carpeta | Qué va ahí |
 |---|---|
 | `src/` | Código reutilizable (entrenamiento, evaluación, benchmark, utilidades). |
+| `tests/` | Pruebas de lo que hay en `src/`. |
 | `notebooks/` | Exploración y análisis. Sin lógica que otro script necesite importar. |
 | `configs/` | Un YAML por experimento. Los hiperparámetros viven acá, no en el código. |
 | `data/` | Solo manifiestos livianos (`splits.json`). Las imágenes **nunca** van a git. |
 | `results/` | Un JSON por corrida y los snapshots por épica (ver sección 6). |
-| `docs/` | Backlog, bitácoras (`docs/bitacoras/epica-NN.md`) y notas técnicas. |
+| `docs/` | Cómo se usa el tablero (`tablero.md`), bitácoras (`docs/bitacoras/epica-NN.md`) y notas técnicas. El backlog vive en los issues, no acá. |
 | `paper/` | Fuentes LaTeX del informe y el `.bib`. |
 
 **No se versiona nunca:** imágenes del dataset, pesos (`*.pt`, `*.pth`), `runs/`, videos, claves o tokens.
@@ -52,7 +57,7 @@ Plazo: exposición y entrega el **7 de diciembre de 2026** (paper y repo hasta l
 
 ## 4. Iniciar un ticket
 
-1. Elegí un ticket en estado **Lista**, sin asignado, de la vista «Para tomar».
+1. Elegí un ticket de la columna **Lista** del tablero Kanban del Project, sin asignado (ver [`docs/tablero.md`](docs/tablero.md)).
 2. Leé su issue completo: alcance, criterio de aceptación y dependencias.
 3. Asignate el issue y pasalo a **En progreso**.
 4. Creá la rama desde `main` actualizado, con este nombre:
@@ -61,7 +66,11 @@ Plazo: exposición y entrega el **7 de diciembre de 2026** (paper y repo hasta l
    T<épica>.<n>-<slug-corto>      ejemplo: T1.3-resplit-estratificado
    ```
 
+   El *slug* va en minúsculas y con guiones, de 2 a 4 palabras.
+
 5. Si el alcance real difiere del issue, comentalo en el issue **antes** de seguir.
+
+**Ticket nuevo.** Si surge trabajo que no está en el backlog, primero se crea el issue con la plantilla «Ticket de trabajo» (`.github/ISSUE_TEMPLATE/ticket.md`) y se carga en el Project. Los pasos están en [`docs/tablero.md`](docs/tablero.md).
 
 ## 5. Terminar un ticket y crear el PR
 
@@ -73,9 +82,10 @@ Un ticket está terminado cuando se cumple el **criterio de aceptación del issu
 
 **Requisitos del PR (el CI los valida):**
 - **Rama:** `T<épica>.<n>-<slug>`.
-- **Título:** `T<épica>.<n>: <qué se hizo>` (ejemplo: `T1.3: Re-split estratificado del dataset`).
-- **Cuerpo:** completo según la plantilla del repo. Incluye `Closes #<N>` con el número del issue.
+- **Título:** `T<épica>.<n>: <qué se hizo>` (ejemplo: `T1.3: Re-split estratificado del dataset`). El título del *issue* usa «·» (`T1.3 · …`) y el del PR usa «:».
+- **Cuerpo:** completo según la plantilla del repo. Incluye `Closes #<N>` con el número del issue, en la primera línea.
 - **Un solo ticket por PR.** PR chicos: si el diff es difícil de revisar, se parte.
+- **PR apilados.** Si tu ticket necesita código de un PR que todavía no se mergeó, podés apilar: la rama sale de la del PR previo y tu PR apunta a esa rama como base. Indicalo al principio del cuerpo («Apilado sobre #N»). Cuando el PR base se mergea (en *squash*), cambiá la base de tu PR a `main` y rebaseá antes de mergear: `git rebase --onto main <rama-base> <tu-rama>`.
 - **Revisión:** no es obligatoria. Quien quiera una segunda opinión la pide en el PR. Antes de mergear, el autor se relee el diff completo.
 - **Merge:** lo hace el autor, en *squash* y con el CI en verde. El repo es privado en plan gratuito y GitHub no puede bloquear el merge: **un check en rojo se trata como bloqueante igual**. Un agente no mergea salvo que la persona se lo pida explícitamente.
 - **Antes de abrir el PR**, correr `make check` en local (reproduce los checks del CI).
@@ -97,7 +107,7 @@ Hay una bitácora por épica: `docs/bitacoras/epica-NN.md`, con la estructura de
 
 **Cuándo hay que escribirla (obligatorio):**
 
-Un **ticket con experimentos** es el que, en su PR, agrega o modifica archivos en `results/`. Es una regla objetiva: si hay una corrida registrada, hay entrada.
+Un **ticket con experimentos** es el que, en su PR, agrega o modifica archivos JSON en `results/` (`results/<épica>/*.json` o `results/snapshots/*.json`). Es una regla objetiva: si hay una corrida registrada, hay entrada. Los demás archivos de `results/`, como su README, no cuentan.
 
 | Momento | Qué se escribe |
 |---|---|
@@ -105,16 +115,17 @@ Un **ticket con experimentos** es el que, en su PR, agrega o modifica archivos e
 | **PR de un ticket sin experimentos** | Nada. Las decisiones, los problemas y los cambios de alcance se dejan como comentarios en el issue. |
 | **Último ticket de una épica** | El PR lleva la etiqueta `cierra-epica` y **compila la bitácora**: completa todas las secciones, consolidando las entradas de experimentos y los comentarios de los issues de la épica. |
 
-**Secciones de la bitácora de cierre:**
-1. Encabezado: épica, fechas y PRs.
-2. Backlog comprometido contra completado (tickets, SP, estado).
-3. Objetivos modificados: del catálogo O1 a O5 (O1 detectar, O2 segmentar, O3 comparar rendimiento, O4 demo en video, O5 reproducibilidad).
-4. Objetivos no modificados.
-5. Experimentos: una entrada por experimento, acumuladas durante la épica.
-6. Aspectos relevantes: decisiones con su justificación, problemas y su resolución, y desviaciones del plan. Concreto, no genérico. Se arma al cerrar, a partir de los comentarios de los issues.
-7. Métricas clave, con enlaces a los JSON de `results/`.
-8. Insumos para el paper: qué sección del informe alimenta cada resultado.
-9. Pendientes y arrastres.
+Un ticket es el **último de su épica** cuando, al mergearlo, no queda abierto ningún otro issue con la etiqueta de esa épica (sin contar los `opcional`).
+
+**Secciones de la bitácora de cierre**, en este orden, después del encabezado (épica, fechas y PRs):
+1. Backlog comprometido contra completado (tickets, SP, estado).
+2. Objetivos modificados: del catálogo O1 a O5 (O1 detectar, O2 segmentar, O3 comparar rendimiento, O4 demo en video, O5 reproducibilidad).
+3. Objetivos no modificados.
+4. Experimentos: una entrada por experimento, acumuladas durante la épica.
+5. Aspectos relevantes: decisiones con su justificación, problemas y su resolución, y desviaciones del plan. Concreto, no genérico. Se arma al cerrar, a partir de los comentarios de los issues.
+6. Métricas clave, con enlaces a los JSON de `results/`.
+7. Insumos para el paper: qué sección del informe alimenta cada resultado.
+8. Pendientes y arrastres.
 
 Una bitácora de cierre con secciones vacías o sin completar no es válida; el CI lo detecta.
 

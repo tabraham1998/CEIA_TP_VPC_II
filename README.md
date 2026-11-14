@@ -31,29 +31,32 @@ Las reglas de trabajo del equipo (tickets, ramas, PR, bitácoras y registro de m
 
 ```text
 .
+├── .github/           Plantillas de issue y de PR
 ├── AGENTS.md          Lineamientos de trabajo (obligatorios)
 ├── CLAUDE.md          Apunta a AGENTS.md para Claude Code
 ├── README.md          Este archivo
 ├── requirements.txt   Dependencias con versiones fijadas
 ├── TP_VPC_II.ipynb    Notebook de la prueba de concepto (EDA inicial)
 ├── src/               Código reutilizable
+├── tests/             Pruebas de lo que hay en src/
 ├── notebooks/         Exploración y análisis
 ├── configs/           Configuración de los experimentos
 ├── data/              Manifiestos livianos
+│   └── raw/           (local, NO versionado) dataset descargado
 ├── results/           Métricas de las corridas
 ├── docs/              Backlog, bitácoras y notas
-├── paper/             Fuentes del informe
-└── dataset/           (local, NO versionado) imágenes del dataset
+└── paper/             Fuentes del informe
 ```
 
 | Carpeta | Qué va ahí |
 |---|---|
 | `src/` | Código reutilizable: entrenamiento, evaluación, benchmark y utilidades. Todo lo que otro script necesite importar. |
+| `tests/` | Pruebas de lo que hay en `src/`. Se corren con `python -m unittest discover -s tests -v`. |
 | `notebooks/` | Exploración y análisis. Sin lógica que otro script necesite importar. |
 | `configs/` | Un archivo YAML por experimento, con sus hiperparámetros. Los hiperparámetros viven acá y no en el código. |
 | `data/` | Solo manifiestos livianos, por ejemplo la lista de imágenes de cada partición. Las imágenes no se versionan. |
 | `results/` | Un JSON por corrida de entrenamiento o evaluación, y los resúmenes por épica. De acá salen las tablas del informe. |
-| `docs/` | Backlog, bitácoras de cada épica y notas técnicas. |
+| `docs/` | Cómo se usa el tablero (`tablero.md`), bitácoras de cada épica (`bitacoras/`, con su plantilla) y notas técnicas. |
 | `paper/` | Fuentes LaTeX del informe y la bibliografía. |
 
 **Qué nunca se sube al repo:** imágenes del dataset, pesos entrenados (`*.pt`), la carpeta `runs/`, videos y claves de API. El `.gitignore` ya los excluye.
@@ -94,17 +97,39 @@ En una Mac con Apple Silicon, `mps` tiene que decir `True`. En otras máquinas d
 
 ### 4. Obtener el dataset
 
-El dataset **no se versiona** (pesa unos 254 MB). Se descarga desde el enlace de Roboflow de más arriba, en formato **YOLO11**, y se deja en `dataset/YOLO V11/`, con esta forma:
+El dataset **no se versiona** (pesa unos 254 MB): se baja con un script desde Roboflow.
 
-```text
-dataset/YOLO V11/
-├── data.yaml
-├── train/{images,labels}
-├── valid/{images,labels}
-└── test/{images,labels}
+- **Dataset:** [Garbage Classification 3](https://universe.roboflow.com/material-identification/garbage-classification-3/dataset/2), versión 2, formato YOLO11.
+- **Licencia:** CC BY 4.0.
+- **Qué trae:** 10.464 imágenes de 416×416 con etiquetas de *bounding boxes* para 6 clases (BIODEGRADABLE, CARDBOARD, GLASS, METAL, PAPER, PLASTIC), repartidas en train (7324), valid (2098) y test (1042).
+
+**Pasos:**
+
+1. Creá una cuenta gratuita en [Roboflow](https://roboflow.com) y copiá tu clave de la API (*Settings → API Keys*).
+2. Con el entorno del paso 2 activado, definí la clave en tu terminal y corré el script desde la raíz del repo:
+
+   ```bash
+   export ROBOFLOW_API_KEY="<tu clave>"
+   python src/download_dataset.py
+   ```
+
+   La clave se lee solo de esa variable de entorno: no la escribas en el código, en un notebook ni en un archivo del repo.
+
+El script deja el dataset en `data/raw/garbage-classification-3-v2/` y, al terminar, **verifica** que los conteos sean los originales. Es idempotente: si el dataset ya está completo, no descarga nada. Otras opciones:
+
+| Comando | Qué hace |
+|---|---|
+| `python src/download_dataset.py --verify-only` | Solo verifica la carpeta, sin descargar ni pedir la clave. |
+| `python src/download_dataset.py --force` | Vuelve a descargar. Reemplaza la carpeta solo si la descarga nueva verifica. |
+| `python src/download_dataset.py --dest <carpeta>` | Usa otra carpeta de destino. |
+
+Si ya tenías el dataset descargado a mano, movelo a la ubicación del script y verificalo, sin necesidad de volver a bajarlo:
+
+```bash
+mkdir -p data/raw
+mv "dataset/YOLO V11" data/raw/garbage-classification-3-v2
+python src/download_dataset.py --verify-only
 ```
-
-La descarga automática con un script está planificada en el ticket T1.2; cuando exista, reemplaza este paso manual.
 
 ### 5. Abrir el notebook de la prueba de concepto
 
@@ -112,7 +137,7 @@ La descarga automática con un script está planificada en el ticket T1.2; cuand
 jupyter lab
 ```
 
-Abrí `TP_VPC_II.ipynb` y ejecutalo de arriba abajo. El notebook lee el dataset desde `dataset/YOLO V11/`, así que ese paso tiene que estar hecho antes.
+Abrí `TP_VPC_II.ipynb` y ejecutalo de arriba abajo. El notebook lee el dataset desde `data/raw/garbage-classification-3-v2/`, así que el paso 4 tiene que estar hecho antes.
 
 ## Nota sobre el dataset
 
