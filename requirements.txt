@@ -1,0 +1,24 @@
+# Dependencias directas del proyecto, con versión exacta para que el entorno sea idéntico en todas las máquinas.
+# Probado con Python 3.11 nativo en macOS arm64 (Apple Silicon). Ver README, sección "Cómo correrlo".
+# No cambiar versiones sin un ticket: una nueva dependencia se agrega con su versión exacta en el PR que la necesita.
+
+# Deep learning y visión por computadora
+torch==2.15.0
+torchvision==0.29.2
+ultralytics==8.4.213
+opencv-python==5.0.0.93
+
+# Dataset
+roboflow==1.7.3
+
+# Datos, análisis y visualización
+numpy==2.4.6
+pandas==3.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+pillow==13.0.0
+PyYAML==6.0.3
+
+# Notebooks
+jupyterlab==4.6.6
+ipykernel==7.4.0

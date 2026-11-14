@@ -22,3 +22,98 @@ La solución a implementar buscará resolver la detección de objetos y clasific
 * Vidrio.
 * Papel.
 * Biodegradable.
+
+## Cómo trabajamos
+
+Las reglas de trabajo del equipo (tickets, ramas, PR, bitácoras y registro de métricas) están en [`AGENTS.md`](AGENTS.md). **Son obligatorias** para las personas del grupo y para los agentes que trabajen en el repo. Las tareas están en los issues y en el [Project «cv2 TP reciclaje»](https://github.com/users/fecheromero/projects/3).
+
+## Estructura del repo
+
+```text
+.
+├── AGENTS.md          Lineamientos de trabajo (obligatorios)
+├── CLAUDE.md          Apunta a AGENTS.md para Claude Code
+├── README.md          Este archivo
+├── requirements.txt   Dependencias con versiones fijadas
+├── TP_VPC_II.ipynb    Notebook de la prueba de concepto (EDA inicial)
+├── src/               Código reutilizable
+├── notebooks/         Exploración y análisis
+├── configs/           Configuración de los experimentos
+├── data/              Manifiestos livianos
+├── results/           Métricas de las corridas
+├── docs/              Backlog, bitácoras y notas
+├── paper/             Fuentes del informe
+└── dataset/           (local, NO versionado) imágenes del dataset
+```
+
+| Carpeta | Qué va ahí |
+|---|---|
+| `src/` | Código reutilizable: entrenamiento, evaluación, benchmark y utilidades. Todo lo que otro script necesite importar. |
+| `notebooks/` | Exploración y análisis. Sin lógica que otro script necesite importar. |
+| `configs/` | Un archivo YAML por experimento, con sus hiperparámetros. Los hiperparámetros viven acá y no en el código. |
+| `data/` | Solo manifiestos livianos, por ejemplo la lista de imágenes de cada partición. Las imágenes no se versionan. |
+| `results/` | Un JSON por corrida de entrenamiento o evaluación, y los resúmenes por épica. De acá salen las tablas del informe. |
+| `docs/` | Backlog, bitácoras de cada épica y notas técnicas. |
+| `paper/` | Fuentes LaTeX del informe y la bibliografía. |
+
+**Qué nunca se sube al repo:** imágenes del dataset, pesos entrenados (`*.pt`), la carpeta `runs/`, videos y claves de API. El `.gitignore` ya los excluye.
+
+## Cómo correrlo
+
+### 1. Requisitos
+
+- **Python 3.11.**
+- **Mac con Apple Silicon: usá un Python nativo (arm64).** Verificalo con:
+
+  ```bash
+  python3.11 -c "import platform; print(platform.machine())"
+  ```
+
+  Tiene que imprimir `arm64`. Si imprime `x86_64`, ese Python corre bajo Rosetta: pip instala una versión vieja de PyTorch que no funciona con las versiones fijadas acá, y además no se puede usar la GPU de la Mac. Instalá Python 3.11 nativo (por ejemplo con Homebrew: `brew install python@3.11`) y usá su ruta completa, `/opt/homebrew/bin/python3.11`, para crear el entorno.
+
+### 2. Instalar las dependencias
+
+Desde la raíz del repo:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Las versiones de `requirements.txt` están fijadas (`==`) para que todos tengamos el mismo entorno. No las cambies sin un ticket. Si hace falta una dependencia nueva, se agrega con su versión exacta en el mismo PR que la necesita.
+
+### 3. Verificar la instalación
+
+```bash
+python -c "import torch, ultralytics; print('torch', torch.__version__, '| ultralytics', ultralytics.__version__, '| mps', torch.backends.mps.is_available())"
+```
+
+En una Mac con Apple Silicon, `mps` tiene que decir `True`. En otras máquinas dirá `False` y se entrena en CPU o con CUDA.
+
+### 4. Obtener el dataset
+
+El dataset **no se versiona** (pesa unos 254 MB). Se descarga desde el enlace de Roboflow de más arriba, en formato **YOLO11**, y se deja en `dataset/YOLO V11/`, con esta forma:
+
+```text
+dataset/YOLO V11/
+├── data.yaml
+├── train/{images,labels}
+├── valid/{images,labels}
+└── test/{images,labels}
+```
+
+La descarga automática con un script está planificada en el ticket T1.2; cuando exista, reemplaza este paso manual.
+
+### 5. Abrir el notebook de la prueba de concepto
+
+```bash
+jupyter lab
+```
+
+Abrí `TP_VPC_II.ipynb` y ejecutalo de arriba abajo. El notebook lee el dataset desde `dataset/YOLO V11/`, así que ese paso tiene que estar hecho antes.
+
+## Nota sobre el dataset
+
+Las etiquetas del dataset son **bounding boxes** (detección). No trae máscaras de segmentación, y la partición original agrupa las imágenes por categoría de origen, lo que deja algunas clases sin representación en validación y test. Ambos puntos se tratan en las próximas épicas del proyecto.
