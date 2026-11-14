@@ -1,0 +1,137 @@
+# Lineamientos de trabajo — TP Visión por Computadora II (Grupo 12)
+
+Este archivo es **obligatorio** para las cuatro personas del grupo y para cualquier agente que trabaje en el repo. Si una regla acá choca con una instrucción puntual, se frena y se consulta; no se salta.
+
+Plazo: exposición y entrega el **7 de diciembre de 2026** (paper y repo hasta las 23:59). Contexto, alcance y tareas están en los issues del repo y en el [Project «cv2 TP reciclaje»](https://github.com/users/fecheromero/projects/3).
+
+> **Estado de la automatización.** Algunas piezas que este documento menciona se incorporan con tickets posteriores: las plantillas de issue, de PR y de bitácora (T1.5), el helper `log_run` y su esquema (T1.6), y los checks del CI y `make check` (T1.7). Hasta que existan, las reglas de este documento se cumplen a mano.
+
+## 1. Estructura del repo
+
+| Carpeta | Qué va ahí |
+|---|---|
+| `src/` | Código reutilizable (entrenamiento, evaluación, benchmark, utilidades). |
+| `notebooks/` | Exploración y análisis. Sin lógica que otro script necesite importar. |
+| `configs/` | Un YAML por experimento. Los hiperparámetros viven acá, no en el código. |
+| `data/` | Solo manifiestos livianos (`splits.json`). Las imágenes **nunca** van a git. |
+| `results/` | Un JSON por corrida y los snapshots por épica (ver sección 6). |
+| `docs/` | Backlog, bitácoras (`docs/bitacoras/epica-NN.md`) y notas técnicas. |
+| `paper/` | Fuentes LaTeX del informe y el `.bib`. |
+
+**No se versiona nunca:** imágenes del dataset, pesos (`*.pt`, `*.pth`), `runs/`, videos, claves o tokens.
+
+## 2. Reglas generales
+
+1. **Todo trabajo tiene un ticket.** Si no hay issue, no se empieza. Si surge trabajo nuevo, primero se crea el issue (con SP, alcance y criterio de aceptación).
+2. **Ninguna tarea supera 5 SP.** Si una crece, se parte en dos issues antes de seguir.
+3. **Nadie hace push directo a `main`.** Todo entra por PR.
+4. **Nada se hace en secreto.** Los cambios de alcance, los bloqueos y las decisiones se comentan en el issue.
+5. **Semilla fija: 42** en todo lo que tenga aleatoriedad. El split, el entrenamiento y el muestreo deben ser reproducibles.
+6. **Idioma:** documentación, issues, commits y bitácoras en español. Identificadores del código en inglés.
+7. **Las cifras del informe salen de `results/`.** Ningún número se copia a mano.
+
+## 3. Estados del ticket en el Project
+
+`Bloqueada → Lista → En progreso → En revisión → Hecho`
+
+- **Bloqueada:** tiene alguna dependencia abierta (relación «Bloqueado por» del issue).
+- **Lista:** todas sus dependencias están cerradas y nadie la tomó.
+- Cada persona tiene como máximo **2 tickets en progreso** a la vez.
+
+**El backlog se actualiza en cada transición. Es obligatorio y es parte del trabajo, no un extra:**
+
+| Momento | Qué se hace | Quién |
+|---|---|---|
+| Tomar un ticket | Asignarse el issue, pasarlo a **En progreso** y crear la rama | Quien lo toma |
+| Abrir el PR | Pasarlo a **En revisión** | Autor del PR |
+| Aparece un bloqueo | Comentar en el issue, marcar «Bloqueado por» y pasarlo a **Bloqueada** | Quien lo detecta |
+| Cambia el alcance o los SP | Comentar el cambio en el issue antes de seguir. Si pasa de 5 SP, partirlo | Quien lo detecta |
+| Mergear el PR | Verificar que el issue se cerró y está en **Hecho** | Autor del PR |
+| Cerrar un ticket | Revisar los que dependían de él: los que ya no tengan bloqueos pasan a **Lista** | Autor del PR |
+| Abandonar un ticket | Comentar el motivo, quitarse como asignado y devolverlo a **Lista** | Quien lo abandona |
+
+## 4. Iniciar un ticket
+
+1. Elegí un ticket en estado **Lista**, sin asignado, de la vista «Para tomar».
+2. Leé su issue completo: alcance, criterio de aceptación y dependencias.
+3. Asignate el issue y pasalo a **En progreso**.
+4. Creá la rama desde `main` actualizado, con este nombre:
+
+   ```
+   T<épica>.<n>-<slug-corto>      ejemplo: T1.3-resplit-estratificado
+   ```
+
+5. Si el alcance real difiere del issue, comentalo en el issue **antes** de seguir.
+
+## 5. Terminar un ticket y crear el PR
+
+Un ticket está terminado cuando se cumple el **criterio de aceptación del issue y la definición de hecho**:
+- PR mergeado.
+- Métricas registradas en `results/` si hubo corrida.
+- Documentación afectada actualizada.
+- Bitácora al día, si el ticket tuvo experimentos (sección 7).
+
+**Requisitos del PR (el CI los valida):**
+- **Rama:** `T<épica>.<n>-<slug>`.
+- **Título:** `T<épica>.<n>: <qué se hizo>` (ejemplo: `T1.3: Re-split estratificado del dataset`).
+- **Cuerpo:** completo según la plantilla del repo. Incluye `Closes #<N>` con el número del issue.
+- **Un solo ticket por PR.** PR chicos: si el diff es difícil de revisar, se parte.
+- **Revisión:** no es obligatoria. Quien quiera una segunda opinión la pide en el PR. Antes de mergear, el autor se relee el diff completo.
+- **Merge:** lo hace el autor, en *squash* y con el CI en verde. El repo es privado en plan gratuito y GitHub no puede bloquear el merge: **un check en rojo se trata como bloqueante igual**. Un agente no mergea salvo que la persona se lo pida explícitamente.
+- **Antes de abrir el PR**, correr `make check` en local (reproduce los checks del CI).
+
+## 6. Métricas y resultados
+
+Toda corrida de entrenamiento, evaluación o benchmark se registra con `src/utils/log_run.py`, que escribe `results/<épica>/<run_id>.json`. El esquema está documentado en `results/README.md`.
+
+**Momentos obligatorios de registro:**
+1. Al terminar cada corrida, aunque salga mal o se descarte.
+2. Al cerrar una épica: un snapshot en `results/snapshots/epica-NN.json` con las métricas que resumen la épica.
+3. Al descartar un experimento: el JSON queda y se anota el motivo en la bitácora.
+
+Los pesos entrenados van fuera de git. El JSON guarda el enlace.
+
+## 7. Bitácora
+
+Hay una bitácora por épica: `docs/bitacoras/epica-NN.md`, con la estructura de `docs/bitacoras/_plantilla.md`. Es la fuente de la retrospectiva y de las secciones de metodología y resultados del paper.
+
+**Cuándo hay que escribirla (obligatorio):**
+
+Un **ticket con experimentos** es el que, en su PR, agrega o modifica archivos en `results/`. Es una regla objetiva: si hay una corrida registrada, hay entrada.
+
+| Momento | Qué se escribe |
+|---|---|
+| **PR de un ticket con experimentos** | Una entrada en la sección «Experimentos» de la bitácora de su épica: hipótesis, configuración, resultado y qué se decide a partir de él. El primer PR con experimentos de la épica crea el archivo desde la plantilla. |
+| **PR de un ticket sin experimentos** | Nada. Las decisiones, los problemas y los cambios de alcance se dejan como comentarios en el issue. |
+| **Último ticket de una épica** | El PR lleva la etiqueta `cierra-epica` y **compila la bitácora**: completa todas las secciones, consolidando las entradas de experimentos y los comentarios de los issues de la épica. |
+
+**Secciones de la bitácora de cierre:**
+1. Encabezado: épica, fechas y PRs.
+2. Backlog comprometido contra completado (tickets, SP, estado).
+3. Objetivos modificados: del catálogo O1 a O5 (O1 detectar, O2 segmentar, O3 comparar rendimiento, O4 demo en video, O5 reproducibilidad).
+4. Objetivos no modificados.
+5. Experimentos: una entrada por experimento, acumuladas durante la épica.
+6. Aspectos relevantes: decisiones con su justificación, problemas y su resolución, y desviaciones del plan. Concreto, no genérico. Se arma al cerrar, a partir de los comentarios de los issues.
+7. Métricas clave, con enlaces a los JSON de `results/`.
+8. Insumos para el paper: qué sección del informe alimenta cada resultado.
+9. Pendientes y arrastres.
+
+Una bitácora de cierre con secciones vacías o sin completar no es válida; el CI lo detecta.
+
+## 8. Reglas adicionales para agentes
+
+- Antes de trabajar, leé este archivo y el issue del ticket. No trabajes en nada que no esté en un ticket asignado a tu usuario.
+- Trabajá con la **identidad de git de la persona a la que asistís**, no con otra. Verificá `git config user.email` antes de commitear.
+- **Pedí confirmación** antes de: crear o cerrar issues, modificar el Project, abrir PR, pushear o borrar archivos.
+- Nunca hagas `force push`. No mergees un PR salvo que la persona te lo pida explícitamente.
+- No inventes métricas ni números: si no hay un JSON en `results/`, el dato no existe.
+- Si un paso de este documento no se puede cumplir, decilo en el issue. No lo omitas en silencio.
+- Si detectás que el tablero y el estado real del repo no coinciden, avisá y corregí. No lo ignores.
+
+## 9. Qué no hacer
+
+- Commitear dataset, pesos, videos o claves.
+- Tocar archivos de un ticket ajeno sin avisar en su issue.
+- Cambiar el split (`data/splits.json`) o la semilla sin un ticket específico: invalida las comparaciones.
+- Cerrar un ticket sin cumplir su criterio de aceptación.
+- Dejar números del paper escritos a mano.

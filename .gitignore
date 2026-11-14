@@ -1,0 +1,34 @@
+# Dataset: no se versiona (ver README, sección Datos)
+dataset/
+data/raw/
+data/processed/
+
+# Pesos entrenados y salidas de Ultralytics: van fuera de git
+*.pt
+*.pth
+*.onnx
+runs/
+weights/
+
+# Videos y material pesado de la demo
+*.mp4
+*.avi
+*.mov
+
+# Entorno y cachés
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Secretos y sistema
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Preferencias personales de cada agente (no se comparten)
+CLAUDE.local.md
