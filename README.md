@@ -31,6 +31,7 @@ Las reglas de trabajo del equipo (tickets, ramas, PR, bitácoras y registro de m
 
 ```text
 .
+├── .github/           Plantillas de issue y de PR
 ├── AGENTS.md          Lineamientos de trabajo (obligatorios)
 ├── CLAUDE.md          Apunta a AGENTS.md para Claude Code
 ├── README.md          Este archivo
@@ -53,7 +54,7 @@ Las reglas de trabajo del equipo (tickets, ramas, PR, bitácoras y registro de m
 | `configs/` | Un archivo YAML por experimento, con sus hiperparámetros. Los hiperparámetros viven acá y no en el código. |
 | `data/` | Solo manifiestos livianos, por ejemplo la lista de imágenes de cada partición. Las imágenes no se versionan. |
 | `results/` | Un JSON por corrida de entrenamiento o evaluación, y los resúmenes por épica. De acá salen las tablas del informe. |
-| `docs/` | Backlog, bitácoras de cada épica y notas técnicas. |
+| `docs/` | Cómo se usa el tablero (`tablero.md`), bitácoras de cada épica (`bitacoras/`, con su plantilla) y notas técnicas. |
 | `paper/` | Fuentes LaTeX del informe y la bibliografía. |
 
 **Qué nunca se sube al repo:** imágenes del dataset, pesos entrenados (`*.pt`), la carpeta `runs/`, videos y claves de API. El `.gitignore` ya los excluye.
