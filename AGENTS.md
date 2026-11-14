@@ -11,6 +11,7 @@ Plazo: exposición y entrega el **7 de diciembre de 2026** (paper y repo hasta l
 | Carpeta | Qué va ahí |
 |---|---|
 | `src/` | Código reutilizable (entrenamiento, evaluación, benchmark, utilidades). |
+| `tests/` | Pruebas de lo que hay en `src/`. |
 | `notebooks/` | Exploración y análisis. Sin lógica que otro script necesite importar. |
 | `configs/` | Un YAML por experimento. Los hiperparámetros viven acá, no en el código. |
 | `data/` | Solo manifiestos livianos (`splits.json`). Las imágenes **nunca** van a git. |
