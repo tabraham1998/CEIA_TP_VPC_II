@@ -30,5 +30,9 @@ __pycache__/
 !.env.example
 .DS_Store
 
+# Configuración de IDEs
+.idea/
+.vscode/
+
 # Preferencias personales de cada agente (no se comparten)
 CLAUDE.local.md
