@@ -8,6 +8,8 @@ Plazo: exposición y entrega el **7 de diciembre de 2026** (paper y repo hasta l
 > - No hay checks que esperar: antes de abrir el PR, verificá a mano la rama, el título, `Closes #N` y la plantilla completa.
 > - Los tickets que generan corridas dependen de T1.6, así que no deberías tener métricas para registrar antes de que exista el helper.
 >
+> **Sincronización del tablero.** `src/sync_board.py` y el workflow `Sincronizar tablero` dejan el `Status` de cada ticket de acuerdo con el estado de los issues. El workflow necesita el secret `PROJECT_TOKEN`; mientras no esté cargado, no hace nada y los cambios se aplican a mano con el script.
+>
 > La rama principal de este repo es `main`.
 
 ## 1. Estructura del repo
@@ -52,7 +54,7 @@ Plazo: exposición y entrega el **7 de diciembre de 2026** (paper y repo hasta l
 | Aparece un bloqueo | Comentar en el issue, marcar «Bloqueado por» y pasarlo a **Bloqueada** | Quien lo detecta |
 | Cambia el alcance o los SP | Comentar el cambio en el issue antes de seguir. Si pasa de 5 SP, partirlo | Quien lo detecta |
 | Mergear el PR | Verificar que el issue se cerró y está en **Hecho** | Autor del PR |
-| Cerrar un ticket | Revisar los que dependían de él: los que ya no tengan bloqueos pasan a **Lista** | Autor del PR |
+| Cerrar un ticket | Revisar los que dependían de él: los que ya no tengan bloqueos pasan a **Lista**. Lo hace la sincronización del tablero; si no está activa o el tablero no coincide, correr `python src/sync_board.py --apply` (ver [`docs/tablero.md`](docs/tablero.md)) | Autor del PR |
 | Abandonar un ticket | Comentar el motivo, quitarse como asignado y devolverlo a **Lista** | Quien lo abandona |
 
 ## 4. Iniciar un ticket
