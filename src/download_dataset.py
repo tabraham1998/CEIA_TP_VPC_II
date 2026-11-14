@@ -3,12 +3,16 @@
 
 Uso (desde la raíz del repo):
 
-    export ROBOFLOW_API_KEY="<tu clave>"      # Roboflow -> Settings -> API Keys (cuenta gratuita)
     python src/download_dataset.py            # descarga en data/raw/garbage-classification-3-v2
     python src/download_dataset.py --verify-only --dest "<carpeta>"   # solo verifica, sin descargar
 
+La clave de la API (Roboflow -> Settings -> API Keys, cuenta gratuita) se toma de:
+  1. la variable de entorno ROBOFLOW_API_KEY, si está definida; si no,
+  2. el archivo .env de la raíz del repo, con una línea  ROBOFLOW_API_KEY=<tu clave>
+     (el .env está en el .gitignore: nunca se versiona; ver .env.example).
+La clave nunca se escribe en el repo ni se imprime.
+
 El script es idempotente: si el dataset ya está en el destino y pasa la verificación, no descarga nada.
-La clave de la API se lee SOLO de la variable de entorno ROBOFLOW_API_KEY; nunca se escribe en el repo.
 
 Códigos de salida: 0 todo bien, 1 la verificación falló, 2 error de configuración (por ejemplo, falta la clave).
 """
@@ -37,6 +41,36 @@ EXPECTED_CLASSES = ["BIODEGRADABLE", "CARDBOARD", "GLASS", "METAL", "PAPER", "PL
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
 API_KEY_ENV = "ROBOFLOW_API_KEY"
+ENV_FILE = Path(__file__).resolve().parents[1] / ".env"  # raíz del repo
+
+
+def read_env_file(path: Path) -> dict[str, str]:
+    """Lee un .env simple: líneas CLAVE=valor, con comentarios (#), `export` opcional y comillas opcionales.
+
+    Se implementa a mano para no sumar una dependencia. Si el archivo no existe, devuelve {}.
+    """
+    if not path.is_file():
+        return {}
+    values: dict[str, str] = {}
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):].lstrip()
+        key, sep, value = line.partition("=")
+        if not sep or not key.strip():
+            continue
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        values[key.strip()] = value
+    return values
+
+
+def get_api_key(env: Mapping[str, str] = os.environ, env_file: Path = ENV_FILE) -> str | None:
+    """La variable de entorno tiene prioridad sobre el .env. Devuelve None si no hay clave en ninguno."""
+    return env.get(API_KEY_ENV) or read_env_file(env_file).get(API_KEY_ENV) or None
 
 
 def verify_dataset(
@@ -92,6 +126,7 @@ def main(
     argv: list[str] | None = None,
     downloader: Callable[[str, Path], None] = download,
     expected_counts: Mapping[str, int] = EXPECTED_COUNTS,
+    env_file: Path = ENV_FILE,
 ) -> int:
     parser = argparse.ArgumentParser(description="Descarga y verifica el dataset Garbage Classification 3.")
     parser.add_argument("--dest", type=Path, default=DEFAULT_DEST, help=f"carpeta destino (por defecto {DEFAULT_DEST})")
@@ -112,12 +147,13 @@ def main(
             print("Usá --force para descargarlo de nuevo (reemplaza la carpeta solo si la descarga nueva verifica).", file=sys.stderr)
         return 1
 
-    api_key = os.environ.get(API_KEY_ENV)
+    api_key = get_api_key(os.environ, env_file)
     if not api_key:
         print(
-            f"Falta la variable de entorno {API_KEY_ENV}.\n"
-            "Creá una cuenta gratuita en Roboflow, copiá tu clave (Settings -> API Keys) y ejecutá:\n"
-            f'  export {API_KEY_ENV}="<tu clave>"',
+            f"No encontré la clave de Roboflow ({API_KEY_ENV}).\n"
+            "Creá una cuenta gratuita en Roboflow y copiá tu clave (Settings -> API Keys). Después, una de dos:\n"
+            f"  - copiá .env.example a .env y completá la línea  {API_KEY_ENV}=<tu clave>\n"
+            f'  - o definila en la terminal:  export {API_KEY_ENV}="<tu clave>"',
             file=sys.stderr,
         )
         return 2
