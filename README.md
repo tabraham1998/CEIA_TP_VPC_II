@@ -31,11 +31,14 @@ Las reglas de trabajo del equipo (tickets, ramas, PR, bitácoras y registro de m
 
 ```text
 .
-├── .github/           Plantillas de issue y de PR
+├── .github/           Plantillas de issue y de PR, y workflows (CI y tablero)
 ├── AGENTS.md          Lineamientos de trabajo (obligatorios)
 ├── CLAUDE.md          Apunta a AGENTS.md para Claude Code
 ├── README.md          Este archivo
 ├── requirements.txt   Dependencias con versiones fijadas
+├── requirements-ci.txt  Dependencias mínimas del CI
+├── Makefile           make check: los checks del CI en local
+├── ruff.toml          Configuración del linter
 ├── TP_VPC_II.ipynb    Notebook de la prueba de concepto (EDA inicial)
 ├── src/               Código reutilizable
 ├── tests/             Pruebas de lo que hay en src/
@@ -149,6 +152,24 @@ jupyter lab
 ```
 
 Abrí `TP_VPC_II.ipynb` y ejecutalo de arriba abajo. El notebook lee el dataset desde `data/raw/garbage-classification-3-v2/`, así que el paso 4 tiene que estar hecho antes.
+
+## CI de consistencia
+
+Cada PR corre el workflow **CI de consistencia** (`.github/workflows/ci.yml`): checks rápidos, sin dataset ni GPU, que mantienen el repo de acuerdo con las reglas de [`AGENTS.md`](AGENTS.md). También corre en cada push a `main`, sin los dos checks que dependen del PR.
+
+| Check | Qué valida |
+|---|---|
+| `pr-meta` | La rama es `T<épica>.<n>-<slug>` (slug de 2 a 4 palabras en minúsculas), el título es `T<épica>.<n>: …` del mismo ticket, la primera línea del cuerpo es `Closes #N`, y el issue N existe, es ese ticket y tiene la etiqueta de su épica. |
+| `bitacora` | Si el PR agrega o modifica JSON de `results/<épica>/` o `results/snapshots/`, también modifica `docs/bitacoras/epica-NN.md`. Con la etiqueta `cierra-epica`, la bitácora de la épica está completa: encabezado, las ocho secciones en orden y no vacías, sin `TODO` ni marcas `<…>` de la plantilla. |
+| `results` | Cada JSON de `results/` cumple el esquema de `src/utils/log_run.py` (ver [`results/README.md`](results/README.md)). |
+| `splits` | Si existe `data/splits.json`: ninguna imagen está en dos particiones y los conteos coinciden con los del manifiesto. |
+| `higiene` | Ningún archivo versionado pesa más de 5 MB; no hay pesos (`*.pt`, `*.pth`, `*.onnx`…), `runs/`, imágenes del dataset ni `.env`; no hay claves literales en el código ni en los notebooks. Una línea que dispare un falso positivo se puede exceptuar con el comentario `# noqa: secret`. |
+| `calidad` | `ruff check` y `pytest` sobre `src/` y `tests/`. |
+| `requirements` | Todas las dependencias de `requirements*.txt` tienen la versión fijada con `==`, y las que se repiten tienen la misma versión. |
+
+**Antes de abrir un PR, corré `make check`:** ejecuta los mismos checks en local. En local, `pr-meta` solo valida el nombre de la rama (el título y el cuerpo existen recién en GitHub) y `bitacora` compara contra `origin/main`; para un PR apilado, `make check BASE=<rama-base>`. Un check suelto: `python src/checks.py <check>`.
+
+**El CI avisa, pero no bloquea el merge.** El repo es privado en el plan gratuito de GitHub, que no permite exigir checks para mergear. Por regla del equipo, un check en rojo se trata como bloqueante igual (`AGENTS.md`, sección 5).
 
 ## Nota sobre el dataset
 
