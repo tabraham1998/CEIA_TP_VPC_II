@@ -4,7 +4,7 @@ Este archivo es **obligatorio** para las cuatro personas del grupo y para cualqu
 
 Plazo: exposición y entrega el **7 de diciembre de 2026** (paper y repo hasta las 23:59). Contexto, alcance y tareas están en los issues del repo y en el [Project «cv2 TP reciclaje»](https://github.com/users/fecheromero/projects/3).
 
-> **Estado de la automatización.** Las plantillas de issue, de PR y de bitácora ya existen, y también el helper `log_run` con su esquema (`results/README.md`). Todavía faltan los checks del CI y `make check` (T1.7). Mientras no estén mergeados, no hay checks que esperar: antes de abrir el PR, verificá a mano la rama, el título, `Closes #N` y la plantilla completa, y validá los JSON con `python src/utils/log_run.py --validate results/`.
+> **Estado de la automatización.** Las plantillas de issue, de PR y de bitácora, el helper `log_run` (esquema en `results/README.md`) y el CI de consistencia (`.github/workflows/ci.yml`, qué valida cada check en el README) ya existen. Antes de abrir un PR, corré `make check`.
 >
 > **Sincronización del tablero.** `src/sync_board.py` y el workflow `Sincronizar tablero` dejan el `Status` de cada ticket de acuerdo con el estado de los issues. El workflow necesita el secret `PROJECT_TOKEN`; mientras no esté cargado, no hace nada y los cambios se aplican a mano con el script.
 >

@@ -22,3 +22,7 @@ PyYAML==6.0.3
 # Notebooks
 jupyterlab==4.6.6
 ipykernel==7.4.0
+
+# Calidad (check `calidad` del CI y `make check`)
+ruff==0.17.5
+pytest==9.2.0

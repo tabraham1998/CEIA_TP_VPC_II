@@ -1,0 +1,7 @@
+# Dependencias mínimas del CI (check `calidad`): lo que importan src/ y tests/ sin torch ni ultralytics,
+# más ruff y pytest. Mismas versiones que requirements.txt (el check `requirements` lo verifica).
+numpy==2.4.6
+pillow==13.0.0
+PyYAML==6.0.3
+ruff==0.17.5
+pytest==9.2.0
