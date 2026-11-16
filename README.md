@@ -55,7 +55,7 @@ Las reglas de trabajo del equipo (tickets, ramas, PR, bitácoras y registro de m
 | `notebooks/` | Exploración y análisis. Sin lógica que otro script necesite importar. |
 | `configs/` | Un archivo YAML por experimento, con sus hiperparámetros. Los hiperparámetros viven acá y no en el código. |
 | `data/` | Solo manifiestos livianos, por ejemplo la lista de imágenes de cada partición. Las imágenes no se versionan. |
-| `results/` | Un JSON por corrida de entrenamiento o evaluación, y los resúmenes por épica. De acá salen las tablas del informe. |
+| `results/` | Un JSON por corrida de entrenamiento o evaluación, y los resúmenes por épica. De acá salen las tablas del informe. Se escriben solo con `src/utils/log_run.py`; el esquema está en [`results/README.md`](results/README.md). |
 | `docs/` | Cómo se usa el tablero (`tablero.md`), bitácoras de cada épica (`bitacoras/`, con su plantilla) y notas técnicas. |
 | `paper/` | Fuentes LaTeX del informe y la bibliografía. |
 
