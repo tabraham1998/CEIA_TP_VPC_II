@@ -85,7 +85,10 @@ Un ticket está terminado cuando se cumple el **criterio de aceptación del issu
 - **Título:** `T<épica>.<n>: <qué se hizo>` (ejemplo: `T1.3: Re-split estratificado del dataset`). El título del *issue* usa «·» (`T1.3 · …`) y el del PR usa «:».
 - **Cuerpo:** completo según la plantilla del repo. Incluye `Closes #<N>` con el número del issue, en la primera línea.
 - **Un solo ticket por PR.** PR chicos: si el diff es difícil de revisar, se parte.
-- **PR apilados.** Si tu ticket necesita código de un PR que todavía no se mergeó, podés apilar: la rama sale de la del PR previo y tu PR apunta a esa rama como base. Indicalo al principio del cuerpo («Apilado sobre #N»). Cuando el PR base se mergea (en *squash*), cambiá la base de tu PR a `main` y rebaseá antes de mergear: `git rebase --onto main <rama-base> <tu-rama>`.
+- **PR apilados.** Si tu ticket necesita código de un PR que todavía no se mergeó, podés apilar: la rama sale de la del PR previo y tu PR apunta a esa rama como base. Indicalo al principio del cuerpo («Apilado sobre #N»).
+  - **Orden de merge: primero el PR base, y recién después los apilados.** Cada PR apilado tiene que tener la base en `main` **antes** de mergearse: cuando el PR base llegue a `main`, abrí el PR apilado, *Edit* y cambiá la base a `main`, y rebaseá: `git rebase --onto main <rama-base> <tu-rama>`.
+  - **Nunca mergees un PR cuya base no sea `main`.** Si se mergea sobre la rama intermedia, el cambio queda en esa rama y **no llega a `main`**, aunque GitHub marque el PR como mergeado. Ya pasó con #31, #32 y #39.
+  - **Verificación obligatoria:** después de mergear, confirmá que los archivos del ticket están en `main` y que su issue quedó cerrado.
 - **Revisión:** no es obligatoria. Quien quiera una segunda opinión la pide en el PR. Antes de mergear, el autor se relee el diff completo.
 - **Merge:** lo hace el autor, en *squash* y con el CI en verde. El repo es privado en plan gratuito y GitHub no puede bloquear el merge: **un check en rojo se trata como bloqueante igual**. Un agente no mergea salvo que la persona se lo pida explícitamente.
 - **Antes de abrir el PR**, correr `make check` en local (reproduce los checks del CI).

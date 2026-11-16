@@ -145,7 +145,23 @@ mv "dataset/YOLO V11" data/raw/garbage-classification-3-v2
 python src/download_dataset.py --verify-only
 ```
 
-### 5. Abrir el notebook de la prueba de concepto
+### 5. Armar el split del proyecto
+
+No usamos la partición original de Roboflow: deja clases enteras fuera de test (ver «Nota sobre el dataset»). El split del proyecto está versionado en [`data/splits.json`](data/splits.json): 70 / 15 / 15, estratificado por clase, con semilla 42 y sin casi-duplicados repartidos entre particiones. A partir de ese manifiesto se arman las carpetas en formato YOLO:
+
+```bash
+python src/build_yolo_split.py
+```
+
+Deja el dataset en `data/processed/garbage-resplit/` (con enlaces simbólicos a `data/raw/`, no duplica las imágenes) y un `data.yaml` listo para Ultralytics. Para copiar los archivos en vez de enlazarlos (por ejemplo, para subirlos a Colab), agregá `--copy`.
+
+El manifiesto lo genera `src/make_splits.py`. **No lo regeneres ni lo cambies sin un ticket:** cambiar el split invalida las comparaciones entre corridas. Para comprobar que el manifiesto versionado es exactamente el que produce el script:
+
+```bash
+python src/make_splits.py --check
+```
+
+### 6. Abrir el notebook de la prueba de concepto
 
 ```bash
 jupyter lab
@@ -173,4 +189,10 @@ Cada PR corre el workflow **CI de consistencia** (`.github/workflows/ci.yml`): c
 
 ## Nota sobre el dataset
 
-Las etiquetas del dataset son **bounding boxes** (detección). No trae máscaras de segmentación, y la partición original agrupa las imágenes por categoría de origen, lo que deja algunas clases sin representación en validación y test. Ambos puntos se tratan en las próximas épicas del proyecto.
+Las etiquetas del dataset son **bounding boxes** (detección). No trae máscaras de segmentación: eso se trata en la épica 3.
+
+La partición original agrupa las imágenes por categoría de origen y deja algunas clases sin representación (el test no tiene ninguna instancia de GLASS). Por eso usamos un split propio (paso 5), generado por `src/make_splits.py`:
+
+- **Casi-duplicados:** Roboflow rotó y volteó cada imagen al azar al exportar, así que la detección es invariante a esas transformaciones. Un hash perceptual (pHash de 64 bits, distancia ≤ 8) propone candidatos y la correlación de píxeles (≥ 0,95, en la mejor orientación) los confirma. Cada grupo de casi-duplicados va entero a una sola partición.
+- **Estratificación:** iterativa multietiqueta (Sechidis et al., 2011) sobre esos grupos, con las clases presentes en cada imagen.
+- Los conteos por clase y partición están en la sección `stats` del manifiesto.

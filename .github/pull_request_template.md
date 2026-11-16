@@ -31,3 +31,4 @@ Closes #<número del issue>
 - [ ] Documentación afectada actualizada (README, `docs/`)
 - [ ] Project actualizado: el ticket está «En revisión» y los tickets que dependían de este se revisarán al mergear
 - [ ] Sin dataset, pesos, videos ni claves en el diff
+- [ ] Si el PR está apilado: su base ya es `main` antes de mergearlo (si no, el cambio no llega a `main`)
