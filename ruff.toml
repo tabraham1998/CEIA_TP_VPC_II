@@ -1,0 +1,6 @@
+# Configuración de ruff (check `calidad` del CI y `make check`).
+line-length = 140
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W"]
