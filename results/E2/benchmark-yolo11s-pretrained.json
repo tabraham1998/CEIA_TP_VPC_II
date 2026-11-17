@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "benchmark-yolo11s-pretrained",
+  "epic": "E2",
+  "kind": "benchmark",
+  "status": "ok",
+  "created_at": "2026-11-17T01:55:51Z",
+  "notes": "Pesos preentrenados en COCO que Ultralytics descarga solo; se miden sin entrenar para dejar la referencia del benchmark (T2.5). Lote de 1, latencia por etapa segun result.speed de Ultralytics.",
+  "git": {
+    "commit": "24a7832f89514dbfc9b6f1adc72f01cfd0633f5e",
+    "dirty": true
+  },
+  "seed": 42,
+  "split_hash": "sha256:f6772d8dd121b950bafaacc7dbfc488d8fff802a5639bd1c1a27293a5c8e0b1c",
+  "config": "configs/benchmark-yolo11s-pretrained.yaml",
+  "model": {
+    "name": "yolo11s",
+    "task": "detect",
+    "weights_url": null
+  },
+  "hyperparams": null,
+  "metrics": {
+    "latency_ms": 121.35620007757097,
+    "latency_p95_ms": 154.31801490485668,
+    "latency_mean_ms": 124.65885098557919,
+    "fps": 8.24020527472679,
+    "stages_ms": {
+      "preprocess": 0.9760000975802541,
+      "inference": 119.05554996337742,
+      "postprocess": 1.4453500043600798
+    },
+    "n_images": 100
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.22621-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "python": "3.11.9",
+    "device": "cpu",
+    "torch": "2.15.0+cpu"
+  },
+  "extra": {
+    "imgsz": 416,
+    "warmup": 10,
+    "batch": 1,
+    "images_dir": "data/processed/garbage-resplit/test/images"
+  }
+}
