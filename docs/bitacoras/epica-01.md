@@ -14,7 +14,7 @@
 | T1.5 · Lineamientos, plantillas y tablero (#5) | 3 | ✅ Completado (PR #31, #33) |
 | T1.6 · Registro de corridas: esquema JSON y helper (#6) | 3 | ✅ Completado (PR #37) |
 | T1.7 · CI de consistencia (#7) | 5 | ✅ Completado (PR #39, #43) |
-| T1.8 · Sincronización automática del tablero (#34) | 3 | ✅ Completado (PR #35). Falta verificar el workflow con el secret, ver sección 8 |
+| T1.8 · Sincronización automática del tablero (#34) | 3 | ✅ Completado (PR #35). El secret `PROJECT_TOKEN` ya está configurado, ver sección 8 |
 | T1.9 · Regla de merge para PR apilados (#41) | 1 | ✅ Completado (PR #42) |
 
 Total completado: 28/28 story points. El plan original de la épica eran 24 SP (T1.1 a T1.7); durante la épica se agregaron T1.8 y T1.9 (4 SP).
@@ -90,5 +90,5 @@ O1, O2, O3 y O4. La épica prepara los datos y el proceso de trabajo, pero todav
 
 - **Tests en Windows:** en el PR #44 se informó que 3 pruebas fallan en Windows (dos por permisos para crear enlaces simbólicos y una por separadores de ruta). En el CI, que corre en Linux, pasan.
 - **Entorno del EDA:** `eda.json` se generó en Windows con Python 3.12, y el README garantiza Python 3.11. Además el registro tiene `git.dirty: true`, o sea que se generó con cambios sin commitear: no garantiza reproducir el análisis con solo el commit registrado.
-- **Workflow de sincronización del tablero:** el secret `PROJECT_TOKEN` se cargó, pero las ejecuciones del 2026-11-16 siguen diciendo que no está configurado. Hay que revisar que esté como secret de repositorio de Actions, con ese nombre exacto.
+- **Workflow de sincronización del tablero:** el secret `PROJECT_TOKEN` está configurado. Falta confirmar la primera ejecución con el token, que será la del merge de este PR: en el registro tiene que aparecer «tickets en el Project» y no el aviso «PROJECT_TOKEN no está configurado».
 - **Notebooks con salidas pesadas:** nada impide que alguien vuelva a guardar `eda.ipynb` con las imágenes. Conviene vaciar las salidas antes de commitear, o usar `nbstripout`.
