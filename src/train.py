@@ -18,6 +18,7 @@ Códigos de salida: 0 todo bien, 1 configuración inválida, 2 falló el entrena
 from __future__ import annotations
 
 import argparse
+import csv
 import sys
 from pathlib import Path
 from typing import Any, Mapping
@@ -125,6 +126,21 @@ def metrics_from_results(results: Any, names: Mapping[int, str]) -> dict[str, An
     }
 
 
+def read_curves(results_csv: Path) -> dict[str, list[float]]:
+    """Curvas de entrenamiento por época desde el `results.csv` de Ultralytics: columna -> lista de valores."""
+    if not results_csv.is_file():
+        return {}
+    with open(results_csv, newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    curves: dict[str, list[float]] = {}
+    for row in rows:
+        for key, value in row.items():
+            key = key.strip()
+            if key and value not in (None, ""):
+                curves.setdefault(key, []).append(float(value))
+    return curves
+
+
 def evaluate(weights: Path, data: Path, split: str, imgsz: int, device: Any) -> dict[str, Any]:
     from ultralytics import YOLO
 
@@ -156,7 +172,11 @@ def run(config: Mapping[str, Any], data: Path, run_id: str, config_path: str) ->
 
     hyperparams = {**config["train"], "seed": SEED, "deterministic": True, "imgsz": imgsz, "device": str(device)}
     metrics = {**valid, "evaluated_on": "valid", "test": test}
-    extra = {"best_weights": str(best.relative_to(REPO_ROOT) if best.is_relative_to(REPO_ROOT) else best), "data": str(data)}
+    extra = {
+        "best_weights": str(best.relative_to(REPO_ROOT) if best.is_relative_to(REPO_ROOT) else best),
+        "data": str(data),
+        "curves": read_curves(Path(trainer.save_dir) / "results.csv"),
+    }
     return log_run(**common, hyperparams=hyperparams, metrics=metrics, notes=config["notes"], extra=extra)
 
 

@@ -118,3 +118,13 @@ def test_main_rejects_missing_data(tmp_path, capsys):
 
 def test_main_rejects_bad_config(tmp_path):
     assert train.main(["--config", str(write(tmp_path, "epic: E9\n"))]) == 1
+
+
+def test_read_curves(tmp_path):
+    csv_path = tmp_path / "results.csv"
+    csv_path.write_text(
+        "                  epoch,  metrics/mAP50(B),train/box_loss\n1,0.10,1.7\n2,0.25,1.5\n", encoding="utf-8"
+    )
+    curves = train.read_curves(csv_path)
+    assert curves == {"epoch": [1.0, 2.0], "metrics/mAP50(B)": [0.10, 0.25], "train/box_loss": [1.7, 1.5]}
+    assert train.read_curves(tmp_path / "nope.csv") == {}
