@@ -1,0 +1,117 @@
+% Referencias del TP final — Visión por Computadora II (Grupo 12)
+% Ticket: T5.1 · Caso real y referencias (#24)
+% Cada entrada lleva en su campo `note` una línea con por qué se usa en el informe.
+% El caso real (antigüedad < 7 años) es la entrada `ampone2024rds`, complementada por `recyco2021amp` y `greyparrot2024waste`.
+
+% ---------- Caso real ----------
+
+@misc{ampone2024rds,
+  author       = {{AMP Robotics}},
+  title        = {{RDS} to sort single-stream recycling at facility powered by {AMP ONE} technology},
+  year         = {2024},
+  howpublished = {\url{https://www.silicon.co.uk/press-release/rds-to-sort-single-stream-recycling-at-facility-powered-by-amp-technology}},
+  note         = {Por qué se usa: caso real (mayo 2024) de separación de residuos con visión por computadora en producción: el centro de reciclaje de Pitt County (Greenville, Carolina del Norte), operado por RDS, instaló el sistema AMP ONE de clasificación guiada por IA para unas 10.000 toneladas anuales de reciclaje de flujo único; motiva la problemática del TP y muestra que el enfoque detección + clasificación se usa a escala industrial.}
+}
+
+@misc{recyco2021amp,
+  author       = {{Recycling Product News}},
+  title        = {{AMP Robotics}' first {AI}-guided robotics system installed in the {UK} at {Recyco}},
+  year         = {2021},
+  howpublished = {\url{https://recyclingproductnews.com/article/37333/amp-robotics-first-ai-guided-robotics-system-installed-in-the-uk-at-recyco-northern-ireland}},
+  note         = {Por qué se usa: dato complementario del caso real (2021): los brazos robóticos guiados por visión alcanzan unos 80 objetos por minuto, cerca del doble que un operario; da la referencia de velocidad que justifica medir latencia (benchmark de la comparación A).}
+}
+
+@misc{greyparrot2024waste,
+  author       = {{Recycling Product News}},
+  title        = {Waste {Robotics} and {Greyparrot} partnership helps recyclers deploy robotic sorters},
+  year         = {2024},
+  howpublished = {\url{https://www.recyclingproductnews.com/article/41823/waste-robotics-greyparrot-partnership-helps-recyclers-deploy-robotic-sorters}},
+  note         = {Por qué se usa: muestra la otra mitad del caso real (mayo 2024): cámaras con IA (Greyparrot Analyzer) que caracterizan el flujo de residuos antes de decidir el sorteo robótico, es decir, el mismo pipeline detección→decisión que implementa el TP.}
+}
+
+% ---------- Modelos ----------
+
+@inproceedings{redmon2016yolo,
+  author    = {Redmon, Joseph and Divvala, Santosh and Girshick, Ross and Farhadi, Ali},
+  title     = {You Only Look Once: Unified, Real-Time Object Detection},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {779--788},
+  year      = {2016},
+  note      = {Por qué se usa: paper original de YOLO; fundamenta la elección de un detector de una sola etapa cuando importa el tiempo real, que es el criterio de la comparación precisión/velocidad del TP.}
+}
+
+@software{jocher2024yolo11,
+  author  = {Jocher, Glenn and Qiu, Jing},
+  title   = {Ultralytics {YOLO11}},
+  version = {11.0.0},
+  year    = {2024},
+  url     = {https://github.com/ultralytics/ultralytics},
+  license = {AGPL-3.0},
+  note    = {Por qué se usa: implementación concreta usada en el TP (\texttt{yolo11s} para detección y \texttt{yolo11-seg} para segmentación); cita obligada de la herramienta con la que se entrenan y evalúan los modelos.}
+}
+
+@inproceedings{kirillov2023sam,
+  author    = {Kirillov, Alexander and Mintun, Eric and Ravi, Nikhila and Mao, Hanzi and Rolland, Chloe and Gustafson, Laura and Xiao, Tete and Whitehead, Spencer and Berg, Alexander C. and Lo, Wan-Yen and Doll{\'a}r, Piotr and Girshick, Ross},
+  title     = {Segment Anything},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {4015--4026},
+  year      = {2023},
+  note      = {Por qué se usa: el dataset solo trae cajas; SAM genera las máscaras de segmentación a partir de esas cajas (épica 3), así que es la base metodológica de todo el brazo de segmentación del TP.}
+}
+
+@inproceedings{lin2014coco,
+  author    = {Lin, Tsung-Yi and Maire, Michael and Belongie, Serge and Hays, James and Perona, Pietro and Ramanan, Deva and Doll{\'a}r, Piotr and Zitnick, C. Lawrence},
+  title     = {Microsoft {COCO}: Common Objects in Context},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  pages     = {740--755},
+  year      = {2014},
+  note      = {Por qué se usa: los modelos del TP parten de pesos preentrenados en COCO; la cita respalda la estrategia de transfer learning y las métricas mAP usadas para evaluar.}
+}
+
+% ---------- Dataset y datos ----------
+
+@misc{roboflow2022garbage,
+  author       = {{Material Identification}},
+  title        = {Garbage Classification 3 Dataset (v2, formato {YOLO})},
+  year         = {2022},
+  howpublished = {Roboflow Universe, \url{https://universe.roboflow.com/material-identification/garbage-classification-3/dataset/2}},
+  note         = {Por qué se usa: dataset del TP: 10.464 imágenes de 416×416 con cajas para 6 clases de residuos (licencia CC BY 4.0); todas las corridas y comparaciones del informe se hacen sobre él.}
+}
+
+@inproceedings{sechidis2011stratification,
+  author    = {Sechidis, Konstantinos and Tsoumakas, Grigorios and Vlahavas, Ioannis},
+  title     = {On the Stratification of Multi-Label Data},
+  booktitle = {Machine Learning and Knowledge Discovery in Databases (ECML PKDD)},
+  pages     = {145--158},
+  year      = {2011},
+  note      = {Por qué se usa: algoritmo de estratificación iterativa multietiqueta con el que \texttt{src/make\_splits.py} genera el split propio 70/15/15 del proyecto; respalda la metodología de particionado reproducible.}
+}
+
+% ---------- Trabajos relacionados ----------
+
+@article{abdallah2020ai,
+  author  = {Abdallah, Mohamed and Abu Talib, Manar and Feroz, Sainab and Nasir, Qassim and Abdalla, Hadeel and Arshad, Bayan},
+  title   = {Artificial intelligence applications in solid waste management: A systematic research review},
+  journal = {Waste Management},
+  volume  = {109},
+  pages   = {231--246},
+  year    = {2020},
+  note    = {Por qué se usa: revisión sistemática de IA aplicada a gestión de residuos; ubica el TP dentro del estado del arte y aporta el marco para la introducción del informe.}
+}
+
+@inproceedings{bashkirova2022zerowaste,
+  author    = {Bashkirova, Dina and Abdelfattah, Mohamed and Zhu, Ziliang and Akl, James and Alladkani, Fadi and Hu, Ping and Ablavsky, Vitaly and Calli, Berk and Bargal, Sarah Adel and Saenko, Kate},
+  title     = {{ZeroWaste} Dataset: Towards Deformable Object Segmentation in Cluttered Scenes},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {21147--21157},
+  year      = {2022},
+  note      = {Por qué se usa: trabajo relacionado de segmentación de residuos en escenas reales desordenadas; sirve de contraste con nuestro dataset (imágenes más limpias) al discutir limitaciones y generalización.}
+}
+
+@techreport{yang2016trashnet,
+  author      = {Yang, Mindy and Thung, Gary},
+  title       = {Classification of Trash for Recyclability Status},
+  institution = {Stanford University, CS229 Project Report},
+  year        = {2016},
+  note        = {Por qué se usa: antecedente clásico (TrashNet) de clasificación de residuos por imagen; marca el punto de partida de la línea de trabajo y permite argumentar el salto de clasificación a detección + segmentación.}
+}
