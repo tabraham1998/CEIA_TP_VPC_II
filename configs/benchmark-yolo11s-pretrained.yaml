@@ -1,0 +1,15 @@
+# T2.5 · Benchmark de latencia sobre yolo11s preentrenado (COCO), sin entrenar (#12).
+# Es la corrida de referencia del benchmark común: los modelos entrenados se miden con
+# `python src/benchmark.py --weights <pesos> --run-id <id> --weights-url <enlace>`.
+weights: yolo11s.pt
+task: detect
+imgsz: 416
+n_images: 100
+warmup: 10
+images_dir: data/processed/garbage-resplit/test/images
+run_id: benchmark-yolo11s-pretrained
+epic: E2
+weights_url: null
+notes: >-
+  Pesos preentrenados en COCO que Ultralytics descarga solo; se miden sin entrenar para dejar la
+  referencia del benchmark (T2.5). Lote de 1, latencia por etapa segun result.speed de Ultralytics.
