@@ -7,7 +7,7 @@ El PR del último ticket de la épica (etiqueta `cierra-epica`) completa TODAS l
 # Épica 2 · Detección (baseline)
 
 **Fechas:** 16 de noviembre de 2026 a <fecha de cierre>
-**PRs:** <#N del PR de T2.5, …>
+**PRs:** #46 (T2.5), <#N del PR de T2.1, …>
 
 ## 1. Backlog comprometido vs. completado
 
@@ -51,6 +51,13 @@ Total completado: <X>/<Y> story points.
   con el mismo script, muestreo y métricas. En CPU, `yolo11s` a 416 px queda lejos del tiempo real (~8 FPS), así que la
   demo en video (épica 4) va a necesitar GPU, un modelo más chico o menor resolución; se decidirá con los datos de la
   comparación A.
+
+### T2.1 · Reproducibilidad del pipeline de entrenamiento
+
+- **Hipótesis:** con la semilla 42, `deterministic=True` y el split fijo, dos corridas de `src/train.py` con el mismo YAML dan métricas equivalentes (criterio de aceptación de T2.1: diferencia de mAP50 menor a 0,01).
+- **Configuración:** [`configs/smoke-yolo11n.yaml`](../../configs/smoke-yolo11n.yaml): `yolo11n.pt` preentrenado, 3 épocas sobre el 25 % de train, `imgsz` 416, lote 16, MPS (Apple M4). Split `data/splits.json`. Dos corridas con `--run-id` distinto, desde el commit 5567fc10.
+- **Resultado:** las dos corridas dieron métricas idénticas en valid y en test, global y por clase (diferencia 0). JSON: [`smoke-yolo11n-a`](../../results/E2/smoke-yolo11n-a.json) y [`smoke-yolo11n-b`](../../results/E2/smoke-yolo11n-b.json). Las cifras absolutas no son informativas (3 épocas sobre un cuarto de los datos) y no van al informe. La corrida `b` figura con `git.dirty: true` solo porque el JSON de `a` todavía no estaba commiteado; el código era el mismo.
+- **Decisión:** el pipeline es reproducible en MPS y queda como base para T2.2 en adelante. Queda pendiente confirmar el determinismo en CUDA (Colab) en la primera corrida que se haga ahí.
 
 ## 5. Aspectos relevantes
 
