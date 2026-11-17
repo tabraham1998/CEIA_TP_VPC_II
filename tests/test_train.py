@@ -6,6 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -36,8 +37,10 @@ def test_load_config_defaults(tmp_path):
     assert config["train"] == {"epochs": 3, "imgsz": 416}
 
 
-def test_repo_configs_are_valid():
-    configs = sorted((Path(__file__).resolve().parents[1] / "configs").glob("*.yaml"))
+def test_repo_training_configs_are_valid():
+    # Solo los YAML de entrenamiento (con sección `train`); los de benchmark (T2.5) tienen otro formato.
+    paths = sorted((Path(__file__).resolve().parents[1] / "configs").glob("*.yaml"))
+    configs = [p for p in paths if "train" in (yaml.safe_load(p.read_text(encoding="utf-8")) or {})]
     assert configs
     for path in configs:
         train.load_config(path)
