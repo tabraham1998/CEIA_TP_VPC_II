@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "run_id": "eda_nuevo_split",
+  "run_id": "eda",
   "epic": "E1",
   "kind": "analysis",
   "status": "ok",
-  "created_at": "2026-11-17T00:26:22Z",
+  "created_at": "2026-11-17T00:45:30Z",
   "notes": "Análisis exploratorio del dataset con el nuevo split train/valid/test.",
   "git": {
-    "commit": "f1aaefbcf31905f305371599b1199d8e5280a674",
+    "commit": "fa1dca7dd251fc197720786fe003821f45dc17d6",
     "dirty": true
   },
   "seed": 42,
