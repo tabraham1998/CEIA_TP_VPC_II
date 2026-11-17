@@ -1,0 +1,11 @@
+# Baseline de detección (T2.2): la referencia contra la que se compara el resto del proyecto.
+epic: E2
+model: yolo11s.pt          # preentrenado en COCO
+task: detect
+weights_url: https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.2/baseline-yolo11s.pt
+notes: Baseline yolo11s preentrenado, 50 épocas a la resolución nativa del dataset (416 px), sin tratamiento del desbalance.
+train:
+  epochs: 50
+  imgsz: 416
+  batch: 16
+  workers: 4
