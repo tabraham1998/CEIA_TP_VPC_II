@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "run_id": "eda_nuevo_split",
+  "epic": "E1",
+  "kind": "analysis",
+  "status": "ok",
+  "created_at": "2026-11-17T00:26:22Z",
+  "notes": "Análisis exploratorio del dataset con el nuevo split train/valid/test.",
+  "git": {
+    "commit": "f1aaefbcf31905f305371599b1199d8e5280a674",
+    "dirty": true
+  },
+  "seed": 42,
+  "split_hash": "sha256:f6772d8dd121b950bafaacc7dbfc488d8fff802a5639bd1c1a27293a5c8e0b1c",
+  "config": null,
+  "model": null,
+  "hyperparams": null,
+  "metrics": {
+    "total_images": 10464,
+    "total_annotations": 74090,
+    "missing_labels": 0,
+    "images_by_split": {
+      "test": 1577,
+      "train": 7335,
+      "valid": 1552
+    },
+    "annotations_by_split": {
+      "test": 11063,
+      "train": 52012,
+      "valid": 11015
+    },
+    "annotations_by_class": {
+      "BIODEGRADABLE": 45407,
+      "CARDBOARD": 4698,
+      "GLASS": 7809,
+      "METAL": 5841,
+      "PAPER": 4390,
+      "PLASTIC": 5945
+    },
+    "annotations_by_class_and_split": {
+      "BIODEGRADABLE": {
+        "test": 6522,
+        "train": 31906,
+        "valid": 6979
+      },
+      "CARDBOARD": {
+        "test": 659,
+        "train": 3490,
+        "valid": 549
+      },
+      "GLASS": {
+        "test": 1404,
+        "train": 5393,
+        "valid": 1012
+      },
+      "METAL": {
+        "test": 928,
+        "train": 4068,
+        "valid": 845
+      },
+      "PAPER": {
+        "test": 720,
+        "train": 2966,
+        "valid": 704
+      },
+      "PLASTIC": {
+        "test": 830,
+        "train": 4189,
+        "valid": 926
+      }
+    }
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python": "3.12.13",
+    "device": "unknown",
+    "torch": null
+  },
+  "extra": {
+    "classes": [
+      "BIODEGRADABLE",
+      "CARDBOARD",
+      "GLASS",
+      "METAL",
+      "PAPER",
+      "PLASTIC"
+    ],
+    "image_dimensions": {
+      "width": 416,
+      "height": 416
+    },
+    "objects_per_image": {
+      "test": {
+        "mean": 7.015218769816107,
+        "median": 2.0,
+        "std": 21.02306617478269,
+        "min": 1.0,
+        "max": 358.0
+      },
+      "train": {
+        "mean": 7.09093387866394,
+        "median": 2.0,
+        "std": 18.672329709924934,
+        "min": 1.0,
+        "max": 321.0
+      },
+      "valid": {
+        "mean": 7.09729381443299,
+        "median": 2.0,
+        "std": 19.04916284721975,
+        "min": 1.0,
+        "max": 200.0
+      }
+    }
+  }
+}
