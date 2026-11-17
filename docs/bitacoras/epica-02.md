@@ -1,11 +1,17 @@
-# Épica 2 · Detección
+<!--
+Bitácora de la épica 2 (Detección). Creada por el primer PR con experimentos de la épica (T2.5, #12).
+Cada PR que agregue o modifique JSON de corridas en `results/E2/` suma su entrada en «Experimentos».
+El PR del último ticket de la épica (etiqueta `cierra-epica`) completa TODAS las secciones.
+-->
 
-**Fechas:** 2026-11-16 a <fecha de cierre>
-**PRs:** <#N de T2.1, …>
+# Épica 2 · Detección (baseline)
+
+**Fechas:** 16 de noviembre de 2026 a <fecha de cierre>
+**PRs:** #46 (T2.5), <#N del PR de T2.1, …>
 
 ## 1. Backlog comprometido vs. completado
 
-<!-- Todos los tickets de la épica, con sus SP y cómo terminaron. Estados: ✅ Completado, 🔄 En progreso, ⏳ No iniciado (arrastre), ❌ Descartado. -->
+<!-- Se completa al cerrar la épica. -->
 
 | Ticket | SP | Estado |
 |---|---|---|
@@ -14,9 +20,6 @@
 Total completado: <X>/<Y> story points.
 
 ## 2. Objetivos modificados
-
-<!-- Del catálogo de abajo, cuáles tuvieron cambios observables en esta épica y qué cambió concretamente.
-     Puede no haber ninguno (épica de infraestructura): se declara explícitamente, no se omite la sección. -->
 
 | # | Objetivo |
 |---|---|
@@ -30,14 +33,24 @@ Total completado: <X>/<Y> story points.
 
 ## 3. Objetivos no modificados
 
-<!-- El resto del catálogo, listado completo. No hace falta explicar cada uno. -->
-
 <O#, O#, …>
 
 ## 4. Experimentos
 
-<!-- Una entrada por experimento, acumuladas durante la épica (cada PR que suma JSON en `results/` agrega la suya).
-     Formato de cada entrada: -->
+### T2.5 · Benchmark de latencia de referencia (yolo11s preentrenado)
+
+- **Hipótesis:** medir `yolo11s` preentrenado (COCO, sin entrenar) con el benchmark común deja la referencia de velocidad
+  contra la que se compararán los modelos entrenados; se espera que la latencia esté dominada por la inferencia y no por el
+  preprocesado ni el NMS.
+- **Configuración:** `configs/benchmark-yolo11s-pretrained.yaml` — `yolo11s.pt`, `imgsz` 416, lote de 1, 10 pasadas de
+  *warm-up*, 100 imágenes del test del split del proyecto muestreadas con semilla 42; CPU (Intel Core i7, torch 2.15.0+cpu).
+- **Resultado:** mediana 121,4 ms por imagen, p95 154,3 ms, 8,2 FPS. La inferencia explica 119,1 ms de la mediana; el
+  preprocesado (1,0 ms) y el postprocesado/NMS (1,4 ms) son marginales. JSON:
+  [`results/E2/benchmark-yolo11s-pretrained.json`](../../results/E2/benchmark-yolo11s-pretrained.json).
+- **Decisión:** queda fijado el benchmark común (`src/benchmark.py` + ese YAML): los modelos de la comparación A se miden
+  con el mismo script, muestreo y métricas. En CPU, `yolo11s` a 416 px queda lejos del tiempo real (~8 FPS), así que la
+  demo en video (épica 4) va a necesitar GPU, un modelo más chico o menor resolución; se decidirá con los datos de la
+  comparación A.
 
 ### T2.1 · Reproducibilidad del pipeline de entrenamiento
 
@@ -48,16 +61,9 @@ Total completado: <X>/<Y> story points.
 
 ## 5. Aspectos relevantes
 
-<!-- Se arma al cerrar la épica, a partir de los comentarios de los issues. Concreto, no genérico.
-     - Decisiones técnicas y su justificación.
-     - Problemas que surgieron y cómo se resolvieron.
-     - Desviaciones del plan (tickets abandonados, SP reales mayores a los estimados, tareas movidas). -->
-
 <decisiones, problemas y desviaciones>
 
 ## 6. Métricas clave
-
-<!-- Las pocas cifras que resumen la épica, con enlace al JSON de `results/` o al snapshot `results/snapshots/epica-NN.json`. -->
 
 | Métrica | Valor | Fuente |
 |---|---|---|
@@ -65,14 +71,10 @@ Total completado: <X>/<Y> story points.
 
 ## 7. Insumos para el paper
 
-<!-- Qué sección del informe alimenta cada resultado de esta épica: Metodología, Resultados, Análisis, Conclusiones. -->
-
 | Resultado o decisión | Sección del paper |
 |---|---|
 | <qué> | <dónde va> |
 
 ## 8. Pendientes y arrastres
-
-<!-- Tickets sin completar, deuda técnica detectada, cosas para atender en una épica posterior. Si no hay, escribilo. -->
 
 <pendientes>
