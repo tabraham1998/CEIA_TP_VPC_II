@@ -65,11 +65,11 @@ def test_load_config_rejects(tmp_path, text, fragment):
 
 def test_train_args_fix_seed_and_output(tmp_path):
     config = train.load_config(write(tmp_path, VALID_YAML))
-    args = train.train_args(config, Path("/d/data.yaml"), "exp-b")
+    args = train.train_args(config, Path("/d/data.yaml"), "exp-b", device="cpu")  # sin torch: el CI no lo instala
     assert args["seed"] == 42 and args["deterministic"] is True
     assert args["data"] == "/d/data.yaml" and args["name"] == "exp-b" and args["exist_ok"] is False
     assert args["project"].endswith("runs/E2")
-    assert args["epochs"] == 3
+    assert args["epochs"] == 3 and args["device"] == "cpu"
 
 
 def fake_results(ap_class_index):
