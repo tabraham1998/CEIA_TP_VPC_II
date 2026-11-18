@@ -4,11 +4,11 @@
 epic: E3
 model: rtdetr-l.pt          # pesos preentrenados en COCO; Ultralytics los descarga solo
 task: detect
-notes: Comparación B (T3.6). RT-DETR-L con el mismo split y semilla que el baseline; 30 épocas sobre el 50 % de train (presupuesto provisorio).
+notes: Comparación B (T3.6). RT-DETR-L con el mismo split y semilla que el baseline; 30 épocas sobre todo el train (presupuesto provisorio).
 train:
   epochs: 30
   imgsz: 416
   batch: 16
   workers: 4
   plots: false
-  fraction: 0.5            # la mitad de train (3.667 imágenes) para que entre en ~4-5 h en la Mac; igualar con T2.2
+  fraction: 1.0            # todo el train del split nuevo (7.335 imágenes), como el baseline
