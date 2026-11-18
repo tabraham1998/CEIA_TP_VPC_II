@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "benchmark-yolo11s-baseline",
+  "epic": "E3",
+  "kind": "benchmark",
+  "status": "ok",
+  "created_at": "2026-11-18T20:26:06Z",
+  "notes": "Latencia del baseline yolo11s (T2.2) medida en la misma máquina que rtdetr-l: MPS (Apple M5 Pro). La referencia de T2.5 es de CPU Intel y no es comparable.",
+  "git": {
+    "commit": "3aa316afa89a546371dfeb60962d1f8546a7c05f",
+    "dirty": false
+  },
+  "seed": 42,
+  "split_hash": "sha256:937ca50301801f6ec0626eabcb4ee3109f094fb0a13619b8fd952fcf899a6dbd",
+  "config": "configs/benchmark-yolo11s-pretrained.yaml",
+  "model": {
+    "name": "baseline-yolo11s",
+    "task": "detect",
+    "weights_url": "https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.2/baseline-yolo11s.pt"
+  },
+  "hyperparams": null,
+  "metrics": {
+    "latency_ms": 21.17941598407924,
+    "latency_p95_ms": 21.969018410891294,
+    "latency_mean_ms": 21.19988237391226,
+    "fps": 47.2156550847157,
+    "stages_ms": {
+      "preprocess": 0.1938545610755682,
+      "inference": 20.760145504027605,
+      "postprocess": 0.1996249775402248
+    },
+    "n_images": 100
+  },
+  "hardware": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.15",
+    "device": "mps",
+    "torch": "2.15.0"
+  },
+  "extra": {
+    "imgsz": 416,
+    "warmup": 10,
+    "batch": 1,
+    "images_dir": "data/processed/garbage-resplit/test/images"
+  }
+}
