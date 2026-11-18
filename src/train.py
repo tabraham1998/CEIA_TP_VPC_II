@@ -151,15 +151,24 @@ def evaluate(weights: Path, data: Path, split: str, imgsz: int, device: Any) -> 
     return metrics
 
 
-def run(config: Mapping[str, Any], data: Path, run_id: str, config_path: str) -> Path:
+def last_checkpoint(epic: str, run_id: str) -> Path:
+    """Checkpoint de la última época de una corrida, desde el que se reanuda con --resume."""
+    return REPO_ROOT / RUNS_DIR / epic / run_id / "weights" / "last.pt"
+
+
+def run(config: Mapping[str, Any], data: Path, run_id: str, config_path: str, resume: bool = False) -> Path:
     from ultralytics import YOLO
 
     args = train_args(config, data, run_id)
     model_info = {"name": Path(config["model"]).stem, "task": config["task"], "weights_url": config["weights_url"]}
     common = {"epic": config["epic"], "kind": "train", "run_id": run_id, "model": model_info, "config": config_path}
     try:
-        model = YOLO(config["model"], task=config["task"])
-        model.train(**args)
+        if resume:  # Ultralytics retoma con los argumentos guardados en el checkpoint (semilla, épocas, resolución)
+            model = YOLO(str(last_checkpoint(config["epic"], run_id)))
+            model.train(resume=True)
+        else:
+            model = YOLO(config["model"], task=config["task"])
+            model.train(**args)
         trainer = model.trainer
         best = Path(trainer.best)
         imgsz = int(trainer.args.imgsz)
@@ -177,6 +186,8 @@ def run(config: Mapping[str, Any], data: Path, run_id: str, config_path: str) ->
         "data": str(data),
         "curves": read_curves(Path(trainer.save_dir) / "results.csv"),
     }
+    if resume:
+        extra["resumed"] = True  # la corrida se interrumpió y se reanudó desde last.pt
     return log_run(**common, hyperparams=hyperparams, metrics=metrics, notes=config["notes"], extra=extra)
 
 
@@ -185,6 +196,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", type=Path, required=True, help="YAML del experimento")
     parser.add_argument("--run-id", help="identificador de la corrida (por defecto, el run_id del YAML o su nombre)")
     parser.add_argument("--data", type=Path, help="data.yaml del split (por defecto, el del YAML o el split del proyecto)")
+    parser.add_argument("--resume", action="store_true", help="reanudar una corrida interrumpida desde su last.pt")
     args = parser.parse_args(argv)
 
     try:
@@ -205,8 +217,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{target} ya existe: usá otro --run-id.", file=sys.stderr)
         return 1
 
+    if args.resume and not last_checkpoint(config["epic"], run_id).is_file():
+        print(f"No hay checkpoint para reanudar en {last_checkpoint(config['epic'], run_id)}.", file=sys.stderr)
+        return 1
+
     try:
-        path = run(config, data, run_id, args.config.as_posix())
+        path = run(config, data, run_id, args.config.as_posix(), resume=args.resume)
     except Exception as exc:
         print(f"La corrida falló y quedó registrada con status failed: {exc!r}", file=sys.stderr)
         return 2

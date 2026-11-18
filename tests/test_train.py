@@ -128,3 +128,10 @@ def test_read_curves(tmp_path):
     curves = train.read_curves(csv_path)
     assert curves == {"epoch": [1.0, 2.0], "metrics/mAP50(B)": [0.10, 0.25], "train/box_loss": [1.7, 1.5]}
     assert train.read_curves(tmp_path / "nope.csv") == {}
+
+
+def test_main_resume_requires_checkpoint(tmp_path, capsys):
+    cfg = write(tmp_path, VALID_YAML, name="no-such-run-xyz.yaml")
+    data = write(tmp_path, "names: []\n", name="data.yaml")
+    assert train.main(["--config", str(cfg), "--data", str(data), "--resume"]) == 1
+    assert "No hay checkpoint" in capsys.readouterr().err
