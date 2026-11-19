@@ -1,0 +1,12 @@
+# T3.6 · Comparación B: RT-DETR-L con el mismo presupuesto que el baseline de T2.2 (#18, #9): 50 épocas, 416 px, lote 16, train completo.
+epic: E3
+model: rtdetr-l.pt          # pesos preentrenados en COCO; Ultralytics los descarga solo
+task: detect
+notes: Comparación B (T3.6). RT-DETR-L con el mismo split, semilla y presupuesto que el baseline yolo11s (50 épocas, 416 px, lote 16, train completo, sin tratar el desbalance).
+train:
+  epochs: 50
+  imgsz: 416
+  batch: 16
+  workers: 4
+  plots: false
+  fraction: 1.0            # todo el train del split nuevo (7.335 imágenes), como el baseline
