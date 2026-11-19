@@ -1,0 +1,12 @@
+# Ablación de resolución (T2.2): 416 contra 640 px con el mismo presupuesto corto de épocas, para justificar la resolución del baseline.
+epic: E2
+model: yolo11s.pt
+task: detect
+weights_url: https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.2/ablation-res416-yolo11s.pt
+notes: Ablación de resolución, 416 px, 15 épocas.
+train:
+  epochs: 15
+  imgsz: 416
+  batch: 16
+  workers: 4
+  plots: false

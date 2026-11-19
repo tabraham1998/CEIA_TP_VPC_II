@@ -7,7 +7,7 @@ El PR del último ticket de la épica (etiqueta `cierra-epica`) completa TODAS l
 # Épica 2 · Detección (baseline)
 
 **Fechas:** 16 de noviembre de 2026 a <fecha de cierre>
-**PRs:** #46 (T2.5), <#N del PR de T2.1, …>
+**PRs:** #46 (T2.5), #47 (T2.1), <#N del PR de T2.2, …>
 
 ## 1. Backlog comprometido vs. completado
 
@@ -58,6 +58,20 @@ Total completado: <X>/<Y> story points.
 - **Configuración:** [`configs/smoke-yolo11n.yaml`](../../configs/smoke-yolo11n.yaml): `yolo11n.pt` preentrenado, 3 épocas sobre el 25 % de train, `imgsz` 416, lote 16, MPS (Apple M4). Split `data/splits.json`. Dos corridas con `--run-id` distinto, desde el commit 5567fc10.
 - **Resultado:** las dos corridas dieron métricas idénticas en valid y en test, global y por clase (diferencia 0). JSON: [`smoke-yolo11n-a`](../../results/E2/smoke-yolo11n-a.json) y [`smoke-yolo11n-b`](../../results/E2/smoke-yolo11n-b.json). Las cifras absolutas no son informativas (3 épocas sobre un cuarto de los datos) y no van al informe. La corrida `b` figura con `git.dirty: true` solo porque el JSON de `a` todavía no estaba commiteado; el código era el mismo.
 - **Decisión:** el pipeline es reproducible en MPS y queda como base para T2.2 en adelante. Queda pendiente confirmar el determinismo en CUDA (Colab) en la primera corrida que se haga ahí.
+
+### T2.2 · Baseline de detección (yolo11s preentrenado, 416 px)
+
+- **Hipótesis:** `yolo11s` preentrenado en COCO, ajustado 50 épocas a la resolución nativa del dataset y sin tratar el desbalance, da una referencia razonable para el resto del proyecto. Se espera el peor rendimiento en las clases con menos instancias.
+- **Configuración:** [`configs/baseline-yolo11s.yaml`](../../configs/baseline-yolo11s.yaml): `yolo11s.pt`, 50 épocas, `imgsz` 416, lote 16, semilla 42, `deterministic`, split `data/splits.json`. MPS (Apple M4). Pesos en el release [`weights-t2.2`](https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/tag/weights-t2.2).
+- **Resultado:** mAP50 0,698 y mAP50-95 0,502 en valid; **mAP50 0,647 y mAP50-95 0,459 en test**. mAP50-95 por clase en test: METAL 0,547 · GLASS 0,488 · PLASTIC 0,483 · PAPER 0,468 · CARDBOARD 0,448 · BIODEGRADABLE 0,322. Las curvas de las 50 épocas están en `extra.curves`. JSON: [`baseline-yolo11s`](../../results/E2/baseline-yolo11s.json).
+- **Decisión:** queda como baseline de la épica. La hipótesis sobre el desbalance no se cumple: la clase con más instancias, BIODEGRADABLE, es la de peor mAP50-95. Sus imágenes tienen muchos objetos chicos y amontonados, así que el problema parece de localización y no de cantidad de ejemplos. Se analiza en T2.3 antes de decidir el tratamiento del desbalance en T2.4.
+
+### T2.2 · Ablación de resolución (416 contra 640 px)
+
+- **Hipótesis:** las imágenes del dataset son de 416×416 px, así que entrenar a 640 px solo las agranda: no debería mejorar la precisión y cuesta más cómputo.
+- **Configuración:** [`configs/ablation-res416-yolo11s.yaml`](../../configs/ablation-res416-yolo11s.yaml) y [`configs/ablation-res640-yolo11s.yaml`](../../configs/ablation-res640-yolo11s.yaml): mismo modelo, semilla y split que el baseline, 15 épocas cada una para que la ablación sea corta.
+- **Resultado:** en test, 416 px da mAP50 0,596 y mAP50-95 0,413; 640 px da mAP50 0,577 y mAP50-95 0,398. 640 px no mejora en ninguna métrica global y cada época tardó unas 2,5 veces más en MPS (unos 4 min contra unos 10,5 min por época según `extra.curves.time`; parte de la diferencia puede deberse a que la máquina estuvo con poca memoria durante la corrida de 640). JSON: [`ablation-res416-yolo11s`](../../results/E2/ablation-res416-yolo11s.json) y [`ablation-res640-yolo11s`](../../results/E2/ablation-res640-yolo11s.json).
+- **Decisión:** se confirma 416 px para el baseline y para los experimentos siguientes. La corrida de 640 px se cortó en la época 10 por falta de memoria en la máquina y se reanudó desde su checkpoint con `--resume` (queda `extra.resumed: true` en el JSON); el resto de la configuración no cambió.
 
 ## 5. Aspectos relevantes
 

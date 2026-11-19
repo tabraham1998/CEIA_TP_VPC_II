@@ -173,6 +173,7 @@ El script entrena sobre el split del paso 5 con semilla 42 y operaciones determi
 
 - **El YAML** define `epic`, `model` (por ejemplo `yolo11n.pt`), `task` (`detect` o `segment`), `notes`, opcionalmente `run_id`, `data` y `weights_url`, y en `train` cualquier argumento de entrenamiento de Ultralytics (`epochs` es obligatorio). La semilla, el split y la carpeta de salida los fija el pipeline y no se pueden pisar.
 - **Dispositivo:** elige solo CUDA (Colab), MPS (Mac con Apple Silicon) o CPU, en ese orden. Se puede forzar con `train.device`.
+- **Reanudar una corrida interrumpida** (por ejemplo, si la máquina se suspendió): `--resume` sigue desde `runs/<épica>/<run_id>/weights/last.pt` con los argumentos guardados en el checkpoint, y al terminar evalúa y registra igual. El JSON queda con `extra.resumed: true`.
 - **Repetir una corrida** con el mismo YAML: `--run-id <otro-id>`. Un `run_id` que ya tiene JSON no se pisa.
 - **En Colab:** armá el split con `--copy`, subilo y pasá su `data.yaml` con `--data /content/garbage-resplit/data.yaml`. Antes de entrenar, corregí la línea `path:` de ese `data.yaml` para que apunte a la carpeta subida.
 
