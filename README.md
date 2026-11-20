@@ -195,6 +195,8 @@ python src/error_analysis.py --weights <pesos.pt> --weights-url <enlace> --devic
 
 Cruza las detecciones con las etiquetas de **valid** (con IoU 0,5 y el umbral de confianza que maximiza el F1 global, o el que se pase con `--conf`) y registra la matriz de confusión, el recall por tamaño de objeto y por densidad de la imagen, y el AP50 por clase. Las figuras (matriz, curvas P-R, peores falsos positivos y negativos de cada clase) y la lectura están en `notebooks/analisis_errores_baseline.ipynb`; para correrlo, apuntá la variable de entorno `BASELINE_WEIGHTS` a los pesos del baseline (release `weights-t2.2`). El test no se usa: se reserva para las cifras finales.
 
+Para analizar otro modelo, pasá `--model-name`, `--run-id` y sus pesos (la comparación del baseline con RT-DETR-L está en `notebooks/analisis_errores_comparacion_A_B.ipynb` y solo lee los dos JSON).
+
 ### 7. Abrir el notebook de la prueba de concepto
 
 ```bash
