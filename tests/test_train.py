@@ -120,6 +120,121 @@ def test_main_rejects_bad_config(tmp_path):
     assert train.main(["--config", str(write(tmp_path, "epic: E9\n"))]) == 1
 
 
+# --- Corridas en varias sesiones y avance legible ---------------------------------------------------------------
+
+from datetime import datetime  # noqa: E402
+
+
+@pytest.mark.parametrize(
+    "seconds, text",
+    [(40, "40 s"), (95, "1 min 35 s"), (3720, "1 h 02 min"), (0, "0 s"), (-5, "0 s")],
+)
+def test_fmt_duration(seconds, text):
+    assert train.fmt_duration(seconds) == text
+
+
+def write_results_csv(run_dir: Path, epochs: int):
+    run_dir.mkdir(parents=True, exist_ok=True)
+    rows = ["epoch,metrics/mAP50(B)"] + [f"{i + 1},0.{i}" for i in range(epochs)]
+    (run_dir / "results.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+
+def test_completed_epochs(tmp_path):
+    assert train.completed_epochs(tmp_path / "nada") == 0
+    write_results_csv(tmp_path / "r", 0)
+    assert train.completed_epochs(tmp_path / "r") == 0
+    write_results_csv(tmp_path / "r", 14)
+    assert train.completed_epochs(tmp_path / "r") == 14
+
+
+def test_find_resume_point(tmp_path):
+    run_dir = tmp_path / "r"
+    assert train.find_resume_point(run_dir) is None
+    write_results_csv(run_dir, 3)
+    assert train.find_resume_point(run_dir) is None  # hay épocas pero no last.pt
+    (run_dir / "weights").mkdir()
+    (run_dir / "weights" / "last.pt").write_bytes(b"x")
+    assert train.find_resume_point(run_dir) == (run_dir / "weights" / "last.pt", 3)
+
+
+def test_resume_message_says_from_where_and_how_much_is_left():
+    message = train.resume_message(14, 30, "mi-corrida")
+    assert "época 15 de 30" in message and "14 completas" in message and "faltan 16" in message
+    assert "nada que retomar" in train.resume_message(30, 30, "mi-corrida")
+
+
+def test_format_progress_estimates_from_this_session():
+    # Retomada tras 14 épocas: la sesión hizo las épocas 15 y 16 en 20 minutos (10 por época); faltan 14.
+    line = train.format_progress(16, 30, 15, 1200, 600, 0.4321, datetime(2026, 11, 18, 10, 0))
+    assert "Época 16/30 (53%)" in line and "mAP50 valid 0.432" in line
+    assert "esta época 10 min 00 s (promedio 10 min 00 s)" in line
+    assert "faltan 14 épocas ≈ 2 h 20 min" in line and "hacia las 12:20" in line
+    assert "esta sesión: 20 min 00 s" in line
+
+
+def test_format_progress_last_epoch_and_no_metric():
+    line = train.format_progress(30, 30, 1, 3000, 90, None, datetime(2026, 11, 18, 10, 0))
+    assert "mAP50" not in line and "faltan" not in line and "evaluación final" in line
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 0.0
+
+    def __call__(self):
+        return self.now
+
+
+def test_progress_logger_prints_every_n_epochs_and_the_last(capsys):
+    clock = FakeClock()
+    logger = train.ProgressLogger(every=2, first_epoch=1, clock=clock)
+    for epoch in range(5):  # trainer.epoch va de 0 a 4; son 5 épocas en total
+        clock.now += 60
+        logger(SimpleNamespace(epoch=epoch, epochs=5, metrics={"metrics/mAP50(B)": 0.5}))
+    lines = [ln for ln in capsys.readouterr().out.splitlines() if ln.startswith("[train]")]
+    assert [("Época 2/5" in ln, "Época 4/5" in ln, "Época 5/5" in ln) for ln in lines] == [
+        (True, False, False), (False, True, False), (False, False, True),
+    ]
+
+
+def test_progress_logger_survives_missing_metrics(capsys):
+    train.ProgressLogger(clock=FakeClock())(SimpleNamespace(epoch=0, epochs=3, metrics=None))
+    assert "Época 1/3" in capsys.readouterr().out
+
+
+def test_progress_logger_ignores_the_final_validation_call(capsys):
+    train.ProgressLogger(clock=FakeClock())(SimpleNamespace(epoch=3, epochs=3, metrics={}))  # Ultralytics: epoch == epochs
+    assert capsys.readouterr().out == ""
+
+
+def test_format_progress_singular():
+    assert "falta 1 época ≈" in train.format_progress(29, 30, 1, 2900, 100, 0.5, datetime(2026, 11, 18, 10, 0))
+
+
+def test_record_session_appends(tmp_path):
+    run_dir = tmp_path / "r"
+    assert [s["started_at_epoch"] for s in train.record_session(run_dir, 0)] == [0]
+    assert [s["started_at_epoch"] for s in train.record_session(run_dir, 14)] == [0, 14]
+
+
+def test_train_args_project_dir(tmp_path):
+    config = train.load_config(write(tmp_path, VALID_YAML))
+    args = train.train_args(config, Path("/d/data.yaml"), "exp-b", device="cpu", project_dir=tmp_path / "drive")
+    assert args["project"] == str((tmp_path / "drive" / "E2").resolve())
+
+
+def test_main_rejects_existing_run_dir_without_resume(tmp_path, capsys):
+    cfg = write(tmp_path, VALID_YAML)
+    data = tmp_path / "data.yaml"
+    data.write_text("x: 1\n")
+    (tmp_path / "out" / "E2" / "exp-a").mkdir(parents=True)
+    code = train.main(["--config", str(cfg), "--data", str(data), "--project-dir", str(tmp_path / "out")])
+    assert code == 1 and "--resume" in capsys.readouterr().err
+
+
+def test_main_rejects_bad_log_every(tmp_path):
+    assert train.main(["--config", str(write(tmp_path, VALID_YAML)), "--log-every", "0"]) == 1
+
 def test_read_curves(tmp_path):
     csv_path = tmp_path / "results.csv"
     csv_path.write_text(
@@ -130,8 +245,12 @@ def test_read_curves(tmp_path):
     assert train.read_curves(tmp_path / "nope.csv") == {}
 
 
-def test_main_resume_requires_checkpoint(tmp_path, capsys):
+def test_main_resume_without_checkpoint_starts_from_scratch(tmp_path, monkeypatch):
+    """Con --resume y sin checkpoint, `run` arranca de cero (el mismo comando sirve en todas las sesiones)."""
+    calls = []
+    monkeypatch.setattr(train, "run", lambda *args: calls.append(args) or tmp_path / "x.json")
+    monkeypatch.setattr(Path, "relative_to", lambda self, other: self)
     cfg = write(tmp_path, VALID_YAML, name="no-such-run-xyz.yaml")
     data = write(tmp_path, "names: []\n", name="data.yaml")
-    assert train.main(["--config", str(cfg), "--data", str(data), "--resume"]) == 1
-    assert "No hay checkpoint" in capsys.readouterr().err
+    assert train.main(["--config", str(cfg), "--data", str(data), "--project-dir", str(tmp_path / "out"), "--resume"]) == 0
+    assert len(calls) == 1 and calls[0][5] is True  # resume=True

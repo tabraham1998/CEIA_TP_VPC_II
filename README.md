@@ -175,6 +175,14 @@ El script entrena sobre el split del paso 5 con semilla 42 y operaciones determi
 - **Dispositivo:** elige solo CUDA (Colab), MPS (Mac con Apple Silicon) o CPU, en ese orden. Se puede forzar con `train.device`.
 - **Reanudar una corrida interrumpida** (por ejemplo, si la máquina se suspendió): `--resume` sigue desde `runs/<épica>/<run_id>/weights/last.pt` con los argumentos guardados en el checkpoint, y al terminar evalúa y registra igual. El JSON queda con `extra.resumed: true`.
 - **Repetir una corrida** con el mismo YAML: `--run-id <otro-id>`. Un `run_id` que ya tiene JSON no se pisa.
+- **Avance en pantalla:** por cada época imprime una línea `[train]` con el avance, el mAP50 de valid, lo que tardó y cuánto falta (con una hora estimada de fin). `--log-every N` la imprime cada N épocas.
+- **Corridas largas en varias sesiones (Colab, o cortes del equipo):** guardá la salida fuera de la sesión con `--project-dir` (por ejemplo, una carpeta de Drive) y retomá con el mismo comando más `--resume`:
+
+  ```bash
+  python src/train.py --config configs/rtdetr-l.yaml --run-id rtdetr-l-final --project-dir /content/drive/MyDrive/vpc2/runs --resume
+  ```
+
+  Si hay un entrenamiento a medias, sigue desde la última época completa y avisa desde cuál retoma y cuánto falta; si no hay nada, arranca de cero. Una interrupción a mano (Ctrl-C) no se registra como fallida. La corrida termina en un solo JSON, con las sesiones usadas en `extra.sessions`. Una corrida retomada puede no dar exactamente los mismos números que una sin cortes (en una prueba de 4 épocas el mAP50 de valid dio 0,052 contra 0,054), así que si el resultado va al informe, aclará en la bitácora que se entrenó en varias sesiones.
 - **En Colab:** armá el split con `--copy`, subilo y pasá su `data.yaml` con `--data /content/garbage-resplit/data.yaml`. Antes de entrenar, corregí la línea `path:` de ese `data.yaml` para que apunte a la carpeta subida.
 
 `configs/smoke-yolo11n.yaml` es una corrida corta (3 épocas sobre el 25 % de train) que sirve para probar que todo funciona; no es un experimento del informe.

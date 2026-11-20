@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "benchmark-rtdetr-l-b",
+  "epic": "E3",
+  "kind": "benchmark",
+  "status": "ok",
+  "created_at": "2026-11-18T20:26:02Z",
+  "notes": "Latencia de rtdetr-l entrenado (T3.6), medida en MPS (Apple M5 Pro). Mismo benchmark y mismas 100 imágenes que el baseline.",
+  "git": {
+    "commit": "14d08475822cf206710ecafb22f2afdad8a8cb56",
+    "dirty": false
+  },
+  "seed": 42,
+  "split_hash": "sha256:937ca50301801f6ec0626eabcb4ee3109f094fb0a13619b8fd952fcf899a6dbd",
+  "config": "configs/benchmark-yolo11s-pretrained.yaml",
+  "model": {
+    "name": "best",
+    "task": "detect",
+    "weights_url": "https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t3.6/rtdetr-l-b.pt"
+  },
+  "hyperparams": null,
+  "metrics": {
+    "latency_ms": 253.50127049023286,
+    "latency_p95_ms": 260.38263772497885,
+    "latency_mean_ms": 254.1773591202218,
+    "fps": 3.9447534052438957,
+    "stages_ms": {
+      "preprocess": 0.18989603267982602,
+      "inference": 253.2198954722844,
+      "postprocess": 0.07474998710677028
+    },
+    "n_images": 100
+  },
+  "hardware": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.15",
+    "device": "mps",
+    "torch": "2.15.0"
+  },
+  "extra": {
+    "imgsz": 416,
+    "warmup": 10,
+    "batch": 1,
+    "images_dir": "data/processed/garbage-resplit/test/images"
+  }
+}
