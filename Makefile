@@ -23,6 +23,6 @@ paper-data:
 	$(PY) src/paper_numbers.py
 
 paper: paper-data
-	cd paper && if command -v tectonic >/dev/null; then tectonic -X compile main.tex --outdir build; \
-	else mkdir -p build && latexmk -pdf -interaction=nonstopmode -outdir=build main.tex; fi
+	mkdir -p paper/build && cd paper && if command -v tectonic >/dev/null; then tectonic -X compile main.tex --outdir build; \
+	else latexmk -pdf -interaction=nonstopmode -outdir=build main.tex; fi
 	@echo "PDF en paper/build/main.pdf"
