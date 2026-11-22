@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "benchmark-res640-e50-yolo11s",
+  "epic": "E2",
+  "kind": "benchmark",
+  "status": "ok",
+  "created_at": "2026-11-22T12:56:13Z",
+  "notes": "T2.6: modelo de 640 px medido en la misma máquina que el baseline de 416 px.",
+  "git": {
+    "commit": "f60585cf8e305c39f0165d62f8c8e6c5020609af",
+    "dirty": false
+  },
+  "seed": 42,
+  "split_hash": "sha256:937ca50301801f6ec0626eabcb4ee3109f094fb0a13619b8fd952fcf899a6dbd",
+  "config": "configs/benchmark-yolo11s-pretrained.yaml",
+  "model": {
+    "name": "ablation-res640-e50-yolo11s",
+    "task": "detect",
+    "weights_url": "https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.6/ablation-res640-e50-yolo11s.pt"
+  },
+  "hyperparams": null,
+  "metrics": {
+    "latency_ms": 78.98222899530083,
+    "latency_p95_ms": 95.33984811569098,
+    "latency_mean_ms": 81.46545922267251,
+    "fps": 12.661075949875972,
+    "stages_ms": {
+      "preprocess": 1.2265834957361221,
+      "inference": 77.26641648332588,
+      "postprocess": 0.4068335110787302
+    },
+    "n_images": 100
+  },
+  "hardware": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.15",
+    "device": "mps",
+    "torch": "2.15.0"
+  },
+  "extra": {
+    "imgsz": 640,
+    "warmup": 10,
+    "batch": 1,
+    "images_dir": "data/processed/garbage-resplit/test/images"
+  }
+}
