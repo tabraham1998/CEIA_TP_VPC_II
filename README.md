@@ -187,6 +187,15 @@ El script entrena sobre el split del paso 5 con semilla 42 y operaciones determi
 
 `configs/smoke-yolo11n.yaml` es una corrida corta (3 épocas sobre el 25 % de train) que sirve para probar que todo funciona; no es un experimento del informe.
 
+### Train sobremuestreado por clase rara (T2.4)
+
+```bash
+python src/make_oversampled_split.py     # escribe data/processed/garbage-resplit-rfs/ (train.txt y data.yaml)
+python src/train.py --config configs/rtdetr-l-rfs.yaml --data data/processed/garbage-resplit-rfs/data.yaml
+```
+
+Repite en el train las imágenes con clases poco frecuentes (*repeat factor sampling* con la frecuencia de instancias; semilla 42, siempre el mismo resultado) y deja la tabla de cuánto cambia el reparto de clases. No copia imágenes y no toca valid, test ni `data/splits.json`: el `split_hash` de los registros es el mismo y las corridas siguen siendo comparables con el baseline.
+
 ### Análisis de errores de un modelo entrenado
 
 ```bash
