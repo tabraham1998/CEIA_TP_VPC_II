@@ -6,7 +6,7 @@ El PR del último ticket de la épica (etiqueta `cierra-epica`) completa TODAS l
 
 # Épica 2 · Detección (baseline)
 
-**Fechas:** 16 de noviembre de 2026 a <fecha de cierre: la del merge de T2.6>
+**Fechas:** 16 al 22 de noviembre de 2026
 **PRs:** #46 (T2.5), #47 (T2.1), #48 (T2.2), #52 (T2.3), #53 (T2.4), <#N del PR de T2.6>
 
 ## 1. Backlog comprometido vs. completado
@@ -99,10 +99,17 @@ O2 (segmentar), O4 (demo en video) y O5 (reproducibilidad). O5 se reforzó duran
 - **Resultado (test):** ninguna estrategia supera al control. mAP50 / mAP50-95: control 0,701 / 0,513, rfs 0,693 / 0,502, aug 0,692 / 0,507 (baseline `yolo11s`, 0,647 / 0,459). Por clase, rfs sube GLASS (+2,0 puntos de mAP50) y PLASTIC (+1,6) pero baja CARDBOARD (−4,4) y PAPER (−2,1), justo las clases raras que quería ayudar; aug baja GLASS (−3,5) y CARDBOARD (−2,4) y deja el resto igual. En valid con el mismo umbral de 0,55 en las tres, el recall en objetos chicos es 0,406 (control), 0,380 (rfs) y 0,416 (aug), y en imágenes de 16 o más objetos 0,552, 0,545 y 0,553: no hay mejora donde se esperaba. Lo único que se mueve a favor es el recall de PAPER en esas escenas con rfs (0,095 a 0,160) y de CARDBOARD (0,155 a 0,186), pero son pocas etiquetas y no se compensa con el resto. JSON: [`rtdetr-l-rfs`](../../results/E2/rtdetr-l-rfs.json), [`rtdetr-l-aug`](../../results/E2/rtdetr-l-aug.json), [`analisis-errores-rtdetr-l-rfs`](../../results/E2/analisis-errores-rtdetr-l-rfs.json), [`analisis-errores-rtdetr-l-aug`](../../results/E2/analisis-errores-rtdetr-l-aug.json).
 - **Decisión:** no se adopta ninguna: el modelo de T3.6 (`rtdetr-l-b50`) queda como mejor candidato y el desbalance se trata como no necesario con estas estrategias. Límites: una sola semilla por corrida y diferencias de menos de 1 punto globales, que no se pueden distinguir del ruido; no se probaron la pérdida ponderada ni el submuestreo de BIODEGRADABLE; el sobremuestreo duplica imágenes enteras, así que también repite sus objetos de BIODEGRADABLE. El registro `rtdetr-l-rfs` tiene `git.dirty: true` porque el JSON de `rtdetr-l-aug` estaba sin commitear mientras entrenaba; el código era el del commit registrado.
 
+### T2.6 · Ablación de resolución a 50 épocas (416 contra 640 px)
+
+- **Hipótesis:** la ablación de T2.2 (15 épocas) no fue concluyente porque ninguna corrida había convergido, como señaló @fecheromero en el PR #48. Con el mismo presupuesto que el baseline (50 épocas), 640 px podría mejorar los objetos chicos, que según T2.3 son la principal fuente de errores, aunque agrandar imágenes de 416×416 no agrega información.
+- **Configuración:** [`configs/ablation-res640-e50-yolo11s.yaml`](../../configs/ablation-res640-e50-yolo11s.yaml): igual al baseline salvo `imgsz` 640 (50 épocas, lote 16, semilla 42, mismo split). Se comparó contra `baseline-yolo11s`, que es la corrida de 416 px con 50 épocas. Entrenó en Colab (CUDA, Tesla T4) con `notebooks/colab_train.ipynb`; el baseline había entrenado en MPS. El análisis de errores (`src/error_analysis.py --imgsz 640`, valid, IoU 0,5) y el benchmark de latencia de los dos modelos se hicieron en la misma Mac (MPS, Apple M4). Pesos en el release [`weights-t2.6`](https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/tag/weights-t2.6).
+- **Resultado:** 640 px mejora menos de 1 punto. En test, mAP50 0,656 contra 0,647 y mAP50-95 0,462 contra 0,459; en valid, mAP50-95 0,509 contra 0,502. Por clase (mAP50-95 en test), sube BIODEGRADABLE (0,331 contra 0,322) y GLASS (0,502 contra 0,488), y bajan levemente CARDBOARD y PAPER. Con el mismo umbral de confianza (0,25), el recall en objetos chicos pasa de 0,288 a 0,303 y en imágenes de 16 o más objetos de 0,464 a 0,478, pero en objetos grandes baja de 0,786 a 0,770. Las dos curvas terminan estables: el mejor mAP50-95 en valid está en la época 48 (416) y 49 (640). En la misma máquina, la inferencia a 640 px tarda el doble: mediana de 79,0 ms (12,7 FPS) contra 37,6 ms (26,6 FPS). JSON: [`ablation-res640-e50-yolo11s`](../../results/E2/ablation-res640-e50-yolo11s.json), [`analisis-errores-res640-e50-conf025`](../../results/E2/analisis-errores-res640-e50-conf025.json), [`benchmark-baseline-yolo11s-416-t26`](../../results/E2/benchmark-baseline-yolo11s-416-t26.json) y [`benchmark-res640-e50-yolo11s`](../../results/E2/benchmark-res640-e50-yolo11s.json). También queda el análisis con el umbral de mejor F1 del modelo de 640 (0,20): [`analisis-errores-res640-e50`](../../results/E2/analisis-errores-res640-e50.json).
+- **Decisión:** se mantiene 416 px. La mejora es menor a 1 punto, el mismo margen que en T2.4 se consideró indistinguible del ruido con una sola semilla, y además las dos corridas entrenaron en hardware distinto. A cambio, 640 px duplica la latencia, lo que pesa para la demo en video. La ganancia en objetos chicos existe pero es chica: agrandar la imagen no resuelve el problema de las escenas densas. Límites: una semilla por resolución y entrenamiento en MPS contra CUDA. La latencia de `yolo11s` a 416 px en esta Mac (37,6 ms) es distinta de la medida en T3.6 en otra máquina (21,2 ms); solo se comparan mediciones hechas en la misma máquina.
+
 ## 5. Aspectos relevantes
 
 **Decisiones técnicas**
-- **Resolución de 416 px**, la nativa del dataset. La ablación corta de T2.2 (15 épocas) no fue concluyente porque ninguna corrida había convergido; T2.6 la repitió con 50 épocas (sección 4).
+- **Resolución de 416 px**, la nativa del dataset. La ablación corta de T2.2 (15 épocas) no fue concluyente porque ninguna corrida había convergido. T2.6 la repitió con 50 épocas: 640 px mejora menos de 1 punto de mAP y duplica la latencia, así que se mantiene 416 (sección 4).
 - **El desbalance no explica los errores.** BIODEGRADABLE tiene el 61 % de las instancias de train y es la peor clase (mAP50-95 en test 0,322 en el baseline). T2.3 mostró que el 96 % de los errores son objetos no detectados y que el recall cae con el tamaño del objeto y la densidad de la imagen; la clase importa poco. Por eso T2.4 apuntó a escenas densas y objetos chicos, y como ninguna estrategia mejoró, no se adopta ninguna.
 - **Las estrategias de T2.4 se probaron sobre RT-DETR-L** y no sobre `yolo11s`, porque ya era el mejor modelo con el mismo presupuesto (decisión del equipo, comentada en #11).
 - **Validación para decidir, test para reportar:** el análisis de errores y la elección de umbrales usan solo valid.
@@ -129,7 +136,9 @@ O2 (segmentar), O4 (demo en video) y O5 (reproducibilidad). O5 se reforzó duran
 | Baseline, errores que son objetos no detectados (valid) | 96 % (4.566 de 4.758) | [`analisis-errores-baseline`](../../results/E2/analisis-errores-baseline.json) |
 | Baseline, recall en objetos chicos / grandes (valid) | 0,29 / 0,79 | [`analisis-errores-baseline`](../../results/E2/analisis-errores-baseline.json) |
 | Latencia mediana en MPS: `yolo11s` / RT-DETR-L | 21,2 ms (47,2 FPS) / 252,2 ms (4,0 FPS) | [`benchmark-yolo11s-baseline`](../../results/E3/benchmark-yolo11s-baseline.json), [`benchmark-rtdetr-l-b50`](../../results/E3/benchmark-rtdetr-l-b50.json) |
-| <ablación de 640 px a 50 épocas, mAP50 / mAP50-95 en test> | <valor> | <enlace al JSON de T2.6> |
+| `yolo11s` a 640 px y 50 épocas, mAP50 / mAP50-95 en test | 0,656 / 0,462 | [`ablation-res640-e50-yolo11s`](../../results/E2/ablation-res640-e50-yolo11s.json) |
+| Latencia mediana en la misma Mac: `yolo11s` a 416 / 640 px | 37,6 ms (26,6 FPS) / 79,0 ms (12,7 FPS) | [`benchmark-baseline-yolo11s-416-t26`](../../results/E2/benchmark-baseline-yolo11s-416-t26.json), [`benchmark-res640-e50-yolo11s`](../../results/E2/benchmark-res640-e50-yolo11s.json) |
+| Snapshot de la épica | — | [`results/snapshots/epica-02.json`](../../results/snapshots/epica-02.json) |
 
 ## 7. Insumos para el paper
 
@@ -144,7 +153,7 @@ O2 (segmentar), O4 (demo en video) y O5 (reproducibilidad). O5 se reforzó duran
 
 ## 8. Pendientes y arrastres
 
-- **Determinismo en CUDA:** T2.1 lo comprobó en MPS. La corrida de T2.6 en Colab es la primera en CUDA, pero es una sola; no se repitió para comparar.
+- **Determinismo en CUDA:** T2.1 lo comprobó en MPS. La corrida de T2.6 en Colab es la primera en CUDA, pero es una sola; no se repitió para comparar. Tampoco se comparó la misma configuración entrenada en MPS y en CUDA.
 - **Una semilla por corrida:** las diferencias menores a 1 punto de mAP entre estrategias no se distinguen del ruido. Si sobra tiempo, repetir el control y la mejor estrategia con otra semilla.
 - **No se probaron** la pérdida ponderada por clase ni el submuestreo de BIODEGRADABLE (T2.4).
 - **Cambio de dominio:** en los videos de internet de T4.2 el baseline marca como PLASTIC remeras y bolsas, y no ve los objetos en la mano. Se mide en T4.1 (imágenes externas) y se discute en las conclusiones.
