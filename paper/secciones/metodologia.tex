@@ -1,0 +1,102 @@
+% Metodología (T5.2, #25): qué se hizo y por qué. Entre una y una página y media.
+% Las cifras son macros de generated/datos.tex; los resultados van en la sección de resultados (T5.3).
+\section{Metodología}
+\label{sec:metodologia}
+
+\subsection{Dataset y partición propia}
+\label{sec:datos}
+
+Se usa \emph{Garbage Classification~3} (v2) de Roboflow Universe~\cite{roboflow2022garbage}: \NumImagenes{}
+imágenes de $416\times416$ píxeles con \NumInstancias{} cajas delimitadoras de \NumClases{} clases
+(BIODEGRADABLE, CARDBOARD, GLASS, METAL, PAPER y PLASTIC). El dataset no trae máscaras, lo que condiciona el
+brazo de segmentación (Sección~\ref{sec:sam}).
+
+No se usó la partición original. Agrupa las imágenes según la categoría de origen y deja clases enteras fuera
+de alguna partición (el test original no tiene ninguna instancia de GLASS), lo que impide medir el rendimiento
+por clase. Además, al exportar, Roboflow rotó y volteó cada imagen al azar, así que una misma foto puede
+aparecer en dos particiones con otra orientación y filtrar información del entrenamiento a la evaluación.
+
+Se armó entonces una partición propia en dos pasos. Primero, se agrupan los casi duplicados: un \emph{hash}
+perceptual (pHash de 64 bits, distancia de Hamming $\le$ \UmbralHamming{}) propone pares candidatos y la
+correlación de píxeles ($\ge$ \UmbralCorrelacion{}, en la mejor de las orientaciones posibles) los confirma.
+Las dos medidas son invariantes a volteos y rotaciones de $90^\circ$, justamente las transformaciones que
+introdujo Roboflow. Se encontraron \NumGruposDuplicados{} grupos con \NumImagenesDuplicadas{} imágenes, y cada
+grupo va entero a una sola partición. Segundo, los grupos se reparten con estratificación iterativa
+multietiqueta~\cite{sechidis2011stratification}, usando como etiquetas las clases presentes en cada imagen,
+en proporciones de \PctTrain{}, \PctValid{} y \PctTest{}: \NumImagenesTrain{} imágenes de entrenamiento,
+\NumImagenesValid{} de validación y \NumImagenesTest{} de test. Respecto de la partición original cambiaron de
+partición \NumImagenesMovidas{} imágenes (\PctImagenesMovidas{}).
+
+La partición queda fija en un manifiesto versionado (\texttt{data/splits.json}), generado con semilla
+\Semilla{}, y su \emph{hash} se registra en cada corrida para garantizar que todas las comparaciones usan
+exactamente los mismos datos. Validación se usa para todas las decisiones (elección del umbral, análisis de
+errores, estrategias contra el desbalance) y test solo para reportar, para no ajustar el método a los datos de
+evaluación.
+
+El desbalance es marcado pero engañoso: BIODEGRADABLE concentra el \PctInstanciasBiodegradable{} de las
+instancias de entrenamiento, aunque aparece solo en el \PctImagenesBiodegradable{} de las imágenes, porque sus
+imágenes son escenas densas con muchos objetos chicos. Por eso el análisis de errores separa el efecto de la
+clase del efecto del tamaño y la densidad de los objetos (Sección~\ref{sec:resultados}).
+
+\subsection{Modelos}
+\label{sec:modelos}
+
+El detector principal es YOLO11~\cite{jocher2024yolo11} en su variante \emph{small} (\texttt{yolo11s}).
+Se eligió una arquitectura de una sola etapa~\cite{redmon2016yolo} porque el caso de uso, la separación de
+residuos sobre una cinta transportadora, exige inferencia en tiempo real~\cite{recyco2021amp}. La variante
+\emph{small} es un punto intermedio entre precisión y costo que entrena en una computadora personal. Además,
+la misma familia y la misma biblioteca ofrecen un modelo de segmentación de instancias
+(\texttt{yolo11s-seg}), así que la comparación entre detección y segmentación (comparación~A) cambia una sola
+cosa, la cabeza del modelo y la supervisión, y no la arquitectura ni el código de entrenamiento. Todos los
+modelos parten de pesos preentrenados en COCO~\cite{lin2014coco} y se ajustan sobre el dataset; con unas diez
+mil imágenes, entrenar desde cero no sería competitivo.
+
+Como segunda familia (comparación~B) se usa RT-DETR-L~\cite{zhao2024rtdetr}, un detector basado en
+\emph{transformers} sin supresión de no máximos, para contrastar si los errores dependen de la arquitectura o
+de los datos.
+
+\subsection{Entrenamiento y evaluación}
+\label{sec:entrenamiento}
+
+Cada experimento es un archivo YAML en \texttt{configs/} y se corre con un único comando
+(\texttt{src/train.py}), que fija la semilla (\Semilla{}), activa las operaciones deterministas y no permite
+que la configuración cambie la partición ni la semilla. El baseline entrena \Epocas{} épocas a \Resolucion{}
+píxeles, la resolución nativa del dataset, con lote de \Lote{} y el \emph{augmentation} por defecto de
+Ultralytics. Como entrenar a mayor resolución solo agranda imágenes que ya son de $416\times416$, se hizo una
+ablación de resolución con el mismo presupuesto de épocas para justificar la elección
+(Sección~\ref{sec:resultados}). Se evalúa el mejor \emph{checkpoint} de cada corrida, el de mayor
+\emph{fitness} de Ultralytics, que pondera sobre todo el mAP50-95.
+
+Las métricas son mAP50 y mAP50-95, globales y por clase, sobre validación y test. El análisis de errores
+empareja predicciones y etiquetas con IoU $\ge 0{,}5$ en validación, al umbral de confianza que maximiza el F1
+de cada modelo, y separa los errores en objetos no detectados, detecciones sin etiqueta y confusiones entre
+clases, desagregados por clase, tamaño del objeto y cantidad de objetos por imagen.
+
+La velocidad se mide con un \emph{benchmark} común para todos los modelos: lote de 1, \BenchWarmup{}
+inferencias de calentamiento y \BenchImagenes{} imágenes del test muestreadas con semilla fija, midiendo
+preprocesado, inferencia y posprocesado. Se reportan la mediana y el percentil 95 de la latencia total por
+imagen y los cuadros por segundo, siempre en la misma máquina, porque la latencia solo es comparable en el
+mismo hardware.
+
+\subsection{Máscaras de segmentación con SAM}
+\label{sec:sam}
+
+Como el dataset solo tiene cajas, las máscaras para entrenar el modelo de segmentación se generan
+automáticamente con \emph{Segment Anything} (SAM)~\cite{kirillov2023sam}, usando cada caja anotada como
+\emph{prompt}. SAM produce máscaras de buena calidad para objetos que no vio en su entrenamiento, y la caja
+resuelve qué objeto segmentar, lo que evita anotar a mano miles de máscaras. Así, detección y segmentación se
+entrenan sobre las mismas imágenes, la misma partición y los mismos objetos. La variante de SAM se elige
+comparando \texttt{sam\_b}, \texttt{sam\_l} y \texttt{sam\_h} en una muestra piloto, y la calidad de las
+máscaras se revisa visualmente sobre una muestra por clase antes de convertirlas al formato YOLO-seg. Estas
+máscaras son pseudoetiquetas: sus errores se trasladan al modelo de segmentación y a su evaluación, una
+limitación que se discute en las conclusiones.
+
+\subsection{Reproducibilidad}
+\label{sec:reproducibilidad}
+
+Cada corrida de entrenamiento, evaluación o \emph{benchmark} deja un JSON en \texttt{results/} con el
+\emph{commit}, si había cambios sin versionar, la semilla, el \emph{hash} de la partición, la configuración,
+el hardware y las métricas. Un CI valida en cada cambio el esquema de esos JSON, la consistencia de la
+partición y que no se versionen datos ni pesos. Ninguna cifra de este informe se escribe a mano: las tablas,
+las figuras y los números del texto se generan desde esos archivos. El código, los manifiestos y las
+instrucciones para reproducir todo están en el repositorio del proyecto.

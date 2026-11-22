@@ -1,0 +1,14 @@
+# T3.6 · Comparación B: RT-DETR-L contra el baseline YOLO11 (#18). Opcional: solo si E3 cierra antes del 29/11.
+# Presupuesto PROVISORIO (épocas, imgsz y batch) hasta que T2.2 fije el del baseline: deben igualarse antes de
+# la corrida final para que la comparación sea justa.
+epic: E3
+model: rtdetr-l.pt          # pesos preentrenados en COCO; Ultralytics los descarga solo
+task: detect
+notes: Comparación B (T3.6). RT-DETR-L con el mismo split y semilla que el baseline; 30 épocas sobre todo el train (presupuesto provisorio).
+train:
+  epochs: 30
+  imgsz: 416
+  batch: 16
+  workers: 4
+  plots: false
+  fraction: 1.0            # todo el train del split nuevo (7.335 imágenes), como el baseline

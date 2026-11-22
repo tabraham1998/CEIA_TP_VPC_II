@@ -1,0 +1,65 @@
+<!--
+Bitácora de la épica 3 (Segmentación y comparación). Creada por el primer PR con experimentos de la épica (T3.6, #18).
+Cada PR que agregue o modifique JSON de corridas en `results/E3/` suma su entrada en «Experimentos».
+El PR del último ticket de la épica (etiqueta `cierra-epica`) completa TODAS las secciones.
+-->
+
+# Épica 3 · Segmentación con máscaras y comparación
+
+**Fechas:** 18 de noviembre de 2026 a <fecha de cierre>
+**PRs:** <#N del PR de T3.6, …>
+
+## 1. Backlog comprometido vs. completado
+
+<!-- Se completa al cerrar la épica. -->
+
+| Ticket | SP | Estado |
+|---|---|---|
+| <T…> · <título> (#N) | <SP> | <estado> |
+
+Total completado: <X>/<Y> story points.
+
+## 2. Objetivos modificados
+
+| # | Objetivo |
+|---|---|
+| O1 | Detectar residuos en imágenes |
+| O2 | Segmentar residuos (máscaras) |
+| O3 | Comparar rendimiento: precisión y velocidad |
+| O4 | Demo en video |
+| O5 | Reproducibilidad (repo, dependencias, datos) |
+
+<O#>: <qué cambió, con la evidencia>.
+
+## 3. Objetivos no modificados
+
+<O#, O#, …>
+
+## 4. Experimentos
+
+### T3.6 · Comparación B: RT-DETR-L contra el baseline YOLO11 (opcional)
+
+- **Hipótesis:** una arquitectura de otra familia (RT-DETR, basada en transformers) puede igualar o mejorar la precisión del baseline `yolo11s` (T2.2), a costa de más latencia. La comparación pide mismo split, misma semilla y el mismo presupuesto de épocas.
+- **Configuración:** [`configs/rtdetr-l-50ep.yaml`](../../configs/rtdetr-l-50ep.yaml): `rtdetr-l.pt` preentrenado en COCO (32,0 M de parámetros), **50 épocas, igual que el baseline**, `imgsz` 416, lote 16, train completo, semilla 42, `deterministic`, split `data/splits.json`. MPS (Apple M5 Pro), una sola sesión. Pesos en el release [`weights-t3.6`](https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/tag/weights-t3.6) (`rtdetr-l-b50.pt`). Antes se hizo una corrida preliminar con 30 épocas ([`configs/rtdetr-l.yaml`](../../configs/rtdetr-l.yaml), 4,2 h): se conserva como dato de sensibilidad al presupuesto. Latencia con el benchmark común (`src/benchmark.py`: lote de 1, 10 pasadas de *warm-up*, 100 imágenes del test con semilla 42, `imgsz` 416), midiendo los dos modelos en esta misma máquina.
+- **Resultado:** con 50 épocas en ambos, en test RT-DETR-L da mAP50 0,701 y mAP50-95 0,513, contra 0,647 y 0,459 del baseline. Mejora en las seis clases (mAP50-95 en test, RT-DETR-L contra baseline): METAL 0,605 · 0,547, PLASTIC 0,544 · 0,483, GLASS 0,535 · 0,488, CARDBOARD 0,527 · 0,448, PAPER 0,515 · 0,468, BIODEGRADABLE 0,350 · 0,322. Precisión y recall en test: 0,782 y 0,627, contra 0,740 y 0,559. La latencia es mucho peor: mediana 252,2 ms (p95 262,3 ms, 4,0 FPS) contra 21,2 ms (p95 22,0 ms, 47,2 FPS) del baseline, unas 12 veces más. La mejor época fue la 45 (mAP50-95 de valid 0,5557) y la curva ya estaba casi plana: +0,008 en las últimas 10 épocas. Corrida preliminar de 30 épocas: mAP50 0,701 y mAP50-95 0,510 en test, es decir que las 20 épocas extra aportaron menos de 0,005. Curvas por época en `extra.curves`. JSON: [`rtdetr-l-b50`](../../results/E3/rtdetr-l-b50.json), [`benchmark-rtdetr-l-b50`](../../results/E3/benchmark-rtdetr-l-b50.json), [`benchmark-yolo11s-baseline`](../../results/E3/benchmark-yolo11s-baseline.json) y la preliminar [`rtdetr-l-b`](../../results/E3/rtdetr-l-b.json) con su [`benchmark-rtdetr-l-b`](../../results/E3/benchmark-rtdetr-l-b.json).
+- **Decisión:** RT-DETR-L gana en precisión con el mismo presupuesto y pierde claramente en velocidad: es el resultado de la comparación B para el informe. No se adopta como modelo principal; el trade-off queda para la discusión (O3). Cuidado al interpretarlo:
+  - **Una sola corrida y una sola semilla:** la diferencia de 0,05 en mAP50-95 es mayor que la que vimos por azar entre repeticiones (menos de 0,01), pero no se repitió con otras semillas.
+  - **Latencia sobre MPS con lote de 1:** los 252 ms pueden sobrestimar el costo de RT-DETR-L, porque los transformers rinden peor que las convoluciones con lotes chicos en MPS (en la validación con lote de 16 la inferencia dio unos 7 ms por imagen). Sirve para comparar los dos modelos en la misma máquina, no como cifra absoluta. La referencia de T2.5 (121 ms para `yolo11s` preentrenado) se midió en una CPU Intel y no es comparable con estas.
+  - **Tamaño:** RT-DETR-L tiene 32,0 M de parámetros y `yolo11s` unos 9,4 M; parte de la ganancia puede venir de la capacidad y no de la arquitectura. No se probó un RT-DETR más chico.
+  - **Desbalance:** igual que el baseline, no se trató; BIODEGRADABLE sigue siendo la peor clase (0,350).
+
+## 5. Aspectos relevantes
+
+<decisiones, problemas y desviaciones>
+
+## 6. Métricas clave
+
+<tabla con enlaces a los JSON de `results/`>
+
+## 7. Insumos para el paper
+
+<tabla: resultado o decisión → sección del paper>
+
+## 8. Pendientes y arrastres
+
+<pendientes>
