@@ -6,18 +6,21 @@ El PR del último ticket de la épica (etiqueta `cierra-epica`) completa TODAS l
 
 # Épica 2 · Detección (baseline)
 
-**Fechas:** 16 de noviembre de 2026 a <fecha de cierre>
-**PRs:** #46 (T2.5), #47 (T2.1), <#N del PR de T2.2, …>
+**Fechas:** 16 de noviembre de 2026 a <fecha de cierre: la del merge de T2.6>
+**PRs:** #46 (T2.5), #47 (T2.1), #48 (T2.2), #52 (T2.3), #53 (T2.4), <#N del PR de T2.6>
 
 ## 1. Backlog comprometido vs. completado
 
-<!-- Se completa al cerrar la épica. -->
-
 | Ticket | SP | Estado |
 |---|---|---|
-| <T…> · <título> (#N) | <SP> | <estado> |
+| T2.1 · Pipeline de entrenamiento y evaluación (#8) | 3 | ✅ Completado (PR #47) |
+| T2.2 · Entrenamiento del baseline (#9) | 3 | ✅ Completado (PR #48) |
+| T2.3 · Análisis de errores por clase (#10) | 3 | ✅ Completado (PR #52) |
+| T2.4 · Tratamiento del desbalance (#11) | 5 | ✅ Completado (PR #53), sobre RT-DETR-L en vez de `yolo11s` (ver sección 2) |
+| T2.5 · Benchmark de latencia (#12) | 3 | ✅ Completado (PR #46) |
+| T2.6 · Ablación de resolución a 50 épocas (#51) | 2 | ✅ Completado (<#N del PR de T2.6>, con el cierre de esta épica) |
 
-Total completado: <X>/<Y> story points.
+Total completado: 19/19 story points. El plan original de la épica eran 17 SP (T2.1 a T2.5); durante la épica se agregó T2.6 (2 SP), a partir de un comentario de @fecheromero en el PR #48.
 
 ## 2. Objetivos modificados
 
@@ -29,11 +32,12 @@ Total completado: <X>/<Y> story points.
 | O4 | Demo en video |
 | O5 | Reproducibilidad (repo, dependencias, datos) |
 
-<O#>: <qué cambió, con la evidencia>.
+- **O1 (detectar):** el mejor detector de la épica no es el previsto. El plan era trabajar todo sobre `yolo11s`, pero RT-DETR-L (T3.6, opcional de la épica 3) lo supera con el mismo presupuesto: mAP50-95 en test de 0,513 contra 0,459 ([`rtdetr-l-b50`](../../results/E3/rtdetr-l-b50.json), [`baseline-yolo11s`](../../results/E2/baseline-yolo11s.json)). Por eso T2.4 probó las estrategias contra el desbalance sobre RT-DETR-L, con una tabla que incluye también el baseline (decisión comentada en #11). `yolo11s` sigue siendo el baseline y la base de la comparación A (detección contra segmentación con la misma familia).
+- **O3 (comparar precisión y velocidad):** el benchmark de referencia de T2.5 se midió en CPU (121,4 ms, 8,2 FPS: [`benchmark-yolo11s-pretrained`](../../results/E2/benchmark-yolo11s-pretrained.json)). Las comparaciones entre modelos se hicieron después en una misma máquina con MPS (T3.6): `yolo11s` 21,2 ms y 47,2 FPS, RT-DETR-L 252,2 ms y 4,0 FPS ([`benchmark-yolo11s-baseline`](../../results/E3/benchmark-yolo11s-baseline.json), [`benchmark-rtdetr-l-b50`](../../results/E3/benchmark-rtdetr-l-b50.json)). La comparación precisión contra velocidad pasa a ser un resultado central: RT-DETR-L acierta más pero es unas 12 veces más lento.
 
 ## 3. Objetivos no modificados
 
-<O#, O#, …>
+O2 (segmentar), O4 (demo en video) y O5 (reproducibilidad). O5 se reforzó durante la épica: `src/train.py` corre cada experimento desde un YAML con semilla y operaciones deterministas fijas, y T2.1 comprobó que dos corridas iguales dan métricas idénticas.
 
 ## 4. Experimentos
 
@@ -97,20 +101,51 @@ Total completado: <X>/<Y> story points.
 
 ## 5. Aspectos relevantes
 
-<decisiones, problemas y desviaciones>
+**Decisiones técnicas**
+- **Resolución de 416 px**, la nativa del dataset. La ablación corta de T2.2 (15 épocas) no fue concluyente porque ninguna corrida había convergido; T2.6 la repitió con 50 épocas (sección 4).
+- **El desbalance no explica los errores.** BIODEGRADABLE tiene el 61 % de las instancias de train y es la peor clase (mAP50-95 en test 0,322 en el baseline). T2.3 mostró que el 96 % de los errores son objetos no detectados y que el recall cae con el tamaño del objeto y la densidad de la imagen; la clase importa poco. Por eso T2.4 apuntó a escenas densas y objetos chicos, y como ninguna estrategia mejoró, no se adopta ninguna.
+- **Las estrategias de T2.4 se probaron sobre RT-DETR-L** y no sobre `yolo11s`, porque ya era el mejor modelo con el mismo presupuesto (decisión del equipo, comentada en #11).
+- **Validación para decidir, test para reportar:** el análisis de errores y la elección de umbrales usan solo valid.
+
+**Problemas y cómo se resolvieron**
+- **La primera corrida del baseline entrenó en CPU:** Ultralytics no elige MPS solo en Mac. Se agregó la selección automática de dispositivo en `src/train.py` (CUDA, después MPS, después CPU) y se repitió la corrida.
+- **Corridas largas interrumpidas en la Mac:** la máquina se suspendió con la tapa cerrada y, en otra corrida, el sistema mató el entrenamiento por falta de memoria. Se agregó `--resume` (T2.2), después ampliado para entrenar en varias sesiones con la salida en Drive (T3.6). La ablación de 640 px de T2.2 quedó registrada con `extra.resumed: true`.
+- **El CI fallaba al importar torch:** un test de `src/train.py` llamaba a la selección de dispositivo, y el CI no instala torch. El test pasa el dispositivo explícito.
+- **Registros con `git.dirty: true`:** `smoke-yolo11n-b` y `rtdetr-l-rfs` se generaron mientras el JSON de otra corrida estaba sin commitear; el código era el del commit registrado. Queda documentado en cada entrada.
+- **Colab:** la clave de Roboflow mal cargada en los secretos hizo fallar la descarga del dataset en cadena. El notebook `notebooks/colab_train.ipynb` ahora frena ante cada error y limpia la clave.
+
+**Desviaciones del plan**
+- Se agregó T2.6 (+2 SP) para repetir la ablación de resolución con 50 épocas.
+- T2.4 se hizo sobre RT-DETR-L, como se explica arriba.
 
 ## 6. Métricas clave
 
 | Métrica | Valor | Fuente |
 |---|---|---|
-| <métrica> | <valor> | <enlace al JSON> |
+| Baseline `yolo11s`, mAP50 / mAP50-95 en test | 0,647 / 0,459 | [`baseline-yolo11s`](../../results/E2/baseline-yolo11s.json) |
+| Baseline, mAP50-95 en test de la mejor y la peor clase | METAL 0,547 · BIODEGRADABLE 0,322 | [`baseline-yolo11s`](../../results/E2/baseline-yolo11s.json) |
+| RT-DETR-L, mAP50 / mAP50-95 en test (mejor modelo de la épica) | 0,701 / 0,513 | [`rtdetr-l-b50`](../../results/E3/rtdetr-l-b50.json) |
+| T2.4, mAP50 / mAP50-95 en test: rfs y aug | 0,693 / 0,502 y 0,692 / 0,507 | [`rtdetr-l-rfs`](../../results/E2/rtdetr-l-rfs.json), [`rtdetr-l-aug`](../../results/E2/rtdetr-l-aug.json) |
+| Baseline, errores que son objetos no detectados (valid) | 96 % (4.566 de 4.758) | [`analisis-errores-baseline`](../../results/E2/analisis-errores-baseline.json) |
+| Baseline, recall en objetos chicos / grandes (valid) | 0,29 / 0,79 | [`analisis-errores-baseline`](../../results/E2/analisis-errores-baseline.json) |
+| Latencia mediana en MPS: `yolo11s` / RT-DETR-L | 21,2 ms (47,2 FPS) / 252,2 ms (4,0 FPS) | [`benchmark-yolo11s-baseline`](../../results/E3/benchmark-yolo11s-baseline.json), [`benchmark-rtdetr-l-b50`](../../results/E3/benchmark-rtdetr-l-b50.json) |
+| <ablación de 640 px a 50 épocas, mAP50 / mAP50-95 en test> | <valor> | <enlace al JSON de T2.6> |
 
 ## 7. Insumos para el paper
 
 | Resultado o decisión | Sección del paper |
 |---|---|
-| <qué> | <dónde va> |
+| Pipeline reproducible (`train.py`, YAML por experimento, semilla, `log_run`) y protocolo del benchmark | Metodología (ya escrito en T5.2) |
+| Baseline `yolo11s`: mAP global y por clase en test | Resultados |
+| Análisis de errores: no detectados, recall por tamaño y densidad, confusiones PAPER-CARDBOARD y GLASS-PLASTIC-METAL | Resultados y análisis |
+| El desbalance no es la causa; ninguna estrategia de T2.4 mejora | Resultados y Conclusiones |
+| RT-DETR-L contra `yolo11s`: precisión contra latencia | Resultados (comparación B) y Conclusiones |
+| Ablación de resolución (416 contra 640 px a 50 épocas) | Metodología (justificación de 416 px) y Resultados |
 
 ## 8. Pendientes y arrastres
 
-<pendientes>
+- **Determinismo en CUDA:** T2.1 lo comprobó en MPS. La corrida de T2.6 en Colab es la primera en CUDA, pero es una sola; no se repitió para comparar.
+- **Una semilla por corrida:** las diferencias menores a 1 punto de mAP entre estrategias no se distinguen del ruido. Si sobra tiempo, repetir el control y la mejor estrategia con otra semilla.
+- **No se probaron** la pérdida ponderada por clase ni el submuestreo de BIODEGRADABLE (T2.4).
+- **Cambio de dominio:** en los videos de internet de T4.2 el baseline marca como PLASTIC remeras y bolsas, y no ve los objetos en la mano. Se mide en T4.1 (imágenes externas) y se discute en las conclusiones.
+- **Elección del modelo para la demo (épica 4):** RT-DETR-L es el más preciso pero corre a unos 4 FPS en MPS; `yolo11s`, a unos 47. Hay que decidirlo en T4.3 según si la demo necesita tiempo real.
