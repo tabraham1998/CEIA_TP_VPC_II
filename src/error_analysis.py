@@ -371,6 +371,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-root", type=Path, default=Path("data/processed/garbage-resplit"))
     parser.add_argument("--conf", type=float, help="umbral de confianza; por defecto el que maximiza el F1 global")
     parser.add_argument("--device", help="dispositivo de Ultralytics (por defecto el que elija)")
+    parser.add_argument("--imgsz", type=int, default=IMAGE_SIZE,
+                        help=f"resolución de inferencia (por defecto {IMAGE_SIZE}; usar la de entrenamiento del modelo)")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args(argv)
 
@@ -381,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"No encuentro {root}/images. Armá el dataset con src/build_yolo_split.py.", file=sys.stderr)
         return 1
     gts = read_split(root / "images", root / "labels")
-    preds = predict(args.weights, root / "images", device=args.device)
+    preds = predict(args.weights, root / "images", imgsz=args.imgsz, device=args.device)
     conf_thr = args.conf if args.conf is not None else best_f1_threshold(gts, preds)[0]
     metrics = summarize(gts, preds, conf_thr)
     path = log_run(
@@ -390,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
         metrics=metrics, overwrite=args.overwrite,
         notes=(f"Análisis de errores sobre {args.split} con confianza >= {conf_thr} e IoU >= {IOU_THR}. "
                "Figuras y lectura en notebooks/analisis_errores_baseline.ipynb."),
-        extra={"split_analizado": args.split},
+        extra={"split_analizado": args.split, "imgsz": args.imgsz},
     )
     print(f"OK: análisis registrado en {path}")
     return 0
