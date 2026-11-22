@@ -29,6 +29,6 @@ Las tomas 8 y 9 están a propósito: el análisis de errores (T2.3) mostró que 
 
 ## Después de grabar
 
-1. Subir el archivo **original** del celular, sin editar, a la carpeta compartida del grupo.
-2. Agregarlo a [`data/videos.json`](../data/videos.json) con `url: null`, `source` (la carpeta compartida), `author: "Grupo 12"`, `license` (grabación propia del grupo), el SHA-256 y los metadatos. `python src/download_video.py --verify-only` comprueba el hash.
+1. Subir el archivo **original** del celular, sin editar, a la carpeta compartida del grupo en **Google Drive**.
+2. Agregarlo a [`data/videos.json`](../data/videos.json) con `url: null`, `source` (el enlace a la carpeta de Drive), `author: "Grupo 12"`, `license` (grabación propia del grupo), el SHA-256 y los metadatos. `python src/download_video.py --verify-only` comprueba el hash.
 3. La edición final de la demo, con el video anotado de T4.3 y el corte de menos de 2 minutos, es parte de T4.4.
