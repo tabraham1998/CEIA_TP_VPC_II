@@ -14,3 +14,15 @@ test:
 
 lint:
 	$(PY) -m ruff check src tests
+
+# Paper (T5.2): `make paper-data` regenera las cifras desde results/ y configs/; `make paper` compila el PDF
+# en paper/build/ con tectonic (brew install tectonic) o, si no está, con latexmk.
+.PHONY: paper paper-data
+
+paper-data:
+	$(PY) src/paper_numbers.py
+
+paper: paper-data
+	mkdir -p paper/build && cd paper && if command -v tectonic >/dev/null; then tectonic -X compile main.tex --outdir build; \
+	else latexmk -pdf -interaction=nonstopmode -outdir=build main.tex; fi
+	@echo "PDF en paper/build/main.pdf"
