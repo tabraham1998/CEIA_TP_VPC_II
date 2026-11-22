@@ -7,7 +7,7 @@ El PR del último ticket de la épica (etiqueta `cierra-epica`) completa TODAS l
 # Épica 2 · Detección (baseline)
 
 **Fechas:** 16 al 22 de noviembre de 2026
-**PRs:** #46 (T2.5), #47 (T2.1), #48 (T2.2), #52 (T2.3), #53 (T2.4), #56
+**PRs:** #46 (T2.5), #47 (T2.1), #48 (T2.2), #52 (T2.3), #53 (T2.4), #56 (T2.6)
 
 ## 1. Backlog comprometido vs. completado
 
@@ -18,7 +18,7 @@ El PR del último ticket de la épica (etiqueta `cierra-epica`) completa TODAS l
 | T2.3 · Análisis de errores por clase (#10) | 3 | ✅ Completado (PR #52) |
 | T2.4 · Tratamiento del desbalance (#11) | 5 | ✅ Completado (PR #53), sobre RT-DETR-L en vez de `yolo11s` (ver sección 2) |
 | T2.5 · Benchmark de latencia (#12) | 3 | ✅ Completado (PR #46) |
-| T2.6 · Ablación de resolución a 50 épocas (#51) | 2 | ✅ Completado (#56, con el cierre de esta épica) |
+| T2.6 · Ablación de resolución a 50 épocas (#51) | 2 | ✅ Completado (PR #56, con el cierre de esta épica) |
 
 Total completado: 19/19 story points. El plan original de la épica eran 17 SP (T2.1 a T2.5); durante la épica se agregó T2.6 (2 SP), a partir de un comentario de @fecheromero en el PR #48.
 
