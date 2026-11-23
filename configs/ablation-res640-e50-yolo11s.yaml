@@ -1,0 +1,12 @@
+# Ablación de resolución a 50 épocas (T2.6): 640 px con el mismo presupuesto que el baseline (416 px, 50 épocas),
+# porque a 15 épocas (T2.2) ninguna de las dos resoluciones había convergido. Se compara contra baseline-yolo11s.
+epic: E2
+model: yolo11s.pt
+task: detect
+weights_url: https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.6/ablation-res640-e50-yolo11s.pt
+notes: Ablación de resolución, 640 px, 50 épocas (mismo presupuesto que el baseline). Corrida en Colab con GPU.
+train:
+  epochs: 50
+  imgsz: 640
+  batch: 16
+  workers: 4

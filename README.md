@@ -183,7 +183,7 @@ El script entrena sobre el split del paso 5 con semilla 42 y operaciones determi
   ```
 
   Si hay un entrenamiento a medias, sigue desde la última época completa y avisa desde cuál retoma y cuánto falta; si no hay nada, arranca de cero. Una interrupción a mano (Ctrl-C) no se registra como fallida. La corrida termina en un solo JSON, con las sesiones usadas en `extra.sessions`. Una corrida retomada puede no dar exactamente los mismos números que una sin cortes (en una prueba de 4 épocas el mAP50 de valid dio 0,052 contra 0,054), así que si el resultado va al informe, aclará en la bitácora que se entrenó en varias sesiones.
-- **En Colab:** armá el split con `--copy`, subilo y pasá su `data.yaml` con `--data /content/garbage-resplit/data.yaml`. Antes de entrenar, corregí la línea `path:` de ese `data.yaml` para que apunte a la carpeta subida.
+- **En Colab:** lo más simple es [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb). Clona la rama, baja el dataset, arma el mismo split, corre `train.py` y guarda `runs/` en Drive para poder retomar. Necesita dos secretos de Colab: `GH_TOKEN` (lectura del repo) y `ROBOFLOW_API_KEY`. A mano: armá el split con `--copy`, subilo y pasá su `data.yaml` con `--data /content/garbage-resplit/data.yaml`, después de corregir su línea `path:` para que apunte a la carpeta subida.
 
 `configs/smoke-yolo11n.yaml` es una corrida corta (3 épocas sobre el 25 % de train) que sirve para probar que todo funciona; no es un experimento del informe.
 
