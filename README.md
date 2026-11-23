@@ -214,6 +214,17 @@ jupyter lab
 
 Abrí `TP_VPC_II.ipynb` y ejecutalo de arriba abajo. El notebook lee el dataset desde `data/raw/garbage-classification-3-v2/`, así que el paso 4 tiene que estar hecho antes.
 
+### 8. Bajar los videos de la demo
+
+Los videos fuente de la demo no se versionan. [`data/videos.json`](data/videos.json) registra de dónde sale cada uno, con su autor, su licencia y su SHA-256, y el script los deja en `data/videos/`:
+
+```bash
+python src/download_video.py                 # baja los que falten y verifica todos
+python src/download_video.py --verify-only   # solo verifica
+```
+
+El video principal de la demo es una grabación propia (`propio-repasador-20261123`, un objeto por vez sobre un repasador). No tiene URL de descarga directa: se baja a mano desde el enlace de Google Drive de su campo `source`, se guarda como `data/videos/propio-repasador-20261123.mp4` y el script verifica su hash. Los tres clips de internet (Pixabay y Pexels, con licencias libres) muestran escenas reales donde el baseline falla por cambio de dominio, y se usan para la parte de limitaciones. El campo `notes` de cada video dice qué se ve y qué detecta el baseline.
+
 ## CI de consistencia
 
 Cada PR corre el workflow **CI de consistencia** (`.github/workflows/ci.yml`): checks rápidos, sin dataset ni GPU, que mantienen el repo de acuerdo con las reglas de [`AGENTS.md`](AGENTS.md). También corre en cada push a `main`, sin los dos checks que dependen del PR.
