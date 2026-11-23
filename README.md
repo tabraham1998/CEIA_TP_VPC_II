@@ -214,7 +214,7 @@ python src/download_video.py                 # baja los que falten y verifica to
 python src/download_video.py --verify-only   # solo verifica
 ```
 
-Los clips de internet que hay hoy (Pixabay y Pexels, con licencias libres) muestran escenas reales donde el baseline falla por cambio de dominio: el campo `notes` de cada uno dice qué se ve y qué detecta. Se usan para la parte de limitaciones de la demo. Para la parte principal se graba un video propio siguiendo [`docs/demo-tomas.md`](docs/demo-tomas.md). Ese video no tiene URL pública: se copia desde la carpeta compartida del grupo en Google Drive, que indica su campo `source`.
+Los clips de internet que hay hoy (Pixabay y Pexels, con licencias libres) muestran escenas reales donde el baseline falla por cambio de dominio: el campo `notes` de cada uno dice qué se ve y qué detecta. Se usan para la parte de limitaciones de la demo. Para la parte principal se graba un video propio con objetos de cerca y fondo liso. Ese video no tiene URL pública: se copia desde la carpeta compartida del grupo en Google Drive, que indica su campo `source`.
 
 ## CI de consistencia
 
