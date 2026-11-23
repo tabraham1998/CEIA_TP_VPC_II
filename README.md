@@ -214,7 +214,7 @@ python src/download_video.py                 # baja los que falten y verifica to
 python src/download_video.py --verify-only   # solo verifica
 ```
 
-Los clips de internet que hay hoy (Pixabay y Pexels, con licencias libres) muestran escenas reales donde el baseline falla por cambio de dominio: el campo `notes` de cada uno dice qué se ve y qué detecta. Se usan para la parte de limitaciones de la demo. Para la parte principal se graba un video propio con objetos de cerca y fondo liso. Ese video no tiene URL pública: se copia desde la carpeta compartida del grupo en Google Drive, que indica su campo `source`.
+El video principal de la demo es una grabación propia (`propio-repasador-20261123`, un objeto por vez sobre un repasador). No tiene URL de descarga directa: se baja a mano desde el enlace de Google Drive de su campo `source`, se guarda como `data/videos/propio-repasador-20261123.mp4` y el script verifica su hash. Los tres clips de internet (Pixabay y Pexels, con licencias libres) muestran escenas reales donde el baseline falla por cambio de dominio, y se usan para la parte de limitaciones. El campo `notes` de cada video dice qué se ve y qué detecta el baseline.
 
 ## CI de consistencia
 

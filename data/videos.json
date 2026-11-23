@@ -55,6 +55,24 @@
       "sha256": "c986cfc4d1165225c77c50c2c1c7b9a83b4a315041f6632e0c63899caa1526fd",
       "role": "limitaciones",
       "notes": "Vertical, fondo verde: un hombre separa residuos en dos tachos (PLASTIC y TRASH). Con el baseline, la remera blanca y la cabeza salen PLASTIC y los tachos CARDBOARD; no ve lo que tiene en las manos."
+    },
+    {
+      "id": "propio-repasador-20261123",
+      "file": "propio-repasador-20261123.mp4",
+      "url": null,
+      "source": "https://drive.google.com/file/d/16R5SVyLoRYyG4b1nn458lVDZx9tLWS3w/view?usp=sharing",
+      "author": "Grupo 12",
+      "published": "2026-11-23",
+      "license": "Grabación propia del grupo, para uso en el TP.",
+      "width": 1920,
+      "height": 1080,
+      "fps": 59.263,
+      "frames": 5073,
+      "duration_s": 85.6,
+      "size_bytes": 256938598,
+      "sha256": "030df3cea1508162425f315df6fedaa9723b0a435829a227dcecf01059417b4c",
+      "role": "demo",
+      "notes": "Video principal de la demo, grabado con el celular sobre un repasador beige con textura: un objeto por vez (lata, frascos y botellas de vidrio, botella de plástico, bandeja, papel, limón, tubo de papas). Con el baseline, el vidrio sale bien (GLASS 0,71 a 0,92), pero el repasador vacío sale entero como PAPER (hasta 0,96): en 47 de 132 cajas de 60 cuadros la caja cubre más del 60 % del cuadro, lo que justifica filtrar las cajas gigantes en T4.3. También confunde la botella de agua de plástico con GLASS y a veces marca las manos como BIODEGRADABLE."
     }
   ]
 }
