@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "run_id": "sam-masks-sam_b",
+  "epic": "E3",
+  "kind": "analysis",
+  "status": "ok",
+  "created_at": "2026-11-26T20:21:46Z",
+  "notes": "Máscaras de todo el dataset con /Users/amunoz/ceia_sam_masks/sam_b.pt desde las cajas; salida fuera del repo.",
+  "git": {
+    "commit": "6d1e01d8a5755ec135be846ba1227a4f2b8257b8",
+    "dirty": false
+  },
+  "seed": 42,
+  "split_hash": "sha256:937ca50301801f6ec0626eabcb4ee3109f094fb0a13619b8fd952fcf899a6dbd",
+  "config": null,
+  "model": {
+    "name": "sam_b",
+    "task": "segment",
+    "weights_url": null
+  },
+  "hyperparams": {
+    "imgsz": 1024,
+    "prompt": "cajas del dataset"
+  },
+  "metrics": {
+    "coverage": 0.9996895667431502,
+    "input_boxes": 74090,
+    "output_polygons": 74067,
+    "images": 10464,
+    "failed_images": 1,
+    "box_fallbacks": 4,
+    "sam_coverage": 0.9996355783506546,
+    "seconds_per_image_mean": 1.1941518357373047,
+    "seconds_per_image_p50": 0.9981032709765714,
+    "seconds_per_image_p95": 2.132171889313031
+  },
+  "hardware": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.15",
+    "device": "mps",
+    "torch": "2.15.0"
+  },
+  "extra": {
+    "coverage_per_split": {
+      "train": {
+        "images": 7335,
+        "boxes": 52012,
+        "polygons": 51989,
+        "coverage": 0.9995577943551488
+      },
+      "valid": {
+        "images": 1552,
+        "boxes": 11015,
+        "polygons": 11015,
+        "coverage": 1.0
+      },
+      "test": {
+        "images": 1577,
+        "boxes": 11063,
+        "polygons": 11063,
+        "coverage": 1.0
+      },
+      "total": {
+        "images": 10464,
+        "boxes": 74090,
+        "polygons": 74067,
+        "coverage": 0.9996895667431502
+      }
+    },
+    "images_processed_this_run": 4002,
+    "wall_seconds": 5157.163478665985,
+    "failures": [
+      {
+        "split": "train",
+        "image": "paper1249_jpg.rf.68933b3d07a368275efc5d985b4da9db.jpg",
+        "boxes": 23,
+        "polygons": 22,
+        "reason": "distinta cantidad de máscaras que de cajas"
+      }
+    ],
+    "fallback_images": 4,
+    "ultralytics_version": "8.4.213"
+  }
+}
