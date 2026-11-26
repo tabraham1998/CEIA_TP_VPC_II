@@ -2,6 +2,7 @@
 # más ruff y pytest. Mismas versiones que requirements.txt (el check `requirements` lo verifica).
 numpy==2.4.6
 pillow==13.0.0
+opencv-python-headless==5.0.0.93  # misma versión que opencv-python; sin GUI, alcanza para el CI
 PyYAML==6.0.3
 ruff==0.17.5
 pytest==9.2.0

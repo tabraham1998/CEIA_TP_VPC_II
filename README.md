@@ -225,6 +225,21 @@ python src/download_video.py --verify-only   # solo verifica
 
 El video principal de la demo es una grabación propia (`propio-repasador-20261123`, un objeto por vez sobre un repasador). No tiene URL de descarga directa: se baja a mano desde el enlace de Google Drive de su campo `source`, se guarda como `data/videos/propio-repasador-20261123.mp4` y el script verifica su hash. Los tres clips de internet (Pixabay y Pexels, con licencias libres) muestran escenas reales donde el baseline falla por cambio de dominio, y se usan para la parte de limitaciones. El campo `notes` de cada video dice qué se ve y qué detecta el baseline.
 
+### 9. Pasar el modelo por un video
+
+```bash
+python src/predict_video.py --video propio-repasador-20261123 --weights runs/E2/baseline-yolo11s/weights/best.pt \
+    --speed 0.75 --margin 0.12
+```
+
+Escribe un `.mp4` anotado en `runs/video/` (o donde indique `--out`) e imprime los FPS promedio de inferencia. No abre ninguna ventana. `--video` acepta una ruta o un `id` de `data/videos.json`, y `--weights` acepta cualquier modelo de detección o segmentación de Ultralytics (con un modelo de segmentación, dibuja también las máscaras). Las opciones que más se usan:
+
+- `--max-box-area` (0,6 por defecto): descarta las cajas que cubren más de esa fracción del cuadro. Sin este filtro, el modelo marca fondos lisos (una mesa, un repasador) como PAPER o CARDBOARD.
+- **Seguimiento entre cuadros**, para que las etiquetas no parpadeen: un objeto aparece después de `--min-hits` cuadros seguidos (3), se mantiene `--hold` cuadros (8) si el modelo lo pierde y muestra la clase por mayoría de votos. `--no-track` dibuja la salida cruda.
+- `--speed` (velocidad de salida; 0,75 = un 25 % más lento) y `--margin` (borde alrededor del video), para que la demo se pueda seguir.
+
+Los FPS que se ven en el video son un promedio móvil de la inferencia y dependen de qué más esté corriendo en la máquina. Para comparar modelos se usa el benchmark común (`src/benchmark.py`).
+
 ## CI de consistencia
 
 Cada PR corre el workflow **CI de consistencia** (`.github/workflows/ci.yml`): checks rápidos, sin dataset ni GPU, que mantienen el repo de acuerdo con las reglas de [`AGENTS.md`](AGENTS.md). También corre en cada push a `main`, sin los dos checks que dependen del PR.
