@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "epic": "E2",
+  "kind": "snapshot",
+  "created_at": "2026-11-22T12:56:46Z",
+  "notes": "Cierre de la épica 2 (T2.6). Métricas leídas de los JSON listados en runs; ver docs/bitacoras/epica-02.md.",
+  "git": {
+    "commit": "f52a2453063c4751cf78eed8b5c0fc13b128694f",
+    "dirty": false
+  },
+  "runs": [
+    "results/E2/baseline-yolo11s.json",
+    "results/E2/ablation-res640-e50-yolo11s.json",
+    "results/E3/rtdetr-l-b50.json",
+    "results/E2/rtdetr-l-rfs.json",
+    "results/E2/rtdetr-l-aug.json",
+    "results/E2/analisis-errores-baseline.json",
+    "results/E2/analisis-errores-res640-e50-conf025.json",
+    "results/E2/benchmark-baseline-yolo11s-416-t26.json",
+    "results/E2/benchmark-res640-e50-yolo11s.json",
+    "results/E3/benchmark-yolo11s-baseline.json",
+    "results/E3/benchmark-rtdetr-l-b50.json"
+  ],
+  "metrics": {
+    "baseline_yolo11s_416_test": {
+      "map50": 0.6467,
+      "map50_95": 0.4594,
+      "map50_95_por_clase": {
+        "BIODEGRADABLE": 0.3222,
+        "CARDBOARD": 0.4484,
+        "GLASS": 0.4878,
+        "METAL": 0.5472,
+        "PAPER": 0.4675,
+        "PLASTIC": 0.4834
+      }
+    },
+    "yolo11s_640_test": {
+      "map50": 0.6558,
+      "map50_95": 0.4618
+    },
+    "mejor_modelo": {
+      "run": "rtdetr-l-b50",
+      "map50": 0.7006,
+      "map50_95": 0.5126
+    },
+    "desbalance_t24_test": {
+      "rfs": {
+        "map50": 0.6925,
+        "map50_95": 0.5018
+      },
+      "aug": {
+        "map50": 0.6923,
+        "map50_95": 0.5073
+      }
+    },
+    "errores_valid_conf025": {
+      "yolo11s_416": {
+        "recall_chicos": 0.2878,
+        "recall_grandes": 0.7864,
+        "recall_16_o_mas_objetos": 0.4644
+      },
+      "yolo11s_640": {
+        "recall_chicos": 0.3025,
+        "recall_grandes": 0.7701,
+        "recall_16_o_mas_objetos": 0.4776
+      }
+    },
+    "latencia_misma_maquina_t26": {
+      "yolo11s_416": {
+        "latency_ms": 37.6,
+        "fps": 26.6
+      },
+      "yolo11s_640": {
+        "latency_ms": 79.0,
+        "fps": 12.7
+      }
+    },
+    "latencia_misma_maquina_t36": {
+      "yolo11s": {
+        "latency_ms": 21.2,
+        "fps": 47.2
+      },
+      "rtdetr_l": {
+        "latency_ms": 252.2,
+        "fps": 4.0
+      }
+    },
+    "decisiones": {
+      "resolucion": 416,
+      "estrategia_desbalance": "ninguna"
+    }
+  }
+}

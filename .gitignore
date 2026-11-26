@@ -36,3 +36,6 @@ __pycache__/
 
 # Preferencias personales de cada agente (no se comparten)
 CLAUDE.local.md
+
+# Salidas de compilación del paper (se generan con `make paper`)
+paper/build/

@@ -1,0 +1,14 @@
+# T2.4 · Estrategia 1: sobremuestreo por clase rara (repeat factor sampling) sobre RT-DETR-L (#11).
+# Mismo modelo, split, semilla, épocas e hiperparámetros que `rtdetr-l-b50` (configs/rtdetr-l-50ep.yaml); solo cambia la lista de train.
+# Se corre con:  python src/make_oversampled_split.py  y  python src/train.py --config configs/rtdetr-l-rfs.yaml --data data/processed/garbage-resplit-rfs/data.yaml
+epic: E2
+model: rtdetr-l.pt          # preentrenado en COCO
+task: detect
+notes: T2.4, estrategia 1. RT-DETR-L con el train sobremuestreado por clase rara (repeat factor con frecuencia de instancias, t = 1/6; train de 7.335 a 10.186 imágenes con repeticiones). Valid, test, semilla y 50 épocas como rtdetr-l-b50; cada época es ~1,4 veces más larga.
+train:
+  epochs: 50
+  imgsz: 416
+  batch: 16
+  workers: 4
+  plots: false
+  fraction: 1.0

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "benchmark-baseline-yolo11s-416-t26",
+  "epic": "E2",
+  "kind": "benchmark",
+  "status": "ok",
+  "created_at": "2026-11-22T12:55:59Z",
+  "notes": "T2.6: baseline 416 px medido en la misma máquina que el modelo de 640 px.",
+  "git": {
+    "commit": "b82dd1381a2bca08f5c1bbe55cb8f51941a77552",
+    "dirty": false
+  },
+  "seed": 42,
+  "split_hash": "sha256:937ca50301801f6ec0626eabcb4ee3109f094fb0a13619b8fd952fcf899a6dbd",
+  "config": "configs/benchmark-yolo11s-pretrained.yaml",
+  "model": {
+    "name": "best",
+    "task": "detect",
+    "weights_url": "https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.2/baseline-yolo11s.pt"
+  },
+  "hyperparams": null,
+  "metrics": {
+    "latency_ms": 37.58783297962509,
+    "latency_p95_ms": 43.85179791715927,
+    "latency_mean_ms": 39.28065626474563,
+    "fps": 26.604353609373046,
+    "stages_ms": {
+      "preprocess": 0.2969584602396935,
+      "inference": 36.969437496736646,
+      "postprocess": 0.3082915209233761
+    },
+    "n_images": 100
+  },
+  "hardware": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.15",
+    "device": "mps",
+    "torch": "2.15.0"
+  },
+  "extra": {
+    "imgsz": 416,
+    "warmup": 10,
+    "batch": 1,
+    "images_dir": "data/processed/garbage-resplit/test/images"
+  }
+}

@@ -161,13 +161,69 @@ El manifiesto lo genera `src/make_splits.py`. **No lo regeneres ni lo cambies si
 python src/make_splits.py --check
 ```
 
-### 6. Abrir el notebook de la prueba de concepto
+### 6. Entrenar y evaluar
+
+Cada experimento es un YAML en `configs/` y se corre con un solo comando:
+
+```bash
+python src/train.py --config configs/smoke-yolo11n.yaml
+```
+
+El script entrena sobre el split del paso 5 con semilla 42 y operaciones deterministas, evalúa el mejor checkpoint en valid y en test y registra la corrida con `log_run` en `results/<épica>/<run_id>.json` (métricas de valid arriba, las de test en `metrics.test`). Si el entrenamiento falla, la corrida queda registrada igual con `status: failed`. Los pesos y las curvas quedan en `runs/<épica>/<run_id>/`, fuera de git.
+
+- **El YAML** define `epic`, `model` (por ejemplo `yolo11n.pt`), `task` (`detect` o `segment`), `notes`, opcionalmente `run_id`, `data` y `weights_url`, y en `train` cualquier argumento de entrenamiento de Ultralytics (`epochs` es obligatorio). La semilla, el split y la carpeta de salida los fija el pipeline y no se pueden pisar.
+- **Dispositivo:** elige solo CUDA (Colab), MPS (Mac con Apple Silicon) o CPU, en ese orden. Se puede forzar con `train.device`.
+- **Reanudar una corrida interrumpida** (por ejemplo, si la máquina se suspendió): `--resume` sigue desde `runs/<épica>/<run_id>/weights/last.pt` con los argumentos guardados en el checkpoint, y al terminar evalúa y registra igual. El JSON queda con `extra.resumed: true`.
+- **Repetir una corrida** con el mismo YAML: `--run-id <otro-id>`. Un `run_id` que ya tiene JSON no se pisa.
+- **Avance en pantalla:** por cada época imprime una línea `[train]` con el avance, el mAP50 de valid, lo que tardó y cuánto falta (con una hora estimada de fin). `--log-every N` la imprime cada N épocas.
+- **Corridas largas en varias sesiones (Colab, o cortes del equipo):** guardá la salida fuera de la sesión con `--project-dir` (por ejemplo, una carpeta de Drive) y retomá con el mismo comando más `--resume`:
+
+  ```bash
+  python src/train.py --config configs/rtdetr-l.yaml --run-id rtdetr-l-final --project-dir /content/drive/MyDrive/vpc2/runs --resume
+  ```
+
+  Si hay un entrenamiento a medias, sigue desde la última época completa y avisa desde cuál retoma y cuánto falta; si no hay nada, arranca de cero. Una interrupción a mano (Ctrl-C) no se registra como fallida. La corrida termina en un solo JSON, con las sesiones usadas en `extra.sessions`. Una corrida retomada puede no dar exactamente los mismos números que una sin cortes (en una prueba de 4 épocas el mAP50 de valid dio 0,052 contra 0,054), así que si el resultado va al informe, aclará en la bitácora que se entrenó en varias sesiones.
+- **En Colab:** lo más simple es [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb). Clona la rama, baja el dataset, arma el mismo split, corre `train.py` y guarda `runs/` en Drive para poder retomar. Necesita dos secretos de Colab: `GH_TOKEN` (lectura del repo) y `ROBOFLOW_API_KEY`. A mano: armá el split con `--copy`, subilo y pasá su `data.yaml` con `--data /content/garbage-resplit/data.yaml`, después de corregir su línea `path:` para que apunte a la carpeta subida.
+
+`configs/smoke-yolo11n.yaml` es una corrida corta (3 épocas sobre el 25 % de train) que sirve para probar que todo funciona; no es un experimento del informe.
+
+### Train sobremuestreado por clase rara (T2.4)
+
+```bash
+python src/make_oversampled_split.py     # escribe data/processed/garbage-resplit-rfs/ (train.txt y data.yaml)
+python src/train.py --config configs/rtdetr-l-rfs.yaml --data data/processed/garbage-resplit-rfs/data.yaml
+```
+
+Repite en el train las imágenes con clases poco frecuentes (*repeat factor sampling* con la frecuencia de instancias; semilla 42, siempre el mismo resultado) y deja la tabla de cuánto cambia el reparto de clases. No copia imágenes y no toca valid, test ni `data/splits.json`: el `split_hash` de los registros es el mismo y las corridas siguen siendo comparables con el baseline.
+
+### Análisis de errores de un modelo entrenado
+
+```bash
+python src/error_analysis.py --weights <pesos.pt> --weights-url <enlace> --device mps   # analiza valid y escribe results/E2/analisis-errores-baseline.json
+```
+
+Cruza las detecciones con las etiquetas de **valid** (con IoU 0,5 y el umbral de confianza que maximiza el F1 global, o el que se pase con `--conf`) y registra la matriz de confusión, el recall por tamaño de objeto y por densidad de la imagen, y el AP50 por clase. Las figuras (matriz, curvas P-R, peores falsos positivos y negativos de cada clase) y la lectura están en `notebooks/analisis_errores_baseline.ipynb`; para correrlo, apuntá la variable de entorno `BASELINE_WEIGHTS` a los pesos del baseline (release `weights-t2.2`). El test no se usa: se reserva para las cifras finales.
+
+Para analizar otro modelo, pasá `--model-name`, `--run-id` y sus pesos (la comparación del baseline con RT-DETR-L está en `notebooks/analisis_errores_comparacion_A_B.ipynb` y solo lee los dos JSON).
+
+### 7. Abrir el notebook de la prueba de concepto
 
 ```bash
 jupyter lab
 ```
 
 Abrí `TP_VPC_II.ipynb` y ejecutalo de arriba abajo. El notebook lee el dataset desde `data/raw/garbage-classification-3-v2/`, así que el paso 4 tiene que estar hecho antes.
+
+### 8. Bajar los videos de la demo
+
+Los videos fuente de la demo no se versionan. [`data/videos.json`](data/videos.json) registra de dónde sale cada uno, con su autor, su licencia y su SHA-256, y el script los deja en `data/videos/`:
+
+```bash
+python src/download_video.py                 # baja los que falten y verifica todos
+python src/download_video.py --verify-only   # solo verifica
+```
+
+El video principal de la demo es una grabación propia (`propio-repasador-20261123`, un objeto por vez sobre un repasador). No tiene URL de descarga directa: se baja a mano desde el enlace de Google Drive de su campo `source`, se guarda como `data/videos/propio-repasador-20261123.mp4` y el script verifica su hash. Los tres clips de internet (Pixabay y Pexels, con licencias libres) muestran escenas reales donde el baseline falla por cambio de dominio, y se usan para la parte de limitaciones. El campo `notes` de cada video dice qué se ve y qué detecta el baseline.
 
 ## CI de consistencia
 

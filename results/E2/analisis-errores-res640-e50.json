@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "run_id": "analisis-errores-res640-e50",
+  "epic": "E2",
+  "kind": "analysis",
+  "status": "ok",
+  "created_at": "2026-11-22T12:54:06Z",
+  "notes": "Análisis de errores sobre valid con confianza >= 0.2 e IoU >= 0.5. Figuras y lectura en notebooks/analisis_errores_baseline.ipynb.",
+  "git": {
+    "commit": "e370fff70d978958776c6df933d9aa097651575d",
+    "dirty": false
+  },
+  "seed": 42,
+  "split_hash": "sha256:937ca50301801f6ec0626eabcb4ee3109f094fb0a13619b8fd952fcf899a6dbd",
+  "config": null,
+  "model": {
+    "name": "yolo11s-640",
+    "task": "detect",
+    "weights_url": "https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.6/ablation-res640-e50-yolo11s.pt"
+  },
+  "hyperparams": null,
+  "metrics": {
+    "conf_threshold": 0.2,
+    "iou_threshold": 0.5,
+    "n_images": 1552,
+    "n_labels": 11015,
+    "ap50": {
+      "BIODEGRADABLE": 0.636,
+      "CARDBOARD": 0.6626,
+      "GLASS": 0.8428,
+      "METAL": 0.7557,
+      "PAPER": 0.6007,
+      "PLASTIC": 0.6747
+    },
+    "confusion_matrix": {
+      "order": [
+        "BIODEGRADABLE",
+        "CARDBOARD",
+        "GLASS",
+        "METAL",
+        "PAPER",
+        "PLASTIC",
+        "FONDO"
+      ],
+      "rows_true_cols_pred": [
+        [
+          3960,
+          0,
+          2,
+          8,
+          1,
+          11,
+          2997
+        ],
+        [
+          0,
+          353,
+          0,
+          5,
+          8,
+          0,
+          183
+        ],
+        [
+          12,
+          1,
+          793,
+          12,
+          2,
+          7,
+          185
+        ],
+        [
+          1,
+          8,
+          9,
+          630,
+          3,
+          24,
+          170
+        ],
+        [
+          28,
+          6,
+          4,
+          8,
+          375,
+          2,
+          281
+        ],
+        [
+          2,
+          6,
+          11,
+          28,
+          6,
+          561,
+          312
+        ],
+        [
+          1494,
+          144,
+          123,
+          202,
+          143,
+          193,
+          0
+        ]
+      ]
+    },
+    "per_class": {
+      "BIODEGRADABLE": {
+        "etiquetas": 6979,
+        "tp": 3960,
+        "fp": 1537,
+        "fn": 3019,
+        "precision": 0.7204,
+        "recall": 0.5674
+      },
+      "CARDBOARD": {
+        "etiquetas": 549,
+        "tp": 353,
+        "fp": 165,
+        "fn": 196,
+        "precision": 0.6815,
+        "recall": 0.643
+      },
+      "GLASS": {
+        "etiquetas": 1012,
+        "tp": 793,
+        "fp": 149,
+        "fn": 219,
+        "precision": 0.8418,
+        "recall": 0.7836
+      },
+      "METAL": {
+        "etiquetas": 845,
+        "tp": 630,
+        "fp": 263,
+        "fn": 215,
+        "precision": 0.7055,
+        "recall": 0.7456
+      },
+      "PAPER": {
+        "etiquetas": 704,
+        "tp": 375,
+        "fp": 163,
+        "fn": 329,
+        "precision": 0.697,
+        "recall": 0.5327
+      },
+      "PLASTIC": {
+        "etiquetas": 926,
+        "tp": 561,
+        "fp": 237,
+        "fn": 365,
+        "precision": 0.703,
+        "recall": 0.6058
+      }
+    },
+    "recall_by_size": {
+      "chico": {
+        "BIODEGRADABLE": 0.3611,
+        "CARDBOARD": 0.0213,
+        "GLASS": 0.2857,
+        "METAL": 0.4653,
+        "PAPER": 0.0,
+        "PLASTIC": 0.377,
+        "todas": 0.3541
+      },
+      "mediano": {
+        "BIODEGRADABLE": 0.656,
+        "CARDBOARD": 0.4571,
+        "GLASS": 0.5654,
+        "METAL": 0.639,
+        "PAPER": 0.1657,
+        "PLASTIC": 0.5879,
+        "todas": 0.6218
+      },
+      "grande": {
+        "BIODEGRADABLE": 0.758,
+        "CARDBOARD": 0.7407,
+        "GLASS": 0.893,
+        "METAL": 0.8694,
+        "PAPER": 0.709,
+        "PLASTIC": 0.7335,
+        "todas": 0.7875
+      }
+    },
+    "labels_by_size": {
+      "chico": 2912,
+      "mediano": 4466,
+      "grande": 3637
+    },
+    "recall_by_density": {
+      "1-3": {
+        "BIODEGRADABLE": 0.9019,
+        "CARDBOARD": 0.8046,
+        "GLASS": 0.939,
+        "METAL": 0.8165,
+        "PAPER": 0.8235,
+        "PLASTIC": 0.7901,
+        "todas": 0.8498
+      },
+      "4-8": {
+        "BIODEGRADABLE": 0.7609,
+        "CARDBOARD": 0.6478,
+        "GLASS": 0.8711,
+        "METAL": 0.8365,
+        "PAPER": 0.4697,
+        "PLASTIC": 0.6421,
+        "todas": 0.7478
+      },
+      "9-15": {
+        "BIODEGRADABLE": 0.6257,
+        "CARDBOARD": 0.8438,
+        "GLASS": 0.8015,
+        "METAL": 0.7514,
+        "PAPER": 0.68,
+        "PLASTIC": 0.6763,
+        "todas": 0.6957
+      },
+      "16+": {
+        "BIODEGRADABLE": 0.5432,
+        "CARDBOARD": 0.134,
+        "GLASS": 0.46,
+        "METAL": 0.5196,
+        "PAPER": 0.105,
+        "PLASTIC": 0.4227,
+        "todas": 0.5161
+      }
+    },
+    "labels_by_density": {
+      "1-3": 1571,
+      "4-8": 1233,
+      "9-15": 989,
+      "16+": 7222
+    },
+    "images_by_density": {
+      "1-3": 1101,
+      "4-8": 218,
+      "9-15": 87,
+      "16+": 146
+    },
+    "precision_by_density": {
+      "1-3": 0.7299,
+      "4-8": 0.7038,
+      "9-15": 0.7374,
+      "16+": 0.7288
+    },
+    "median_label_area_px2": {
+      "imagenes_16+": 1535.0,
+      "resto": 24106.3
+    },
+    "labels_covering_90pct_of_image": 225
+  },
+  "hardware": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.15",
+    "device": "mps",
+    "torch": "2.15.0"
+  },
+  "extra": {
+    "split_analizado": "valid",
+    "imgsz": 640
+  }
+}

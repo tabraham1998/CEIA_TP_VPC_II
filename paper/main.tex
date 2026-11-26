@@ -1,0 +1,43 @@
+% Paper del TP final — Visión por Computadora II (CEIA), Grupo 12.
+% Plantilla IEEE de conferencia (T5.2). Compilar desde paper/ con `make paper` (ver paper/README.md).
+% Las cifras no se escriben a mano: salen de generated/datos.tex, que genera src/paper_numbers.py.
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xurl}  % corta las URLs largas en cualquier punto (referencias)
+\usepackage[hidelinks]{hyperref}
+
+\input{generated/datos}
+
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+
+% Marca visible para lo que todavía falta; ninguna debería quedar en la versión entregada.
+\newcommand{\pendiente}[1]{\textit{[Pendiente: #1]}}
+
+\begin{document}
+
+\title{Detección y segmentación de residuos reciclables\\con YOLO11 y máscaras generadas por SAM}
+
+\author{%
+  \IEEEauthorblockN{Grupo 12}
+  \IEEEauthorblockA{Visión por Computadora II\\
+    Carrera de Especialización en Inteligencia Artificial (CEIA)}
+}
+
+\maketitle
+
+\input{secciones/resumen}
+\input{secciones/introduccion}
+\input{secciones/metodologia}
+\input{secciones/resultados}
+\input{secciones/conclusiones}
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}
