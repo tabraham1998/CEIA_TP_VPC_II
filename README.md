@@ -240,6 +240,23 @@ Escribe un `.mp4` anotado en `runs/video/` (o donde indique `--out`) e imprime l
 
 Los FPS que se ven en el video son un promedio móvil de la inferencia y dependen de qué más esté corriendo en la máquina. Para comparar modelos se usa el benchmark común (`src/benchmark.py`).
 
+### 10. Máscaras de segmentación con SAM (T3.1)
+
+El dataset solo trae cajas. Las máscaras para entrenar el modelo de segmentación se generan con SAM-B, usando cada caja como indicación, y se publican en el release [`masks-t3.1`](https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/tag/masks-t3.1) (`sam_b-masks-yolo-seg.zip`, 51 MB). El zip tiene las etiquetas YOLO-seg con la misma estructura que el dataset (`train/`, `valid/` y `test/`, cada una con `labels/`), más `failures.json` y `fallbacks.jsonl` con las imágenes y cajas sin máscara de SAM.
+
+```bash
+gh release download masks-t3.1 -p sam_b-masks-yolo-seg.zip -D data/processed/
+unzip -q data/processed/sam_b-masks-yolo-seg.zip -d data/processed/sam_b-masks
+```
+
+Para regenerarlas (alrededor de 1 s por imagen en una Mac con MPS, unas 3 a 4 horas en total; se puede cortar y retomar):
+
+```bash
+python src/sam_masks.py --out ~/ceia_sam_masks/sam_b --device mps   # o --device 0 con CUDA
+```
+
+La corrida queda registrada en [`results/E3/sam-masks-sam_b.json`](results/E3/sam-masks-sam_b.json), con la cobertura por partición.
+
 ## CI de consistencia
 
 Cada PR corre el workflow **CI de consistencia** (`.github/workflows/ci.yml`): checks rápidos, sin dataset ni GPU, que mantienen el repo de acuerdo con las reglas de [`AGENTS.md`](AGENTS.md). También corre en cada push a `main`, sin los dos checks que dependen del PR.

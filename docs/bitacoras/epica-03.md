@@ -7,7 +7,7 @@ El PR del último ticket de la épica (etiqueta `cierra-epica`) completa TODAS l
 # Épica 3 · Segmentación con máscaras y comparación
 
 **Fechas:** 18 de noviembre de 2026 a <fecha de cierre>
-**PRs:** <#N del PR de T3.6, …>
+**PRs:** #50 (T3.1), <#N del PR de T3.6, …>
 
 ## 1. Backlog comprometido vs. completado
 
@@ -43,6 +43,14 @@ Total completado: <X>/<Y> story points.
 - **Configuración:** `notebooks/prueba_sam_mascaras.ipynb`; semilla 42; 100 imágenes de las particiones del split del proyecto, 936 cajas, `imgsz` 1024; tres corridas por modelo en CPU, Windows, Python 3.12, PyTorch 2.15.0+cpu y Ultralytics 8.4.213. Las máscaras se exportaron fuera del repositorio. Comparación visual disponible en `notebooks/ver_mascaras_sam_desde_txt.ipynb`.
 - **Resultado:** en las tres corridas exitosas de cada modelo, ambos produjeron 936 polígonos para 936 cajas (cobertura 1,0). La mediana de latencia fue 12,05 s/imagen para SAM-B y 26,43 s/imagen para SAM-L; SAM-B tardó aproximadamente un 54 % menos por imagen en este equipo y configuración. La cobertura cuenta polígonos devueltos y no mide fidelidad de los contornos. El dataset no tiene máscaras de referencia para calcular IoU o Dice. Corridas: [SAM-B 1](../../results/E3/sam-pilot-sam_b-1794963083866473500.json), [SAM-B 2](../../results/E3/sam-pilot-sam_b-1794968328061617300.json), [SAM-B 3](../../results/E3/sam-pilot-sam_b-1795046363020416900.json), [SAM-L 1](../../results/E3/sam-pilot-sam_l-1794965799077065900.json), [SAM-L 2](../../results/E3/sam-pilot-sam_l-1794970954042253900.json), [SAM-L 3](../../results/E3/sam-pilot-sam_l-1795049011453751100.json). SAM-H no pudo cargarse en las tres corridas registradas: [1](../../results/E3/sam-pilot-sam_h-1794965803710477700.json), [2](../../results/E3/sam-pilot-sam_h-1794970959054208000.json), [3](../../results/E3/sam-pilot-sam_h-1795049016700785600.json).
 - **Decisión:** SAM-B es la opción preferida para continuar el piloto por su menor latencia y cobertura observada equivalente a SAM-L en esta muestra. La equivalencia de calidad visual debe asentarse luego de inspeccionar pares de máscaras en el notebook comparativo; estos resultados por sí solos no prueban que los contornos sean igual de precisos.
+
+### T3.1 · Generación de las máscaras de todo el dataset con SAM-B
+
+- **Hipótesis:** SAM-B, elegido en el piloto, genera una máscara por cada caja de las tres particiones con cobertura cercana al 100 %, en un tiempo razonable con GPU.
+- **Configuración:** [`src/sam_masks.py`](../../src/sam_masks.py) (la lógica del piloto, pasada a script), `sam_b.pt`, `imgsz` 1024, cada caja del dataset como indicación, de a 32 cajas por llamada. Las 10.464 imágenes de `data/processed/garbage-resplit`. MPS (Apple M4, 16 GB). Si SAM devuelve una máscara vacía para una caja, se usa el rectángulo de la caja; si la cantidad de máscaras no coincide con la de cajas, la imagen no se escribe. Máscaras en el release [`masks-t3.1`](https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/tag/masks-t3.1).
+- **Resultado:** 74.067 polígonos para 74.090 cajas (cobertura 99,97 %): 99,96 % en train y 100 % en valid y test. Una imagen fallida (`paper1249`, train): SAM devolvió 22 máscaras para 23 cajas, así que no se puede asignar cada máscara a su caja y quedó sin etiqueta (son las 23 cajas faltantes). En 4 cajas SAM devolvió una máscara vacía (objetos diminutos) y se usó el rectángulo. Tiempo por imagen: media 1,19 s, mediana 1,00 s y p95 2,13 s; **mide solo el último tramo de la corrida (4.002 imágenes)**, porque se retomó dos veces: las imágenes densas del comienzo iban a 1,3–1,8 s. Revisión visual de 3 imágenes de test por clase: los contornos son buenos en la mayoría (vidrio, plástico, cartón y metal salen limpios); en papeles arrugados y en algunas escenas la máscara sale fragmentada, y Ultralytics une los fragmentos con segmentos finos. JSON: [`sam-masks-sam_b`](../../results/E3/sam-masks-sam_b.json).
+- **Decisión:** se usan estas máscaras como pseudoetiquetas para T3.3 y T3.4. Los fragmentos unidos y las máscaras parciales son ruido de etiqueta: se revisan con más detalle en T3.2 y se declaran en el paper.
+- **Problema y arreglo:** la primera corrida se trabó porque, con MPS, la memoria crecía con cada imagen hasta llenar la RAM (16 GB). Se agregó la liberación de la caché entre imágenes y el procesamiento de las cajas por tandas; la memoria quedó estable en unos 4,5 GB.
 
 ### T3.6 · Comparación B: RT-DETR-L contra el baseline YOLO11 (opcional)
 
