@@ -27,16 +27,25 @@ def test_read_yolo_boxes_rejects_polygons(tmp_path):
         sm.read_yolo_boxes(label, 100, 100)
 
 
+BOX = [[0.1, 0.1, 0.5, 0.5]]
+
+
 def test_polygon_rows_one_row_per_box_and_clipped():
     square = np.array([[0.1, 0.1], [0.5, 0.1], [0.5, 1.2]])
-    rows = sm.polygon_rows([3], [square])
+    rows, fallbacks = sm.polygon_rows([3], [square], BOX)
     assert rows == ["3 0.100000 0.100000 0.500000 0.100000 0.500000 1.000000"]
+    assert fallbacks == 0
 
 
-def test_polygon_rows_fails_on_count_mismatch_or_degenerate_polygon():
+def test_polygon_rows_uses_box_when_mask_is_empty():
+    rows, fallbacks = sm.polygon_rows([1], [np.zeros((0, 2))], BOX)
+    assert rows == ["1 0.100000 0.100000 0.500000 0.100000 0.500000 0.500000 0.100000 0.500000"]
+    assert fallbacks == 1
+
+
+def test_polygon_rows_fails_on_count_mismatch():
     triangle = np.array([[0.1, 0.1], [0.5, 0.1], [0.5, 0.5]])
-    assert sm.polygon_rows([0, 1], [triangle]) is None
-    assert sm.polygon_rows([0], [np.array([[0.1, 0.1], [0.2, 0.2]])]) is None
+    assert sm.polygon_rows([0, 1], [triangle], BOX * 2) is None
 
 
 def test_out_inside_repo_is_rejected():
