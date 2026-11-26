@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "run_id": "sam-pilot-sam_l-1794970954042253900",
+  "epic": "E3",
+  "kind": "benchmark",
+  "status": "ok",
+  "created_at": "2026-11-18T03:02:34Z",
+  "notes": "Piloto local; 0 imágenes con fallas. Resumen completo: C:\\Users\\middlesoft\\ceia_t3_1_sam_piloto\\piloto_sam_l.json",
+  "git": {
+    "commit": "01c883d272af069a8859bfb04bfcea1bfdf1a4b6",
+    "dirty": true
+  },
+  "seed": 42,
+  "split_hash": "sha256:f6772d8dd121b950bafaacc7dbfc488d8fff802a5639bd1c1a27293a5c8e0b1c",
+  "config": null,
+  "model": {
+    "name": "sam_l",
+    "task": "segment",
+    "weights_url": null
+  },
+  "hyperparams": {
+    "imgsz": 1024,
+    "sample_images": 100
+  },
+  "metrics": {
+    "latency_ms": 26201.765350999776,
+    "fps": 0.03816536735612905,
+    "coverage": 1.0,
+    "images_inferred": 100,
+    "input_boxes": 936,
+    "output_polygons": 936,
+    "seconds_per_image_p95": 28.768195410008772
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python": "3.12.13",
+    "device": "cpu",
+    "torch": "2.15.0+cpu"
+  },
+  "extra": {
+    "weights": "sam_l.pt",
+    "seed": 42,
+    "images_requested": 100,
+    "images_inferred": 100,
+    "model_load_seconds": 5.407002700027078,
+    "inference_seconds_total": 2620.1765350999776,
+    "seconds_per_image_mean": 26.201765350999775,
+    "seconds_per_image_p50": 25.71277064998867,
+    "seconds_per_image_p95": 28.768195410008772,
+    "input_boxes": 936,
+    "output_polygons": 936,
+    "coverage": 1.0,
+    "failures": [],
+    "device": "cpu",
+    "ultralytics_version": "8.4.213"
+  }
+}
