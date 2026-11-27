@@ -1,0 +1,855 @@
+{
+ "seed": 42,
+ "per_class": 20,
+ "total": 120,
+ "pool": {
+  "BIODEGRADABLE": 45095,
+  "CARDBOARD": 4695,
+  "GLASS": 7809,
+  "METAL": 5841,
+  "PAPER": 4355,
+  "PLASTIC": 5945
+ },
+ "items": [
+  {
+   "split": "train",
+   "image": "metal759_jpeg.rf.f9d17f4551e448925bfef0d72e6bea4f.jpg",
+   "index": 16,
+   "class": "METAL",
+   "id": "m001"
+  },
+  {
+   "split": "test",
+   "image": "paper117_jpg.rf.50f3b393c5e42df2428abb5a3a7c8aed.jpg",
+   "index": 0,
+   "class": "PAPER",
+   "id": "m002"
+  },
+  {
+   "split": "train",
+   "image": "cardboard195_jpg.rf.ccc55c57cd23886d41c07e1ed151e4ae.jpg",
+   "index": 7,
+   "class": "CARDBOARD",
+   "id": "m003"
+  },
+  {
+   "split": "test",
+   "image": "glass1881_jpg.rf.014eaa37a3706e009d49a3f8cd424aa9.jpg",
+   "index": 0,
+   "class": "GLASS",
+   "id": "m004"
+  },
+  {
+   "split": "train",
+   "image": "paper269_jpg.rf.2075d9fbe6b5642f95a922b98380cd80.jpg",
+   "index": 62,
+   "class": "PAPER",
+   "id": "m005"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable2059_jpeg.rf.2a73cc2f15b61c5961878b915d0b3f69.jpg",
+   "index": 7,
+   "class": "BIODEGRADABLE",
+   "id": "m006"
+  },
+  {
+   "split": "train",
+   "image": "metal968_jpg.rf.2af31fbceb99d2dd6c9b02f434a6c10a.jpg",
+   "index": 1,
+   "class": "METAL",
+   "id": "m007"
+  },
+  {
+   "split": "test",
+   "image": "metal130_jpg.rf.73d67bacfdac9a760673df110d3d6ea6.jpg",
+   "index": 0,
+   "class": "METAL",
+   "id": "m008"
+  },
+  {
+   "split": "train",
+   "image": "metal891_jpg.rf.105a14c38ee46ba8c477a9fec4b4a817.jpg",
+   "index": 3,
+   "class": "METAL",
+   "id": "m009"
+  },
+  {
+   "split": "train",
+   "image": "paper1425_jpg.rf.cbf0c93c09e6aefe456c284d0220d92b.jpg",
+   "index": 0,
+   "class": "PAPER",
+   "id": "m010"
+  },
+  {
+   "split": "train",
+   "image": "plastic675_jpg.rf.264a340c08aaf46f94155802b9c6e788.jpg",
+   "index": 6,
+   "class": "PLASTIC",
+   "id": "m011"
+  },
+  {
+   "split": "train",
+   "image": "glass2467_jpg.rf.7b037e0ad80abde75e2dc226aec8538d.jpg",
+   "index": 3,
+   "class": "GLASS",
+   "id": "m012"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable652_jpg.rf.c3d9ab6260ee4bc04fdcdfc710e1f2c6.jpg",
+   "index": 1,
+   "class": "BIODEGRADABLE",
+   "id": "m013"
+  },
+  {
+   "split": "valid",
+   "image": "glass986_jpg.rf.d05e84a56db3d24f700d76fc47b90133.jpg",
+   "index": 26,
+   "class": "GLASS",
+   "id": "m014"
+  },
+  {
+   "split": "train",
+   "image": "glass2446_jpg.rf.6983942b58186504200c431e2c94d731.jpg",
+   "index": 0,
+   "class": "GLASS",
+   "id": "m015"
+  },
+  {
+   "split": "train",
+   "image": "glass1936_jpg.rf.7cf6d1633e7ef098d09531760b5ef192.jpg",
+   "index": 26,
+   "class": "PLASTIC",
+   "id": "m016"
+  },
+  {
+   "split": "valid",
+   "image": "paper835_jpg.rf.e2ada31723e7f06dc983290c0e7371b7.jpg",
+   "index": 0,
+   "class": "PAPER",
+   "id": "m017"
+  },
+  {
+   "split": "test",
+   "image": "glass604_jpg.rf.b120827edc1c6e5ae0ab432c97b97e92.jpg",
+   "index": 0,
+   "class": "GLASS",
+   "id": "m018"
+  },
+  {
+   "split": "test",
+   "image": "glass2269_jpg.rf.4d46c78a096bbe2b28c97930c8d8fae8.jpg",
+   "index": 92,
+   "class": "GLASS",
+   "id": "m019"
+  },
+  {
+   "split": "train",
+   "image": "plastic515_jpg.rf.dd410d5f2f77dc0dfbe4550a904cf97d.jpg",
+   "index": 0,
+   "class": "PLASTIC",
+   "id": "m020"
+  },
+  {
+   "split": "train",
+   "image": "glass1099_jpg.rf.3d6e05bed0983e57722b75e2b214ab1c.jpg",
+   "index": 0,
+   "class": "GLASS",
+   "id": "m021"
+  },
+  {
+   "split": "train",
+   "image": "paper1758_jpeg.rf.cb356e0168df827babe4b37a7258433d.jpg",
+   "index": 8,
+   "class": "PAPER",
+   "id": "m022"
+  },
+  {
+   "split": "train",
+   "image": "plastic173_jpg.rf.bcdde112397eddf4497054efb702999b.jpg",
+   "index": 33,
+   "class": "PLASTIC",
+   "id": "m023"
+  },
+  {
+   "split": "train",
+   "image": "paper1953_jpg.rf.41520746c0e3159824d91146c7cd72e6.jpg",
+   "index": 24,
+   "class": "PAPER",
+   "id": "m024"
+  },
+  {
+   "split": "train",
+   "image": "glass2743_jpg.rf.94dc0017434d6d06d5f5b0398b132a57.jpg",
+   "index": 32,
+   "class": "GLASS",
+   "id": "m025"
+  },
+  {
+   "split": "train",
+   "image": "cardboard262_jpg.rf.10478536ed3a15538e332437a92c8be0.jpg",
+   "index": 2,
+   "class": "CARDBOARD",
+   "id": "m026"
+  },
+  {
+   "split": "train",
+   "image": "cardboard555_jpg.rf.7dbac2637b956c5d42916c8a99d36d1f.jpg",
+   "index": 6,
+   "class": "CARDBOARD",
+   "id": "m027"
+  },
+  {
+   "split": "valid",
+   "image": "cardboard1624_jpg.rf.17b3399d4e2c757a978c1e7b451199b6.jpg",
+   "index": 1,
+   "class": "CARDBOARD",
+   "id": "m028"
+  },
+  {
+   "split": "train",
+   "image": "cardboard1553_jpg.rf.64b54a551000580c00b821c8746b4de3.jpg",
+   "index": 5,
+   "class": "CARDBOARD",
+   "id": "m029"
+  },
+  {
+   "split": "test",
+   "image": "biodegradable1999_jpeg.rf.0d7260354626a1b79e9feb62e0a689c9.jpg",
+   "index": 65,
+   "class": "BIODEGRADABLE",
+   "id": "m030"
+  },
+  {
+   "split": "train",
+   "image": "glass1583_jpg.rf.29fe35b688d87890cbdc565ace8f16d2.jpg",
+   "index": 0,
+   "class": "GLASS",
+   "id": "m031"
+  },
+  {
+   "split": "train",
+   "image": "plastic619_jpg.rf.7f76eb15389785b8c740d554d7c72100.jpg",
+   "index": 0,
+   "class": "PLASTIC",
+   "id": "m032"
+  },
+  {
+   "split": "train",
+   "image": "cardboard206_jpg.rf.1fe05539f6b44a8186baeb531754df58.jpg",
+   "index": 3,
+   "class": "CARDBOARD",
+   "id": "m033"
+  },
+  {
+   "split": "train",
+   "image": "glass1167_jpg.rf.5307e9cadb8d93b3c66c0664a1213292.jpg",
+   "index": 0,
+   "class": "GLASS",
+   "id": "m034"
+  },
+  {
+   "split": "valid",
+   "image": "biodegradable536_jpg.rf.65be840c2d9fe59bc1d4dd6004e94978.jpg",
+   "index": 65,
+   "class": "BIODEGRADABLE",
+   "id": "m035"
+  },
+  {
+   "split": "train",
+   "image": "plastic189_jpg.rf.a1aab84ccb58f8cdd68c537d38883afa.jpg",
+   "index": 1,
+   "class": "PLASTIC",
+   "id": "m036"
+  },
+  {
+   "split": "valid",
+   "image": "plastic77_jpg.rf.ce0491e31a40cde6651d45ac62d0efec.jpg",
+   "index": 1,
+   "class": "PLASTIC",
+   "id": "m037"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable1081_jpg.rf.d022e6b95601ed7e201b6c34489bd5cd.jpg",
+   "index": 34,
+   "class": "BIODEGRADABLE",
+   "id": "m038"
+  },
+  {
+   "split": "train",
+   "image": "glass2425_jpg.rf.8063dbc838cca2ca0ad42747393b1b26.jpg",
+   "index": 16,
+   "class": "GLASS",
+   "id": "m039"
+  },
+  {
+   "split": "train",
+   "image": "plastic1057_jpg.rf.bed6d3a1a74c3b7cf414e9240d810988.jpg",
+   "index": 2,
+   "class": "PLASTIC",
+   "id": "m040"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable550_jpg.rf.aacb6e99df4c66562551aada5aba3f2d.jpg",
+   "index": 21,
+   "class": "BIODEGRADABLE",
+   "id": "m041"
+  },
+  {
+   "split": "train",
+   "image": "cardboard622_jpg.rf.38784bd810604b0cc29476f2adc32b0e.jpg",
+   "index": 0,
+   "class": "CARDBOARD",
+   "id": "m042"
+  },
+  {
+   "split": "train",
+   "image": "metal97_jpg.rf.21ecb8f06a85a6f482ac95e712e1ed34.jpg",
+   "index": 12,
+   "class": "METAL",
+   "id": "m043"
+  },
+  {
+   "split": "test",
+   "image": "metal51_jpg.rf.3017f56db47436452008202b7c4e808e.jpg",
+   "index": 2,
+   "class": "METAL",
+   "id": "m044"
+  },
+  {
+   "split": "train",
+   "image": "metal1022_jpg.rf.983a0e7890f79608e0b35fde6dc1c974.jpg",
+   "index": 2,
+   "class": "METAL",
+   "id": "m045"
+  },
+  {
+   "split": "test",
+   "image": "cardboard196_jpg.rf.cac4bba27a07d2e70681fba4fb3eb1ba.jpg",
+   "index": 0,
+   "class": "CARDBOARD",
+   "id": "m046"
+  },
+  {
+   "split": "train",
+   "image": "cardboard1662_jpg.rf.c8dd5a28f8d5adc25c504caf38bfdebe.jpg",
+   "index": 1,
+   "class": "PAPER",
+   "id": "m047"
+  },
+  {
+   "split": "train",
+   "image": "glass761_jpg.rf.08af49f3788d536c448121f689d7a901.jpg",
+   "index": 6,
+   "class": "GLASS",
+   "id": "m048"
+  },
+  {
+   "split": "test",
+   "image": "plastic742_jpg.rf.b32346af9cd4d6f825fe9fa40db17270.jpg",
+   "index": 8,
+   "class": "PLASTIC",
+   "id": "m049"
+  },
+  {
+   "split": "train",
+   "image": "cardboard265_jpg.rf.1d28cce9e1654985af1acb62b2081e42.jpg",
+   "index": 0,
+   "class": "CARDBOARD",
+   "id": "m050"
+  },
+  {
+   "split": "valid",
+   "image": "paper516_jpg.rf.7611ad28dacd1d05c8fdf4c9bbed7e78.jpg",
+   "index": 31,
+   "class": "PAPER",
+   "id": "m051"
+  },
+  {
+   "split": "train",
+   "image": "metal1141_jpg.rf.be63e5f4686f89cc27b80e339e805bf6.jpg",
+   "index": 2,
+   "class": "METAL",
+   "id": "m052"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable1156_jpg.rf.6dc8820ee7c5dcc5f9270607b2cfdde0.jpg",
+   "index": 0,
+   "class": "BIODEGRADABLE",
+   "id": "m053"
+  },
+  {
+   "split": "train",
+   "image": "paper1522_jpeg.rf.1a2310fbc36bdf386f67b7c14da9af74.jpg",
+   "index": 0,
+   "class": "PAPER",
+   "id": "m054"
+  },
+  {
+   "split": "train",
+   "image": "metal192_jpg.rf.39b666c278319e96915da0f23c026d65.jpg",
+   "index": 2,
+   "class": "BIODEGRADABLE",
+   "id": "m055"
+  },
+  {
+   "split": "train",
+   "image": "metal52_jpg.rf.824d559f800c348514a6b7120f5af015.jpg",
+   "index": 0,
+   "class": "METAL",
+   "id": "m056"
+  },
+  {
+   "split": "train",
+   "image": "metal870_jpeg.rf.d8087648a6585a65eb296203b77706ba.jpg",
+   "index": 3,
+   "class": "METAL",
+   "id": "m057"
+  },
+  {
+   "split": "valid",
+   "image": "biodegradable438_jpg.rf.0fd2a000ecb5f7087dccb3eab1e37458.jpg",
+   "index": 154,
+   "class": "BIODEGRADABLE",
+   "id": "m058"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable542_jpg.rf.8ddacd656d924489eccbb2e2f8d42d3e.jpg",
+   "index": 71,
+   "class": "BIODEGRADABLE",
+   "id": "m059"
+  },
+  {
+   "split": "train",
+   "image": "glass1007_jpg.rf.bc1394be5effdf937193552ef803c6bb.jpg",
+   "index": 24,
+   "class": "GLASS",
+   "id": "m060"
+  },
+  {
+   "split": "test",
+   "image": "paper910_jpg.rf.3baac250d4bcb303c461b7216bed360f.jpg",
+   "index": 4,
+   "class": "PAPER",
+   "id": "m061"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable1063_jpg.rf.19ea50b77d6d7a4da0939e338299868c.jpg",
+   "index": 54,
+   "class": "BIODEGRADABLE",
+   "id": "m062"
+  },
+  {
+   "split": "valid",
+   "image": "glass155_jpg.rf.b5e1b0f583ff3e06326e3176cc769593.jpg",
+   "index": 0,
+   "class": "GLASS",
+   "id": "m063"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable148_jpg.rf.395b1bd4e81375947cfae79407504a6b.jpg",
+   "index": 9,
+   "class": "BIODEGRADABLE",
+   "id": "m064"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable515_jpg.rf.34dfb0ba1fdea99d56c22ccf0397fcd4.jpg",
+   "index": 142,
+   "class": "BIODEGRADABLE",
+   "id": "m065"
+  },
+  {
+   "split": "train",
+   "image": "metal1069_jpg.rf.792878b3a15d53c94cd6900324a9a30c.jpg",
+   "index": 0,
+   "class": "METAL",
+   "id": "m066"
+  },
+  {
+   "split": "train",
+   "image": "glass740_jpg.rf.573bb8a2bcc7cb206519318f93cb241d.jpg",
+   "index": 29,
+   "class": "BIODEGRADABLE",
+   "id": "m067"
+  },
+  {
+   "split": "valid",
+   "image": "paper817_jpg.rf.51c71ecf5409258bf671e5a2a16e4954.jpg",
+   "index": 0,
+   "class": "PAPER",
+   "id": "m068"
+  },
+  {
+   "split": "train",
+   "image": "paper116_jpg.rf.7cebdf01ab68db6ca6c749643ac1057d.jpg",
+   "index": 0,
+   "class": "PAPER",
+   "id": "m069"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable1313_jpg.rf.75b86bae2a2f268785395b0b30559d4b.jpg",
+   "index": 28,
+   "class": "BIODEGRADABLE",
+   "id": "m070"
+  },
+  {
+   "split": "train",
+   "image": "paper1860_jpg.rf.3377581f6ac2f6e2a2384e71398d4943.jpg",
+   "index": 7,
+   "class": "PAPER",
+   "id": "m071"
+  },
+  {
+   "split": "valid",
+   "image": "plastic1023_jpg.rf.e7413da8aea1ac0a3bf15613112608df.jpg",
+   "index": 10,
+   "class": "PLASTIC",
+   "id": "m072"
+  },
+  {
+   "split": "train",
+   "image": "metal558_jpg.rf.8c4c7696c4024d885e459b7b7fae2686.jpg",
+   "index": 0,
+   "class": "METAL",
+   "id": "m073"
+  },
+  {
+   "split": "valid",
+   "image": "glass642_jpg.rf.4e7542f92f8e66e037ff6c2c06533e1e.jpg",
+   "index": 10,
+   "class": "METAL",
+   "id": "m074"
+  },
+  {
+   "split": "train",
+   "image": "plastic918_jpg.rf.76dacb139eb8711d2e2430d5968e441b.jpg",
+   "index": 20,
+   "class": "PLASTIC",
+   "id": "m075"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable1753_jpg.rf.8f91f445b11a9b7c647b8249fd3c9214.jpg",
+   "index": 16,
+   "class": "BIODEGRADABLE",
+   "id": "m076"
+  },
+  {
+   "split": "train",
+   "image": "metal1133_jpg.rf.883b6e29a13c233a18d676fe3f69b2a5.jpg",
+   "index": 0,
+   "class": "METAL",
+   "id": "m077"
+  },
+  {
+   "split": "valid",
+   "image": "paper1220_jpg.rf.238a4a6f0814c199bdc3414a74f3ebfe.jpg",
+   "index": 51,
+   "class": "PAPER",
+   "id": "m078"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable478_jpg.rf.6b8b9ad685a43b5bc54023c78b7d23e2.jpg",
+   "index": 159,
+   "class": "BIODEGRADABLE",
+   "id": "m079"
+  },
+  {
+   "split": "train",
+   "image": "glass854_jpg.rf.7fc3e51da86497dbaba95d6bae2f61ff.jpg",
+   "index": 1,
+   "class": "METAL",
+   "id": "m080"
+  },
+  {
+   "split": "train",
+   "image": "cardboard923_jpg.rf.16967a8fb8356ebfca1994190969ac87.jpg",
+   "index": 10,
+   "class": "CARDBOARD",
+   "id": "m081"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable1401_jpg.rf.7c253c88e898d68a08565a62a10d3ea5.jpg",
+   "index": 82,
+   "class": "PLASTIC",
+   "id": "m082"
+  },
+  {
+   "split": "train",
+   "image": "cardboard289_jpg.rf.2cd4684eda45173b9aa74430f7290b8d.jpg",
+   "index": 7,
+   "class": "CARDBOARD",
+   "id": "m083"
+  },
+  {
+   "split": "train",
+   "image": "plastic600_jpg.rf.df8eb29327090b62b8147ebca2078538.jpg",
+   "index": 0,
+   "class": "PLASTIC",
+   "id": "m084"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable1810_jpeg.rf.2413b0962682718308af6cd3325ab6b9.jpg",
+   "index": 17,
+   "class": "BIODEGRADABLE",
+   "id": "m085"
+  },
+  {
+   "split": "train",
+   "image": "metal717_jpg.rf.f8cbc27c7aa7991e1ebdce7dd7f93300.jpg",
+   "index": 1,
+   "class": "METAL",
+   "id": "m086"
+  },
+  {
+   "split": "train",
+   "image": "paper135_jpg.rf.8b8233d87f9e9ce9b41f6f753ba34328.jpg",
+   "index": 0,
+   "class": "PAPER",
+   "id": "m087"
+  },
+  {
+   "split": "valid",
+   "image": "glass2445_jpg.rf.293d2f988ff9d4ab021c5a84429a3011.jpg",
+   "index": 2,
+   "class": "GLASS",
+   "id": "m088"
+  },
+  {
+   "split": "train",
+   "image": "plastic698_jpg.rf.471c5ece8591db1b1a4cd0440231ffae.jpg",
+   "index": 11,
+   "class": "PLASTIC",
+   "id": "m089"
+  },
+  {
+   "split": "train",
+   "image": "plastic240_jpg.rf.f64546d69fbca005acf81df45527b92f.jpg",
+   "index": 0,
+   "class": "PLASTIC",
+   "id": "m090"
+  },
+  {
+   "split": "train",
+   "image": "paper506_jpg.rf.b40c3f59c2a3e2181667ff3f3375697b.jpg",
+   "index": 6,
+   "class": "PAPER",
+   "id": "m091"
+  },
+  {
+   "split": "train",
+   "image": "glass1095_jpg.rf.d5d96f11d8d282c8c10dd182f122ad64.jpg",
+   "index": 4,
+   "class": "GLASS",
+   "id": "m092"
+  },
+  {
+   "split": "train",
+   "image": "paper827_jpg.rf.d8a20425de8f0fc8394ea47977be6b9d.jpg",
+   "index": 5,
+   "class": "PAPER",
+   "id": "m093"
+  },
+  {
+   "split": "train",
+   "image": "cardboard358_jpg.rf.95cdc0e719015f350e9a2a9d05f426f3.jpg",
+   "index": 6,
+   "class": "CARDBOARD",
+   "id": "m094"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable906_jpg.rf.97844e68ec8a74d2dd36f59936abbedf.jpg",
+   "index": 56,
+   "class": "BIODEGRADABLE",
+   "id": "m095"
+  },
+  {
+   "split": "train",
+   "image": "plastic181_jpg.rf.a9b1415e819392d446bd612f52481a6d.jpg",
+   "index": 59,
+   "class": "PLASTIC",
+   "id": "m096"
+  },
+  {
+   "split": "train",
+   "image": "cardboard1665_jpg.rf.710db5b290cb45557a25d38ce557931e.jpg",
+   "index": 21,
+   "class": "CARDBOARD",
+   "id": "m097"
+  },
+  {
+   "split": "test",
+   "image": "glass216_jpg.rf.2b82441be4ace9ddba7e1b379f040b1b.jpg",
+   "index": 7,
+   "class": "GLASS",
+   "id": "m098"
+  },
+  {
+   "split": "test",
+   "image": "cardboard1231_jpg.rf.8d8b6a5e47becba4e4bc90a6c7e1bfcd.jpg",
+   "index": 10,
+   "class": "CARDBOARD",
+   "id": "m099"
+  },
+  {
+   "split": "train",
+   "image": "cardboard1226_jpg.rf.2fb299432cb2bddc1f38fb697c188ee2.jpg",
+   "index": 3,
+   "class": "CARDBOARD",
+   "id": "m100"
+  },
+  {
+   "split": "train",
+   "image": "cardboard530_jpg.rf.985c5874cbf41d76bf0df062ad8ed083.jpg",
+   "index": 5,
+   "class": "CARDBOARD",
+   "id": "m101"
+  },
+  {
+   "split": "train",
+   "image": "paper2207_jpg.rf.89b6b99e3a06561f10f46b0e51127ea9.jpg",
+   "index": 0,
+   "class": "PAPER",
+   "id": "m102"
+  },
+  {
+   "split": "train",
+   "image": "plastic770_jpg.rf.3577d686d55b0efd99bd77ee519f210e.jpg",
+   "index": 2,
+   "class": "PLASTIC",
+   "id": "m103"
+  },
+  {
+   "split": "train",
+   "image": "paper829_jpg.rf.0e3650d52bcb75d1fcbac1bedb46d624.jpg",
+   "index": 3,
+   "class": "PAPER",
+   "id": "m104"
+  },
+  {
+   "split": "valid",
+   "image": "glass2827_jpg.rf.228d5c6cf6a9660a8b913b035d749251.jpg",
+   "index": 1,
+   "class": "METAL",
+   "id": "m105"
+  },
+  {
+   "split": "train",
+   "image": "metal299_jpg.rf.4a37905038be6d58838f86e25d66c260.jpg",
+   "index": 0,
+   "class": "METAL",
+   "id": "m106"
+  },
+  {
+   "split": "valid",
+   "image": "plastic956_jpg.rf.39d065cf7e86ea32e80131b105bc9682.jpg",
+   "index": 7,
+   "class": "PLASTIC",
+   "id": "m107"
+  },
+  {
+   "split": "train",
+   "image": "glass1920_jpg.rf.cb1e0c13784748af16c088c466feeb38.jpg",
+   "index": 5,
+   "class": "GLASS",
+   "id": "m108"
+  },
+  {
+   "split": "train",
+   "image": "metal526_jpeg.rf.5c1a27897e1d1c25855626c710c124f7.jpg",
+   "index": 74,
+   "class": "METAL",
+   "id": "m109"
+  },
+  {
+   "split": "test",
+   "image": "cardboard8_jpg.rf.5b22d094f0113b489084c02e86bbef51.jpg",
+   "index": 0,
+   "class": "CARDBOARD",
+   "id": "m110"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable2164_jpeg.rf.a49b695de20ec6ee91a811585fb92ec2.jpg",
+   "index": 29,
+   "class": "BIODEGRADABLE",
+   "id": "m111"
+  },
+  {
+   "split": "train",
+   "image": "plastic751_jpg.rf.1d734b63cb62ec1162b35f7d71ca2e49.jpg",
+   "index": 27,
+   "class": "PLASTIC",
+   "id": "m112"
+  },
+  {
+   "split": "train",
+   "image": "plastic723_jpg.rf.a3e61758b5835c915c301214da4274cd.jpg",
+   "index": 29,
+   "class": "PLASTIC",
+   "id": "m113"
+  },
+  {
+   "split": "train",
+   "image": "metal1057_jpg.rf.dc50abcddc87b35be287dcf06e648346.jpg",
+   "index": 0,
+   "class": "METAL",
+   "id": "m114"
+  },
+  {
+   "split": "train",
+   "image": "cardboard863_jpg.rf.80c6755050cada98ebd07484b4643da8.jpg",
+   "index": 9,
+   "class": "CARDBOARD",
+   "id": "m115"
+  },
+  {
+   "split": "train",
+   "image": "paper999_jpg.rf.240d6383d4f6cc0bb56b171f4277aa64.jpg",
+   "index": 0,
+   "class": "PAPER",
+   "id": "m116"
+  },
+  {
+   "split": "test",
+   "image": "cardboard1523_jpg.rf.14c1e991ce237ac122c953fa80185eec.jpg",
+   "index": 9,
+   "class": "CARDBOARD",
+   "id": "m117"
+  },
+  {
+   "split": "train",
+   "image": "biodegradable1748_jpg.rf.748c8442eca8c0bda0ddc92ac75115ae.jpg",
+   "index": 42,
+   "class": "GLASS",
+   "id": "m118"
+  },
+  {
+   "split": "valid",
+   "image": "cardboard1278_jpg.rf.3e57d35cd7fd098aa423edd95eace147.jpg",
+   "index": 0,
+   "class": "CARDBOARD",
+   "id": "m119"
+  },
+  {
+   "split": "train",
+   "image": "glass2740_jpg.rf.dc1a3e4e9e71715f694443deb1138dcb.jpg",
+   "index": 5,
+   "class": "GLASS",
+   "id": "m120"
+  }
+ ]
+}

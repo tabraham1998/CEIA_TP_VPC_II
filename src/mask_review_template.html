@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de máscaras</title>
+<style>
+  :root { --bg:#14161a; --panel:#1d2026; --fg:#e8eaed; --mute:#9aa0a6; --good:#2e9e5b; --part:#e0a526; --bad:#d64545; --line:#2c3038; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.4 system-ui,sans-serif; }
+  header { display:flex; gap:16px; align-items:center; padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header input { background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px 10px; width:160px; }
+  .progress { flex:1; min-width:180px; }
+  .bar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--good); width:0; }
+  main { max-width:1180px; margin:0 auto; padding:16px; }
+  .meta { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  .tag { font-weight:600; padding:2px 10px; border-radius:12px; background:var(--panel); border:1px solid var(--line); }
+  .imgs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; }
+  figure img { width:100%; display:block; border-radius:4px; image-rendering:auto; }
+  figcaption { color:var(--mute); font-size:13px; margin-top:4px; }
+  .actions { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0; }
+  .actions button { font-size:20px; font-weight:700; padding:18px 8px; border-radius:10px; border:2px solid transparent; color:#fff; cursor:pointer; }
+  .actions button small { display:block; font-weight:400; font-size:12px; opacity:.85; }
+  .b-good { background:var(--good); } .b-part { background:var(--part); color:#1a1a1a !important; } .b-bad { background:var(--bad); }
+  .actions button.sel { border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.25); }
+  .nav { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .nav button, header button { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:7px 12px; cursor:pointer; }
+  .nav button:hover, header button:hover { border-color:var(--mute); }
+  .hint { color:var(--mute); font-size:13px; }
+  .strip { display:flex; flex-wrap:wrap; gap:3px; margin-top:14px; }
+  .strip span { width:18px; height:18px; border-radius:3px; background:var(--line); cursor:pointer; font-size:9px; text-align:center; line-height:18px; color:#000; }
+  .strip span.cur { outline:2px solid #fff; }
+  .strip .good { background:var(--good); } .strip .part { background:var(--part); } .strip .bad { background:var(--bad); }
+  .done { text-align:center; padding:30px; background:var(--panel); border:1px solid var(--line); border-radius:10px; margin:14px 0; }
+  .toast { position:fixed; bottom:16px; right:16px; background:var(--panel); border:1px solid var(--line); padding:10px 14px; border-radius:8px; display:none; }
+  @media (max-width:760px) { .imgs { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <strong>Revisión de máscaras · T3.2</strong>
+  <label>Revisor/a <input id="who" placeholder="tu nombre" autocomplete="off"></label>
+  <div class="progress"><div id="count" class="hint"></div><div class="bar"><div id="bar"></div></div></div>
+  <button id="export">Exportar JSON</button>
+</header>
+<main>
+  <div class="meta"><div><span id="idx"></span> · <span class="tag" id="cls"></span></div><div class="hint" id="id"></div></div>
+  <div class="imgs">
+    <figure><img id="img1" alt=""><figcaption>Con la máscara (rojo) y la caja (amarillo)</figcaption></figure>
+    <figure><img id="img2" alt=""><figcaption>Mismo recorte, sin dibujar</figcaption></figure>
+  </div>
+  <div class="actions">
+    <button class="b-good" data-v="buena">Buena <small>tecla 1 o B</small></button>
+    <button class="b-part" data-v="parcial">Parcial <small>tecla 2 o P</small></button>
+    <button class="b-bad" data-v="mala">Mala <small>tecla 3 o M</small></button>
+  </div>
+  <div class="nav">
+    <button id="prev">← Anterior</button>
+    <button id="next">Siguiente →</button>
+    <button id="first">Ir a la primera sin clasificar</button>
+    <button id="clear">Borrar (tecla 0)</button>
+    <span class="hint">Se avanza solo al clasificar. Podés volver con ← y cambiar la respuesta. Se guarda solo en este navegador.</span>
+  </div>
+  <div class="hint" style="margin-top:10px"><b>Buena:</b> cubre el objeto completo y no se sale. <b>Parcial:</b> le falta o le sobra una parte visible. <b>Mala:</b> no corresponde al objeto o es inutilizable.</div>
+  <div class="strip" id="strip"></div>
+  <div class="done" id="done" style="display:none"><b>Listo: clasificaste todas.</b><br>Tocá «Exportar JSON» y mandá el archivo.</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = __DATA__;
+const KEY = "mask-review-t3.2-seed" + DATA.seed;
+const $ = id => document.getElementById(id);
+const CODE = {buena: "good", parcial: "part", mala: "bad"};
+let state = { who: "", answers: {}, pos: 0 };
+try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const n = DATA.items.length;
+
+function render() {
+  state.pos = Math.min(Math.max(state.pos, 0), n - 1);
+  const it = DATA.items[state.pos];
+  $("img1").src = it.with_mask; $("img2").src = it.plain;
+  $("idx").textContent = `${state.pos + 1} / ${n}`;
+  $("cls").textContent = it.class; $("id").textContent = it.id;
+  const done = Object.keys(state.answers).length;
+  $("count").textContent = `${done} de ${n} clasificadas`;
+  $("bar").style.width = (100 * done / n) + "%";
+  document.querySelectorAll(".actions button").forEach(b => b.classList.toggle("sel", state.answers[it.id] === b.dataset.v));
+  const strip = $("strip"); strip.innerHTML = "";
+  DATA.items.forEach((x, i) => {
+    const s = document.createElement("span"); s.textContent = i + 1;
+    const a = state.answers[x.id]; if (a) s.className = CODE[a];
+    if (i === state.pos) s.classList.add("cur");
+    s.onclick = () => { state.pos = i; save(); render(); };
+    strip.appendChild(s);
+  });
+  $("done").style.display = done === n ? "block" : "none";
+  $("who").value = state.who;
+  save();
+}
+function answer(v) {
+  state.answers[DATA.items[state.pos].id] = v;
+  if (state.pos < n - 1) state.pos++;
+  render();
+}
+function clearAnswer() { delete state.answers[DATA.items[state.pos].id]; render(); }
+function go(d) { state.pos += d; render(); }
+function firstPending() { const i = DATA.items.findIndex(x => !state.answers[x.id]); if (i >= 0) { state.pos = i; render(); } }
+function toast(t) { const e = $("toast"); e.textContent = t; e.style.display = "block"; setTimeout(() => e.style.display = "none", 2500); }
+
+document.querySelectorAll(".actions button").forEach(b => b.onclick = () => answer(b.dataset.v));
+$("prev").onclick = () => go(-1); $("next").onclick = () => go(1);
+$("first").onclick = firstPending; $("clear").onclick = clearAnswer;
+$("who").oninput = e => { state.who = e.target.value; save(); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  const k = e.key.toLowerCase();
+  if (k === "1" || k === "b") answer("buena");
+  else if (k === "2" || k === "p") answer("parcial");
+  else if (k === "3" || k === "m") answer("mala");
+  else if (k === "0" || k === "delete") clearAnswer();
+  else if (k === "arrowleft" || k === "backspace") go(-1);
+  else if (k === "arrowright") go(1);
+  else return;
+  e.preventDefault();
+});
+$("export").onclick = () => {
+  if (!state.who.trim()) { toast("Escribí tu nombre antes de exportar"); $("who").focus(); return; }
+  const done = Object.keys(state.answers).length;
+  if (done < n && !confirm(`Faltan ${n - done} por clasificar. ¿Exportar igual?`)) return;
+  const out = { schema: "mask-review/1", seed: DATA.seed, reviewer: state.who.trim(), total: n,
+    answered: done, exported_at: new Date().toISOString(),
+    answers: DATA.items.filter(x => state.answers[x.id]).map(x => ({ id: x.id, class: x.class, label: state.answers[x.id] })) };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+  a.download = "revision-" + state.who.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json";
+  a.click(); toast("Exportado " + a.download);
+};
+const pending = DATA.items.findIndex(x => !state.answers[x.id]);
+if (pending >= 0 && Object.keys(state.answers).length) state.pos = pending;
+render();
+</script>
+</body>
+</html>

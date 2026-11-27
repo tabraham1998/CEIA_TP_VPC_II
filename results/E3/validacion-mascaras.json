@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "run_id": "validacion-mascaras",
+  "epic": "E3",
+  "kind": "analysis",
+  "status": "ok",
+  "created_at": "2026-11-27T00:46:02Z",
+  "notes": "T3.2: revisión manual de 120 máscaras y chequeos automáticos.",
+  "git": {
+    "commit": "0748cbe53cbcd1ea5e68fde925f74334863830be",
+    "dirty": false
+  },
+  "seed": 42,
+  "split_hash": "sha256:937ca50301801f6ec0626eabcb4ee3109f094fb0a13619b8fd952fcf899a6dbd",
+  "config": null,
+  "model": {
+    "name": "sam_b",
+    "task": "segment"
+  },
+  "hyperparams": null,
+  "metrics": {
+    "review": {
+      "n": 120,
+      "counts": {
+        "buena": 83,
+        "parcial": 23,
+        "mala": 14
+      },
+      "share": {
+        "buena": 0.6916666666666667,
+        "parcial": 0.19166666666666668,
+        "mala": 0.11666666666666667,
+        "buena_ic95": [
+          0.6041683512553176,
+          0.7672738781732428
+        ],
+        "parcial_ic95": [
+          0.13124933052612614,
+          0.2712131699583638
+        ],
+        "mala_ic95": [
+          0.07078052921096241,
+          0.18633501193191693
+        ]
+      },
+      "by_class": {
+        "BIODEGRADABLE": {
+          "n": 20,
+          "counts": {
+            "buena": 12,
+            "parcial": 6,
+            "mala": 2
+          },
+          "share": {
+            "buena": 0.6,
+            "parcial": 0.3,
+            "mala": 0.1
+          }
+        },
+        "CARDBOARD": {
+          "n": 20,
+          "counts": {
+            "buena": 18,
+            "parcial": 2,
+            "mala": 0
+          },
+          "share": {
+            "buena": 0.9,
+            "parcial": 0.1,
+            "mala": 0.0
+          }
+        },
+        "GLASS": {
+          "n": 20,
+          "counts": {
+            "buena": 11,
+            "parcial": 5,
+            "mala": 4
+          },
+          "share": {
+            "buena": 0.55,
+            "parcial": 0.25,
+            "mala": 0.2
+          }
+        },
+        "METAL": {
+          "n": 20,
+          "counts": {
+            "buena": 16,
+            "parcial": 2,
+            "mala": 2
+          },
+          "share": {
+            "buena": 0.8,
+            "parcial": 0.1,
+            "mala": 0.1
+          }
+        },
+        "PAPER": {
+          "n": 20,
+          "counts": {
+            "buena": 13,
+            "parcial": 2,
+            "mala": 5
+          },
+          "share": {
+            "buena": 0.65,
+            "parcial": 0.1,
+            "mala": 0.25
+          }
+        },
+        "PLASTIC": {
+          "n": 20,
+          "counts": {
+            "buena": 13,
+            "parcial": 6,
+            "mala": 1
+          },
+          "share": {
+            "buena": 0.65,
+            "parcial": 0.3,
+            "mala": 0.05
+          }
+        }
+      }
+    },
+    "auto_all": {
+      "masks": 74067,
+      "empty": 0,
+      "rect": 56,
+      "no_pieces_after_opening": 25,
+      "ratio_below_min": 528,
+      "ratio_above_max": 121,
+      "several_pieces": 2966,
+      "main_share_below_min": 682,
+      "flagged": 1281,
+      "flagged_share": 0.01729515168698611,
+      "ratio_median": 0.6799242424242424
+    },
+    "auto_sample": {
+      "masks": 120,
+      "empty": 0,
+      "rect": 0,
+      "no_pieces_after_opening": 0,
+      "ratio_below_min": 0,
+      "ratio_above_max": 0,
+      "several_pieces": 4,
+      "main_share_below_min": 2,
+      "flagged": 2,
+      "flagged_share": 0.016666666666666666,
+      "ratio_median": 0.6898703171138292
+    },
+    "rule_on_sample": {
+      "flagged": 2,
+      "by_label": {
+        "buena": 0,
+        "parcial": 1,
+        "mala": 1
+      },
+      "totals": {
+        "buena": 83,
+        "parcial": 23,
+        "mala": 14
+      }
+    },
+    "features_by_label": {
+      "buena": {
+        "n": 83,
+        "ratio_median": 0.7292857142857144,
+        "ratio_p10": 0.5116932175141894,
+        "ratio_p90": 0.8796656400612088,
+        "with_several_pieces": 1
+      },
+      "parcial": {
+        "n": 23,
+        "ratio_median": 0.6095890410958904,
+        "ratio_p10": 0.3367531817531818,
+        "ratio_p90": 0.9284263572809757,
+        "with_several_pieces": 2
+      },
+      "mala": {
+        "n": 14,
+        "ratio_median": 0.577406820960225,
+        "ratio_p10": 0.4062937062937063,
+        "ratio_p90": 0.6840415852780919,
+        "with_several_pieces": 1
+      }
+    },
+    "thresholds": {
+      "ratio_min": 0.2,
+      "ratio_max": 1.3,
+      "main_min": 0.6,
+      "min_piece": 0.05
+    },
+    "reviewers": [
+      "feche"
+    ]
+  },
+  "hardware": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.15",
+    "device": "mps",
+    "torch": "2.15.0"
+  },
+  "extra": {
+    "sample": "data/mask_review_sample.json",
+    "reviews": [
+      "data/mask_review/revision-feche.json"
+    ]
+  }
+}

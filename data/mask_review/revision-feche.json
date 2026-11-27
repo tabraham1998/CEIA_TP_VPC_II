@@ -1,0 +1,610 @@
+{
+ "schema": "mask-review/1",
+ "seed": 42,
+ "reviewer": "feche",
+ "total": 120,
+ "answered": 120,
+ "exported_at": "2026-11-27T00:38:53.984Z",
+ "answers": [
+  {
+   "id": "m001",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m002",
+   "class": "PAPER",
+   "label": "mala"
+  },
+  {
+   "id": "m003",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m004",
+   "class": "GLASS",
+   "label": "buena"
+  },
+  {
+   "id": "m005",
+   "class": "PAPER",
+   "label": "mala"
+  },
+  {
+   "id": "m006",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m007",
+   "class": "METAL",
+   "label": "parcial"
+  },
+  {
+   "id": "m008",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m009",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m010",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m011",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m012",
+   "class": "GLASS",
+   "label": "parcial"
+  },
+  {
+   "id": "m013",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m014",
+   "class": "GLASS",
+   "label": "mala"
+  },
+  {
+   "id": "m015",
+   "class": "GLASS",
+   "label": "buena"
+  },
+  {
+   "id": "m016",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m017",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m018",
+   "class": "GLASS",
+   "label": "buena"
+  },
+  {
+   "id": "m019",
+   "class": "GLASS",
+   "label": "mala"
+  },
+  {
+   "id": "m020",
+   "class": "PLASTIC",
+   "label": "parcial"
+  },
+  {
+   "id": "m021",
+   "class": "GLASS",
+   "label": "buena"
+  },
+  {
+   "id": "m022",
+   "class": "PAPER",
+   "label": "mala"
+  },
+  {
+   "id": "m023",
+   "class": "PLASTIC",
+   "label": "parcial"
+  },
+  {
+   "id": "m024",
+   "class": "PAPER",
+   "label": "parcial"
+  },
+  {
+   "id": "m025",
+   "class": "GLASS",
+   "label": "parcial"
+  },
+  {
+   "id": "m026",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m027",
+   "class": "CARDBOARD",
+   "label": "parcial"
+  },
+  {
+   "id": "m028",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m029",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m030",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m031",
+   "class": "GLASS",
+   "label": "buena"
+  },
+  {
+   "id": "m032",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m033",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m034",
+   "class": "GLASS",
+   "label": "buena"
+  },
+  {
+   "id": "m035",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m036",
+   "class": "PLASTIC",
+   "label": "parcial"
+  },
+  {
+   "id": "m037",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m038",
+   "class": "BIODEGRADABLE",
+   "label": "parcial"
+  },
+  {
+   "id": "m039",
+   "class": "GLASS",
+   "label": "mala"
+  },
+  {
+   "id": "m040",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m041",
+   "class": "BIODEGRADABLE",
+   "label": "parcial"
+  },
+  {
+   "id": "m042",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m043",
+   "class": "METAL",
+   "label": "mala"
+  },
+  {
+   "id": "m044",
+   "class": "METAL",
+   "label": "parcial"
+  },
+  {
+   "id": "m045",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m046",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m047",
+   "class": "PAPER",
+   "label": "mala"
+  },
+  {
+   "id": "m048",
+   "class": "GLASS",
+   "label": "parcial"
+  },
+  {
+   "id": "m049",
+   "class": "PLASTIC",
+   "label": "parcial"
+  },
+  {
+   "id": "m050",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m051",
+   "class": "PAPER",
+   "label": "mala"
+  },
+  {
+   "id": "m052",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m053",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m054",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m055",
+   "class": "BIODEGRADABLE",
+   "label": "mala"
+  },
+  {
+   "id": "m056",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m057",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m058",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m059",
+   "class": "BIODEGRADABLE",
+   "label": "parcial"
+  },
+  {
+   "id": "m060",
+   "class": "GLASS",
+   "label": "parcial"
+  },
+  {
+   "id": "m061",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m062",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m063",
+   "class": "GLASS",
+   "label": "buena"
+  },
+  {
+   "id": "m064",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m065",
+   "class": "BIODEGRADABLE",
+   "label": "parcial"
+  },
+  {
+   "id": "m066",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m067",
+   "class": "BIODEGRADABLE",
+   "label": "mala"
+  },
+  {
+   "id": "m068",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m069",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m070",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m071",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m072",
+   "class": "PLASTIC",
+   "label": "mala"
+  },
+  {
+   "id": "m073",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m074",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m075",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m076",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m077",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m078",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m079",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m080",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m081",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m082",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m083",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m084",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m085",
+   "class": "BIODEGRADABLE",
+   "label": "parcial"
+  },
+  {
+   "id": "m086",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m087",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m088",
+   "class": "GLASS",
+   "label": "buena"
+  },
+  {
+   "id": "m089",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m090",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m091",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m092",
+   "class": "GLASS",
+   "label": "parcial"
+  },
+  {
+   "id": "m093",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m094",
+   "class": "CARDBOARD",
+   "label": "parcial"
+  },
+  {
+   "id": "m095",
+   "class": "BIODEGRADABLE",
+   "label": "buena"
+  },
+  {
+   "id": "m096",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m097",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m098",
+   "class": "GLASS",
+   "label": "buena"
+  },
+  {
+   "id": "m099",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m100",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m101",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m102",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m103",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m104",
+   "class": "PAPER",
+   "label": "parcial"
+  },
+  {
+   "id": "m105",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m106",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m107",
+   "class": "PLASTIC",
+   "label": "buena"
+  },
+  {
+   "id": "m108",
+   "class": "GLASS",
+   "label": "mala"
+  },
+  {
+   "id": "m109",
+   "class": "METAL",
+   "label": "mala"
+  },
+  {
+   "id": "m110",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m111",
+   "class": "BIODEGRADABLE",
+   "label": "parcial"
+  },
+  {
+   "id": "m112",
+   "class": "PLASTIC",
+   "label": "parcial"
+  },
+  {
+   "id": "m113",
+   "class": "PLASTIC",
+   "label": "parcial"
+  },
+  {
+   "id": "m114",
+   "class": "METAL",
+   "label": "buena"
+  },
+  {
+   "id": "m115",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m116",
+   "class": "PAPER",
+   "label": "buena"
+  },
+  {
+   "id": "m117",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m118",
+   "class": "GLASS",
+   "label": "buena"
+  },
+  {
+   "id": "m119",
+   "class": "CARDBOARD",
+   "label": "buena"
+  },
+  {
+   "id": "m120",
+   "class": "GLASS",
+   "label": "buena"
+  }
+ ]
+}
