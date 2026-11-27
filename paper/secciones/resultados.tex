@@ -1,4 +1,76 @@
-% Resultados y análisis: tablas y figuras generadas desde results/. Se completa en T5.3 (#26).
+% Resultados y análisis (T5.3, #26). A lo sumo dos páginas, con las tablas.
+% Las cifras son macros de generated/datos.tex y las tablas, archivos de generated/ (make report).
 \section{Resultados y análisis}
 \label{sec:resultados}
-\pendiente{baseline por clase, desbalance, comparación A (detección contra segmentación), comparación B e imágenes externas, T5.3 (\#26).}
+
+\input{generated/tabla_deteccion}
+
+\subsection{Baseline de detección}
+\label{sec:baseline}
+
+El baseline \texttt{yolo11s} a 416~px alcanza en test un mAP50 de \BaseMapCincuentaTest{} y un mAP50-95 de
+\BaseMapTest{} (Tabla~\ref{tab:deteccion}). La mejor clase es \BaseMejorClase{} (\BaseMejorClaseMap{}) y la
+peor, \BasePeorClase{} (\BasePeorClaseMap{}), justamente la que concentra la mayoría de las instancias. Si el
+problema fuera la falta de ejemplos, debería pasar lo contrario.
+
+\subsection{Análisis de errores}
+\label{sec:errores}
+
+\input{generated/tabla_errores}
+
+En validación, el \ErrNoDetectadasPct{} de las etiquetas que el baseline no acierta (\ErrNoDetectadas{} de
+\ErrNoAcertadas{}) no tiene ninguna detección: el modelo casi no confunde clases (\ErrConfusiones{}
+etiquetas detectadas con otra clase, sobre todo entre PAPER y CARDBOARD y entre GLASS, PLASTIC y METAL), sino
+que deja objetos sin ver. El recall cae con el tamaño del objeto y con la cantidad de objetos en la imagen
+(Tabla~\ref{tab:errores}): pasa de \ErrRecallGrandes{} en objetos grandes a \ErrRecallChicos{} en los chicos, y
+de \ErrRecallPocos{} en imágenes con 1 a 3 objetos a \ErrRecallDensas{} en las de 16 o más. Esas escenas densas
+son \ErrImagenesDensas{} de las \ErrImagenesValid{} imágenes, pero tienen el \ErrPctEtiquetasDensas{} de las
+etiquetas, con un área mediana de \ErrAreaDensas{}~px$^2$ contra \ErrAreaResto{}~px$^2$ en el resto. En ellas
+PAPER y CARDBOARD caen a un recall de \ErrRecallPaperDensas{} y \ErrRecallCardboardDensas{}.
+
+La cantidad de ejemplos no explica los errores: CARDBOARD, con \ErrEtiquetasCardboard{} etiquetas, tiene más
+recall (\ErrRecallCardboard{}) que BIODEGRADABLE, con \ErrEtiquetasBio{} (\ErrRecallBio{}), porque la mayoría
+de las etiquetas de BIODEGRADABLE están en escenas densas. Se suma ruido de anotación: hay \ErrCajasImagen{}
+cajas que cubren más del 90\,\% de la imagen, a veces junto a las cajas de los objetos individuales.
+
+\subsection{Desbalance y resolución}
+\label{sec:desbalance}
+
+Ninguna de las dos estrategias contra el desbalance mejora a RT-DETR-L (Tabla~\ref{tab:deteccion}): el
+mAP50-95 en test pasa de \RtMapTest{} a \RfsMapTest{} con sobremuestreo y a \AugMapTest{} con más escala y
+\emph{mixup}. El sobremuestreo sube algunas clases y baja otras, entre ellas CARDBOARD, una de las que buscaba
+ayudar. Con una sola semilla por corrida, diferencias de menos de un punto no se distinguen del ruido, así que
+no se adopta ninguna: coherente con el análisis de errores, el problema son las escenas densas y no el
+conteo de clases.
+
+Entrenar \texttt{yolo11s} a 640~px con el mismo presupuesto da un mAP50-95 de \ResMapTest{} contra
+\BaseMapTest{} a 416~px, también dentro del ruido, y duplica la latencia: en una misma máquina, la mediana
+pasa de \LatCuatro{}~ms (\FpsCuatro{} FPS) a \LatSeis{}~ms (\FpsSeis{} FPS). Agrandar imágenes que ya son de
+$416\times416$ no agrega información, así que se mantiene la resolución nativa.
+
+\subsection{Comparación B: RT-DETR-L contra \texttt{yolo11s}}
+\label{sec:comparacion-b}
+
+Con el mismo presupuesto de épocas, RT-DETR-L supera al baseline en las seis clases: mAP50 de
+\RtMapCincuentaTest{} y mAP50-95 de \RtMapTest{} en test, contra \BaseMapCincuentaTest{} y \BaseMapTest{}. Sin
+embargo, falla en lo mismo: el \RtNoDetectadasPct{} de sus errores también son objetos sin detectar, las
+confusiones entre clases siguen siendo pocas (\RtConfusiones{}) y el recall en objetos chicos
+(\RtRecallChicos{}) y en escenas densas (\RtRecallDensas{}) sigue lejos del de los objetos grandes
+(Tabla~\ref{tab:errores}). PAPER en escenas densas se queda en \RtRecallPaperDensas{}. Que dos arquitecturas tan
+distintas tengan los mismos puntos débiles indica que el límite está en los datos más que en el modelo.
+
+La ganancia se paga en velocidad: en la misma máquina, RT-DETR-L tarda \LatRt{}~ms por imagen (\FpsRt{} FPS)
+contra \LatYolo{}~ms (\FpsYolo{} FPS) de \texttt{yolo11s}, unas \LatRazonRt{} veces más. Con lote de 1 en
+MPS, esta cifra puede sobrestimar el costo de un \emph{transformer}; sirve para comparar los dos modelos, no
+como latencia absoluta. Para una cinta transportadora, que necesita tiempo real, \texttt{yolo11s} sigue siendo
+la opción práctica.
+
+\subsection{Comparación A: detección contra segmentación}
+\label{sec:comparacion-a}
+
+\pendiente{comparación A con \texttt{yolo11s-seg}, T3.5 (\#17).}
+
+\subsection{Imágenes externas}
+\label{sec:externas}
+
+\pendiente{prueba con imágenes fuera del dataset y cambio de dominio, T4.1 (\#19).}
