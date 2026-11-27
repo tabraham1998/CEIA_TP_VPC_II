@@ -257,6 +257,20 @@ python src/sam_masks.py --out ~/ceia_sam_masks/sam_b --device mps   # o --device
 
 La corrida queda registrada en [`results/E3/sam-masks-sam_b.json`](results/E3/sam-masks-sam_b.json), con la cobertura por partición.
 
+### 11. Validación de las máscaras (T3.2)
+
+La calidad de las máscaras se mide con una revisión manual y chequeos automáticos. El sorteo (120 máscaras, 20 por clase, semilla 42) está versionado en `data/mask_review_sample.json`. Para revisar, se arma una página que se abre con doble clic (necesita las máscaras del release `masks-t3.1` descomprimidas en `~/ceia_sam_masks/sam_b`):
+
+```bash
+python src/mask_review.py build --out ~/ceia_mask_review/revision.html
+```
+
+Teclas: `1`/`B` buena, `2`/`P` parcial, `3`/`M` mala, `←` vuelve, `0` borra. «Exportar JSON» baja `revision-<nombre>.json`; los exportados van a `data/mask_review/`. Para calcular los porcentajes y los chequeos automáticos y registrarlos en `results/E3/validacion-mascaras.json`:
+
+```bash
+python src/mask_checks.py --review data/mask_review/revision-<nombre>.json
+```
+
 ## CI de consistencia
 
 Cada PR corre el workflow **CI de consistencia** (`.github/workflows/ci.yml`): checks rápidos, sin dataset ni GPU, que mantienen el repo de acuerdo con las reglas de [`AGENTS.md`](AGENTS.md). También corre en cada push a `main`, sin los dos checks que dependen del PR.
