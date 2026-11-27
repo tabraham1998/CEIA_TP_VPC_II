@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "benchmark-comparacion-a-yolo11s",
+  "epic": "E3",
+  "kind": "benchmark",
+  "status": "ok",
+  "created_at": "2026-11-27T14:08:21Z",
+  "notes": "T3.5: latencia del baseline yolo11s, medida junto con yolo11s-seg en la misma sesión.",
+  "git": {
+    "commit": "e19dfc72f3cdaf7ad5c9a845ab5cd8c31b343da1",
+    "dirty": false
+  },
+  "seed": 42,
+  "split_hash": "sha256:937ca50301801f6ec0626eabcb4ee3109f094fb0a13619b8fd952fcf899a6dbd",
+  "config": "configs/benchmark-yolo11s-pretrained.yaml",
+  "model": {
+    "name": "baseline-yolo11s",
+    "task": "detect",
+    "weights_url": "https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.2/baseline-yolo11s.pt"
+  },
+  "hyperparams": null,
+  "metrics": {
+    "latency_ms": 20.605416619218886,
+    "latency_p95_ms": 21.837290842086077,
+    "latency_mean_ms": 20.72285089176148,
+    "fps": 48.53092846796845,
+    "stages_ms": {
+      "preprocess": 0.19347947090864182,
+      "inference": 20.18935396336019,
+      "postprocess": 0.2055005170404911
+    },
+    "n_images": 100
+  },
+  "hardware": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.15",
+    "device": "mps",
+    "torch": "2.15.0"
+  },
+  "extra": {
+    "imgsz": 416,
+    "warmup": 10,
+    "batch": 1,
+    "images_dir": "data/processed/garbage-resplit/test/images"
+  }
+}
