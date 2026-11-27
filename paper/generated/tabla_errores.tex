@@ -1,0 +1,21 @@
+% Archivo generado por src/paper_tables.py: no editar a mano. Regenerar con `make report`.
+\begin{table}[t]
+\centering
+\caption{Recall en validación (IoU $\ge 0{,}5$) por tamaño del objeto y por cantidad de objetos en la imagen. Umbral de confianza de mejor F1 de cada modelo: 0{,}25 para \texttt{yolo11s} y 0{,}55 para RT-DETR-L.}
+\label{tab:errores}
+\small
+\begin{tabular}{lrcc}
+\toprule
+Grupo & Etiquetas & \texttt{yolo11s} & RT-DETR-L \\
+\midrule
+Chicos ($<32^2$ px) & 2{.}912 & 0{,}29 & 0{,}41 \\
+Medianos & 4{.}466 & 0{,}57 & 0{,}64 \\
+Grandes ($\ge 96^2$ px) & 3{.}637 & 0{,}79 & 0{,}84 \\
+\midrule
+1 a 3 objetos & 1{.}571 & 0{,}85 & 0{,}90 \\
+4 a 8 & 1{.}233 & 0{,}73 & 0{,}79 \\
+9 a 15 & 989 & 0{,}68 & 0{,}72 \\
+16 o más & 7{.}222 & 0{,}46 & 0{,}55 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -33,7 +33,17 @@ def test_generated_file_is_up_to_date():
 def test_macros_used_in_paper_are_defined():
     paper = Path(__file__).resolve().parents[1] / "paper"
     defined = set(re.findall(r"\\newcommand\{\\(\w+)\}", (paper / "generated" / "datos.tex").read_text(encoding="utf-8")))
-    text = (paper / "secciones" / "metodologia.tex").read_text(encoding="utf-8")
-    used = {m for m in re.findall(r"\\([A-Z][A-Za-z]+)\{\}", text)}
-    assert used, "la metodología debería usar las macros de cifras"
-    assert used <= defined, f"macros sin definir: {sorted(used - defined)}"
+    for name in ("metodologia", "resultados"):
+        text = (paper / "secciones" / f"{name}.tex").read_text(encoding="utf-8")
+        used = {m for m in re.findall(r"\\([A-Z][A-Za-z]+)\{\}", text)}
+        assert used, f"{name}.tex debería usar las macros de cifras"
+        assert used <= defined, f"macros sin definir en {name}.tex: {sorted(used - defined)}"
+
+
+def test_errors_summary_splits_missed_and_confused():
+    err = {"confusion_matrix": {
+        "order": ["A", "B", "FONDO"],
+        "rows_true_cols_pred": [[5, 1, 3], [2, 4, 6], [7, 8, 0]],
+    }}
+    # No detectadas: columna FONDO de las clases reales (3 + 6). Confundidas: fuera de la diagonal (1 + 2).
+    assert paper_numbers.errors_summary(err) == {"missed": 9, "confused": 3, "wrong": 12}

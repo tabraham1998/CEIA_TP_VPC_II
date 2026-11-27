@@ -1,0 +1,18 @@
+% Archivo generado por src/paper_tables.py: no editar a mano. Regenerar con `make report`.
+\begin{table*}[t]
+\centering
+\caption{Detección en test, 50 épocas por modelo. mAP50 y mAP50-95 globales y mAP50-95 por clase; en negrita, el mejor de cada columna.}
+\label{tab:deteccion}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+Modelo & mAP50 & mAP50-95 & BIO & CARD & GLASS & METAL & PAPER & PLAST \\
+\midrule
+\texttt{yolo11s}, 416 px (baseline) & 0{,}647 & 0{,}459 & 0{,}322 & 0{,}448 & 0{,}488 & 0{,}547 & 0{,}468 & 0{,}483 \\
+\texttt{yolo11s}, 640 px & 0{,}656 & 0{,}462 & 0{,}331 & 0{,}442 & 0{,}502 & 0{,}549 & 0{,}462 & 0{,}484 \\
+RT-DETR-L, 416 px & \textbf{0{,}701} & \textbf{0{,}513} & \textbf{0{,}350} & \textbf{0{,}527} & 0{,}535 & \textbf{0{,}605} & 0{,}515 & 0{,}544 \\
+RT-DETR-L + sobremuestreo & 0{,}693 & 0{,}502 & 0{,}341 & 0{,}488 & \textbf{0{,}536} & 0{,}598 & 0{,}499 & \textbf{0{,}549} \\
+RT-DETR-L + escala y \emph{mixup} & 0{,}692 & 0{,}507 & 0{,}344 & 0{,}510 & 0{,}523 & 0{,}603 & \textbf{0{,}524} & 0{,}539 \\
+\bottomrule
+\end{tabular}
+\end{table*}
