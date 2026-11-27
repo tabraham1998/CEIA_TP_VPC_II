@@ -127,7 +127,7 @@ def crop_box(box: tuple[float, float, float, float], size: tuple[int, int]) -> t
     return round(left), round(top), round(left + side), round(top + side)
 
 
-def render_item(item: dict, dataset: Path, masks: Path) -> dict:
+def render_item(item: dict, dataset: Path, masks: Path, side: int = PANEL_SIDE) -> dict:
     from PIL import Image, ImageDraw
 
     image_path = dataset / item["split"] / "images" / item["image"]
@@ -142,8 +142,8 @@ def render_item(item: dict, dataset: Path, masks: Path) -> dict:
     xc, yc, bw, bh = box_n
     box = ((xc - bw / 2) * width, (yc - bh / 2) * height, (xc + bw / 2) * width, (yc + bh / 2) * height)
     region = crop_box(box, base.size)
-    scale = PANEL_SIDE / (region[2] - region[0])
-    plain = base.crop(region).resize((PANEL_SIDE, round((region[3] - region[1]) * scale)), Image.LANCZOS)
+    scale = side / (region[2] - region[0])
+    plain = base.crop(region).resize((side, round((region[3] - region[1]) * scale)), Image.LANCZOS)
 
     def to_panel(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
         return [((x - region[0]) * scale, (y - region[1]) * scale) for x, y in points]
