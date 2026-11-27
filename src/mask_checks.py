@@ -130,10 +130,27 @@ RATIO_MAX = 1.30   # la máscara es mucho más grande que su caja
 MAIN_MIN = 0.60    # la pieza más grande tiene menos del 60 % del área (máscara repartida en pedazos)
 
 
+def flag_reasons(f: dict) -> list[str]:
+    """Por qué una máscara es sospechosa (lista vacía si no lo es)."""
+    reasons = []
+    if f["empty"]:
+        reasons.append("vacía")
+    if f["rect"]:
+        reasons.append("rectángulo de reserva")
+    if not f["empty"] and f["components"] == 0:
+        reasons.append("sin piezas tras la apertura")
+    if f["ratio"] < RATIO_MIN:
+        reasons.append("área menor al mínimo respecto de la caja")
+    if f["ratio"] > RATIO_MAX:
+        reasons.append("área mayor al máximo respecto de la caja")
+    if f["main_share"] < MAIN_MIN and f["components"] > 0:
+        reasons.append("repartida en piezas")
+    return reasons
+
+
 def flagged(f: dict) -> bool:
     """Máscara sospechosa: vacía, rectángulo de reserva, muy chica o muy grande respecto de la caja, o partida."""
-    return bool(f["empty"] or f["rect"] or f["components"] == 0 or f["ratio"] < RATIO_MIN
-                or f["ratio"] > RATIO_MAX or f["main_share"] < MAIN_MIN)
+    return bool(flag_reasons(f))
 
 
 def rule_report(joined: list[dict]) -> dict:
