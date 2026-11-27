@@ -169,7 +169,7 @@ Cada experimento es un YAML en `configs/` y se corre con un solo comando:
 python src/train.py --config configs/smoke-yolo11n.yaml
 ```
 
-El script entrena sobre el split del paso 5 con semilla 42 y operaciones deterministas, evalúa el mejor checkpoint en valid y en test y registra la corrida con `log_run` en `results/<épica>/<run_id>.json` (métricas de valid arriba, las de test en `metrics.test`). Si el entrenamiento falla, la corrida queda registrada igual con `status: failed`. Los pesos y las curvas quedan en `runs/<épica>/<run_id>/`, fuera de git.
+El script entrena sobre el split del paso 5 con semilla 42 y operaciones deterministas, evalúa el mejor checkpoint en valid y en test y registra la corrida con `log_run` en `results/<épica>/<run_id>.json` (métricas de valid arriba, las de test en `metrics.test`). Si el entrenamiento falla, la corrida queda registrada igual con `status: failed`. Los pesos y las curvas quedan en `runs/<épica>/<run_id>/`, fuera de git. Con un modelo de segmentación (`task: segment`, por ejemplo `configs/yolo11s-seg.yaml`, que entrena sobre el dataset de T3.3), las métricas de primer nivel son las de caja y las de máscara quedan en `metrics.mask` y en `metrics.test.mask`, con la misma estructura.
 
 - **El YAML** define `epic`, `model` (por ejemplo `yolo11n.pt`), `task` (`detect` o `segment`), `notes`, opcionalmente `run_id`, `data` y `weights_url`, y en `train` cualquier argumento de entrenamiento de Ultralytics (`epochs` es obligatorio). La semilla, el split y la carpeta de salida los fija el pipeline y no se pueden pisar.
 - **Dispositivo:** elige solo CUDA (Colab), MPS (Mac con Apple Silicon) o CPU, en ese orden. Se puede forzar con `train.device`.
