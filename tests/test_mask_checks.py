@@ -61,5 +61,15 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(mc.wilson(0, 0), (0.0, 0.0))
 
 
+class ReasonTests(unittest.TestCase):
+    def test_motivos(self):
+        ok = {"empty": False, "rect": False, "components": 1, "ratio": 0.7, "main_share": 1.0}
+        self.assertEqual(mc.flag_reasons(ok), [])
+        self.assertEqual(mc.flag_reasons({**ok, "ratio": 0.1}), ["área menor al mínimo respecto de la caja"])
+        self.assertEqual(mc.flag_reasons({**ok, "ratio": 1.5}), ["área mayor al máximo respecto de la caja"])
+        self.assertEqual(mc.flag_reasons({**ok, "main_share": 0.5}), ["repartida en piezas"])
+        self.assertEqual(mc.flag_reasons({**ok, "rect": True}), ["rectángulo de reserva"])
+
+
 if __name__ == "__main__":
     unittest.main()

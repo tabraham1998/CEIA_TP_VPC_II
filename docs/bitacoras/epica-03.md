@@ -7,7 +7,7 @@ El PR del último ticket de la épica (etiqueta `cierra-epica`) completa TODAS l
 # Épica 3 · Segmentación con máscaras y comparación
 
 **Fechas:** 18 de noviembre de 2026 a <fecha de cierre>
-**PRs:** #50 (T3.1), <#N del PR de T3.6, T3.2, …>
+**PRs:** #50 (T3.1), <#N del PR de T3.6, T3.2, T3.3, …>
 
 ## 1. Backlog comprometido vs. completado
 
@@ -60,6 +60,13 @@ Total completado: <X>/<Y> story points.
 - **Decisión:** umbral de descarte solo para casos extremos: área menor a 0,20 o mayor a 1,30 de la caja, pieza principal con menos del 60 % del área, máscara vacía o rectángulo de reserva. Marca 1.281 máscaras (1,7 %); sobre la muestra, 2 de 120 (1 parcial y 1 mala). Con este umbral no se pueden filtrar las máscaras malas que juzgó la persona: se estima que alrededor de 1 de cada 9 (entre 1 de cada 14 y 1 de cada 5) no se detecta con medidas automáticas, así que la métrica de segmentación de T3.3 y T3.4 se interpreta con ese ruido de etiqueta.
 - **Párrafo para el informe (limitaciones):** «Las máscaras de segmentación no son anotaciones humanas: se generaron con SAM-B usando como indicación las cajas del dataset. Una revisión manual de 120 máscaras (20 por clase) las clasificó en 69 % buenas, 19 % parciales y 12 % malas (IC 95 % de 7 a 19 % para las malas), con diferencias entre clases: CARDBOARD tiene la mejor calidad (90 % buenas) y GLASS la peor (55 % buenas y 20 % malas). Una máscara «buena» significa que cubre al objeto de su caja, no que todos los objetos de la imagen estén etiquetados. La revisión la hizo una sola persona, sin acuerdo entre revisores, y con 20 máscaras por clase el margen por clase es amplio. Los chequeos automáticos (área contra la caja, piezas sueltas) solo descartan casos extremos (1,7 % de las máscaras) y no distinguen de forma fiable las malas de las buenas. Por eso las métricas de segmentación se miden contra pseudoetiquetas con ruido y deben leerse como una cota aproximada, no como la precisión real sobre el contorno.»
 - **Límites y desviación del ticket:** el alcance pedía al menos dos revisores; se cerró con uno (decisión del equipo, a registrar en el issue). El sorteo excluye imágenes con fallas o con rectángulos de reserva, que se cuentan aparte (56 y 25 máscaras). La regla de descarte se miró sobre la misma muestra que se revisó: es una descripción, no una validación.
+
+### T3.3 · Dataset en formato YOLO-seg
+
+- **Hipótesis:** con el umbral de descarte de T3.2 se arma un dataset de segmentación que Ultralytics carga sin advertencias, y descartar esas máscaras cuesta poco.
+- **Configuración:** `src/build_yolo_seg_dataset.py` toma el split de T1.3 (`garbage-resplit`) y las máscaras de SAM-B del release `masks-t3.1`, quita las máscaras que marca `mask_checks.flag_reasons` y escribe `data/processed/garbage-seg/` con su `data.yaml`. Las imágenes que se quedan sin ninguna máscara, o sin etiqueta de SAM, se sacan del dataset en vez de dejarlas con la etiqueta vacía. Se verificó con `YOLODataset` de Ultralytics 8.4.213 (`task="segment"`, 416 px).
+- **Resultado:** de 74.090 máscaras se excluyen 1.304 (1,8 %): 1.281 por el umbral de T3.2 (578 repartidas en piezas, 510 con área menor a 0,20 de su caja, 121 con área mayor a 1,30, 56 rectángulos de reserva y 16 sin piezas tras la apertura) y 23 de la única imagen sin etiqueta de SAM. Quedan 72.786 máscaras en 10.268 de 10.464 imágenes (se sacan 195 por quedar sin máscaras y 1 por falla): train 7.192 imágenes y 51.094 máscaras, valid 1.521 y 10.813, test 1.555 y 10.879. Por clase se pierde 5,6 % de PAPER, 3,7 % de CARDBOARD y entre 1,3 % y 1,7 % del resto. Ultralytics cargó las tres particiones con 0 etiquetas corruptas y sin advertencias, y todas las imágenes tienen segmentos. Dos corridas seguidas dan etiquetas idénticas (mismo hash). JSON: [`dataset-yolo-seg`](../../results/E3/dataset-yolo-seg.json).
+- **Decisión:** este es el dataset de entrenamiento de T3.4 y T3.5. Límites: en 692 imágenes se descartó alguna máscara pero no todas, así que quedan objetos sin etiqueta dentro de imágenes que sí se usan (ruido de etiqueta); el valid y el test sufren la misma exclusión, así que las métricas de segmentación se miden sobre las máscaras que pasaron el umbral y no son comparables punto a punto con las de detección, que usan las 74.090 cajas. Las 196 imágenes que se sacan salen de los tres splits y cambian apenas sus tamaños (T1.3 los fijó en 7.335 / 1.552 / 1.577).
 
 ### T3.6 · Comparación B: RT-DETR-L contra el baseline YOLO11 (opcional)
 

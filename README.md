@@ -271,6 +271,16 @@ Teclas: `1`/`B` buena, `2`/`P` parcial, `3`/`M` mala, `←` vuelve, `0` borra. �
 python src/mask_checks.py --review data/mask_review/revision-<nombre>.json
 ```
 
+### 12. Dataset de segmentación en formato YOLO-seg (T3.3)
+
+Arma `data/processed/garbage-seg/` con la estructura de Ultralytics (`{train,valid,test}/{images,labels}` y `data.yaml`) a partir del split de T1.3 y de las máscaras de SAM-B (release `masks-t3.1`, descomprimido en `~/ceia_sam_masks/sam_b`). Excluye las máscaras descartadas en T3.2 y saca las imágenes que se quedan sin ninguna; cuánto se excluyó queda en [`results/E3/dataset-yolo-seg.json`](results/E3/dataset-yolo-seg.json). Es determinista e idempotente.
+
+```bash
+python src/build_yolo_seg_dataset.py                       # enlaces simbólicos a las imágenes
+python src/build_yolo_seg_dataset.py --copy                # o con copias (Colab, Drive)
+yolo segment train data=data/processed/garbage-seg/data.yaml model=yolo11s-seg.pt imgsz=416
+```
+
 ## CI de consistencia
 
 Cada PR corre el workflow **CI de consistencia** (`.github/workflows/ci.yml`): checks rápidos, sin dataset ni GPU, que mantienen el repo de acuerdo con las reglas de [`AGENTS.md`](AGENTS.md). También corre en cada push a `main`, sin los dos checks que dependen del PR.
