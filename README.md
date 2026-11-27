@@ -281,6 +281,15 @@ python src/build_yolo_seg_dataset.py --copy                # o con copias (Colab
 yolo segment train data=data/processed/garbage-seg/data.yaml model=yolo11s-seg.pt imgsz=416
 ```
 
+### 13. Comparación A: detección contra segmentación (T3.5)
+
+Evalúa `yolo11s` (release `weights-t2.2`) y `yolo11s-seg` (release `weights-t3.4`) sobre el mismo valid y test del dataset de segmentación, y arma la tabla y la figura solo desde los JSON de `results/E3/`. La latencia sale de `src/benchmark.py` (ver los `run_id` `benchmark-comparacion-a-*`). El mAP de máscara se mide contra máscaras de SAM-B, no contra anotaciones manuales.
+
+```bash
+python src/compare_det_seg.py measure --baseline <yolo11s.pt> --seg <yolo11s-seg.pt>   # registra results/E3/comparacion-a.json
+python src/compare_det_seg.py report                                                     # docs/figuras/comparacion-a.{md,png}
+```
+
 ## CI de consistencia
 
 Cada PR corre el workflow **CI de consistencia** (`.github/workflows/ci.yml`): checks rápidos, sin dataset ni GPU, que mantienen el repo de acuerdo con las reglas de [`AGENTS.md`](AGENTS.md). También corre en cada push a `main`, sin los dos checks que dependen del PR.
