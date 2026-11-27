@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "run_id": "dataset-yolo-seg",
+  "epic": "E3",
+  "kind": "analysis",
+  "status": "ok",
+  "created_at": "2026-11-27T00:53:56Z",
+  "notes": "T3.3: dataset YOLO-seg sin las máscaras descartadas en T3.2.",
+  "git": {
+    "commit": "977fa643ef316301b6090fad014d853afe22b5b2",
+    "dirty": false
+  },
+  "seed": 42,
+  "split_hash": "sha256:937ca50301801f6ec0626eabcb4ee3109f094fb0a13619b8fd952fcf899a6dbd",
+  "config": null,
+  "model": {
+    "name": "sam_b",
+    "task": "segment"
+  },
+  "hyperparams": null,
+  "metrics": {
+    "images_in": 10464,
+    "images_out": 10268,
+    "masks_in": 74090,
+    "masks_out": 72786,
+    "images_dropped_failure": 1,
+    "images_dropped_no_masks": 195,
+    "images_with_fewer_masks": 692,
+    "dropped_by_reason": {
+      "área mayor al máximo respecto de la caja": 121,
+      "repartida en piezas": 578,
+      "área menor al mínimo respecto de la caja": 510,
+      "rectángulo de reserva": 56,
+      "sin piezas tras la apertura": 16
+    },
+    "per_split": {
+      "train": {
+        "images_in": 7335,
+        "images_out": 7192,
+        "masks_out": 51094
+      },
+      "valid": {
+        "images_in": 1552,
+        "images_out": 1521,
+        "masks_out": 10813
+      },
+      "test": {
+        "images_in": 1577,
+        "images_out": 1555,
+        "masks_out": 10879
+      }
+    },
+    "masks_out_by_class": {
+      "BIODEGRADABLE": 44833,
+      "PAPER": 4143,
+      "METAL": 5758,
+      "PLASTIC": 5847,
+      "GLASS": 7681,
+      "CARDBOARD": 4524
+    },
+    "masks_in_by_class": {
+      "BIODEGRADABLE": 45407,
+      "PAPER": 4390,
+      "METAL": 5841,
+      "PLASTIC": 5945,
+      "GLASS": 7809,
+      "CARDBOARD": 4698
+    },
+    "masks_dropped": 1304
+  },
+  "hardware": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.15",
+    "device": "mps",
+    "torch": "2.15.0"
+  }
+}
