@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Imágenes externas al dataset para probar los modelos fuera de su dominio (T4.1, #19). Los archivos no se versionan: se bajan con `python src/download_external_images.py` a data/external/ y se verifican por SHA-256. Las fotos propias del grupo no tienen `url`: se copian a mano y el script solo las verifica.",
+  "description": "Imágenes externas al dataset para probar los modelos fuera de su dominio (T4.1, #19). Los archivos no se versionan: se bajan con `python src/download_external_images.py` a data/external/ y se verifican por SHA-256. Las fotos propias del grupo, si las hubiera, no tienen `url`: se copian a mano y el script solo las verifica.",
   "images": [
     {
       "id": "pexels-biodegradable-01",
@@ -31,6 +31,34 @@
       "notes": "Persona sosteniendo una cáscara de banana, con la cara en cuadro."
     },
     {
+      "id": "pexels-biodegradable-03",
+      "file": "pexels-biodegradable-03-4114126.jpg",
+      "expected_class": "BIODEGRADABLE",
+      "url": "https://images.pexels.com/photos/4114126/pexels-photo-4114126.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/bananas-on-plate-4114126/",
+      "author": "alleksana (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 853,
+      "size_bytes": 50181,
+      "sha256": "d1294f916a5fedf733406031b8d1964afb2e4c33d852281b28f25d31117838d9",
+      "notes": "Banana pelada con su cáscara en un plato. Caso típico."
+    },
+    {
+      "id": "pexels-biodegradable-04",
+      "file": "pexels-biodegradable-04-31416070.jpg",
+      "expected_class": "BIODEGRADABLE",
+      "url": "https://images.pexels.com/photos/31416070/pexels-photo-31416070.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/eco-friendly-home-composting-in-action-31416070/",
+      "author": "Letícia Alvares (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 1920,
+      "size_bytes": 146897,
+      "sha256": "39f491987f5b40cb7f397942ab54734d155bff1cb2fc9bd9b3a352a7079f29b3",
+      "notes": "Restos de comida en un bowl sobre un tacho de compost, con mano: escena cargada."
+    },
+    {
       "id": "pexels-cardboard-01",
       "file": "pexels-cardboard-01-7350056.jpg",
       "expected_class": "CARDBOARD",
@@ -57,6 +85,34 @@
       "size_bytes": 301478,
       "sha256": "517966d6ef5ffe01a0ab4ad7536475edcb076f4be34132b60bee2b39716a190c",
       "notes": "Pila grande de cartón aplastado en la calle, escena densa."
+    },
+    {
+      "id": "pexels-cardboard-03",
+      "file": "pexels-cardboard-03-4498127.jpg",
+      "expected_class": "CARDBOARD",
+      "url": "https://images.pexels.com/photos/4498127/pexels-photo-4498127.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/stack-of-books-placed-in-carton-box-4498127/",
+      "author": "Liza Summer (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 1920,
+      "size_bytes": 207775,
+      "sha256": "4da50ef486cd4aad86e26e218268ac8ba19b2be3405f980c6aed29662bc0b8f6",
+      "notes": "Caja de cartón abierta con libros adentro, ocupa casi todo el cuadro."
+    },
+    {
+      "id": "pexels-cardboard-04",
+      "file": "pexels-cardboard-04-13670950.jpg",
+      "expected_class": "CARDBOARD",
+      "url": "https://images.pexels.com/photos/13670950/pexels-photo-13670950.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/delicious-cereals-with-milk-in-a-clear-glass-13670950/",
+      "author": "Pixel Senses (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 853,
+      "size_bytes": 172277,
+      "sha256": "8963f7e6f4290c002ece50a1ccd78fccf4bfce4348a7604e805d386496318edc",
+      "notes": "Caja de cereal con marca y colores, junto a un bowl con comida."
     },
     {
       "id": "pexels-glass-01",
@@ -87,6 +143,34 @@
       "notes": "Primer plano de botellas de vidrio verde con etiqueta, amontonadas."
     },
     {
+      "id": "pexels-glass-03",
+      "file": "pexels-glass-03-38826526.jpg",
+      "expected_class": "GLASS",
+      "url": "https://images.pexels.com/photos/38826526/pexels-photo-38826526.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/clear-empty-glass-jar-with-lid-on-blue-surface-38826526/",
+      "author": "Lena Ti (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 853,
+      "size_bytes": 102715,
+      "sha256": "152d32996373988891b10bf2f72ad6d396960ea1325adc0df5d255db51530f6f",
+      "notes": "Frasco de vidrio vacío y transparente sobre fondo azul: reflejos."
+    },
+    {
+      "id": "pexels-glass-04",
+      "file": "pexels-glass-04-4113617.jpg",
+      "expected_class": "GLASS",
+      "url": "https://images.pexels.com/photos/4113617/pexels-photo-4113617.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/glass-bottles-of-cola-4113617/",
+      "author": "alleksana (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 1920,
+      "size_bytes": 165154,
+      "sha256": "28e208d610e93457dae99ca9a8b3c3af3b245848a98acca2a4444a33f8cf518b",
+      "notes": "Botellas de vidrio oscuro de gaseosa, iluminación baja y fondo negro."
+    },
+    {
       "id": "pexels-metal-01",
       "file": "pexels-metal-01-8287259.jpg",
       "expected_class": "METAL",
@@ -113,6 +197,34 @@
       "size_bytes": 679863,
       "sha256": "67f8c08b7e12b60878d976f14fa7069bcc5823bcff77154b0ad1843f4aae0628",
       "notes": "Latas aplastadas amontonadas, con marcas a la vista, escena densa."
+    },
+    {
+      "id": "pexels-metal-03",
+      "file": "pexels-metal-03-12635780.jpg",
+      "expected_class": "METAL",
+      "url": "https://images.pexels.com/photos/12635780/pexels-photo-12635780.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/person-holding-coca-cola-can-12635780/",
+      "author": "Renya Sh (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 1666,
+      "size_bytes": 815406,
+      "sha256": "0083342dce5c426de4230b662ceafb5afc8233c6c2bc94bfe555b02d01ff39e7",
+      "notes": "Lata sana en la mano, con marca."
+    },
+    {
+      "id": "pexels-metal-04",
+      "file": "pexels-metal-04-20791048.jpg",
+      "expected_class": "METAL",
+      "url": "https://images.pexels.com/photos/20791048/pexels-photo-20791048.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/top-view-of-yellow-red-bull-energy-drink-20791048/",
+      "author": "Vera Emilie (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 1924,
+      "size_bytes": 111252,
+      "sha256": "087a30c2e5981bc92857a89ba1c22138ca1cd7cecf70bbf6a15f9afbbde8cd7c",
+      "notes": "Lata aplastada sobre fondo blanco: objeto deformado."
     },
     {
       "id": "pexels-paper-01",
@@ -143,6 +255,34 @@
       "notes": "Mano rompiendo papel sobre una mesa blanca."
     },
     {
+      "id": "pexels-paper-03",
+      "file": "pexels-paper-03-6913208.jpg",
+      "expected_class": "PAPER",
+      "url": "https://images.pexels.com/photos/6913208/pexels-photo-6913208.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/close-up-shot-of-a-crumpled-paper-6913208/",
+      "author": "Tima Miroshnichenko (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 853,
+      "size_bytes": 129254,
+      "sha256": "1c955d5d6e5ace37069e3f8f7fe7a31c6dd8bb46f45505f2abb61e6874ab60e2",
+      "notes": "Bollo de papel solo sobre el piso, fondo liso. Caso fácil."
+    },
+    {
+      "id": "pexels-paper-04",
+      "file": "pexels-paper-04-21388531.jpg",
+      "expected_class": "PAPER",
+      "url": "https://images.pexels.com/photos/21388531/pexels-photo-21388531.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/person-hand-holding-newspaper-21388531/",
+      "author": "Pascal Bronsert (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 1600,
+      "size_bytes": 264276,
+      "sha256": "ef227aeb1239c815c2be33ecdec5422cb2f9baa8950397fc3714d4291ad9180f",
+      "notes": "Diario en la mano: mano en cuadro y texto impreso."
+    },
+    {
       "id": "pexels-plastic-01",
       "file": "pexels-plastic-01-12551344.jpg",
       "expected_class": "PLASTIC",
@@ -169,6 +309,34 @@
       "size_bytes": 52374,
       "sha256": "e7b335a4dc931a1a2d8501c3a356046dc2c886c8413fedec52ac3e3673660601",
       "notes": "Botella de plástico aplastada sobre fondo amarillo liso."
+    },
+    {
+      "id": "pexels-plastic-03",
+      "file": "pexels-plastic-03-11860559.jpg",
+      "expected_class": "PLASTIC",
+      "url": "https://images.pexels.com/photos/11860559/pexels-photo-11860559.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/a-clear-plastic-bottle-in-blue-background-11860559/",
+      "author": "nerea arance (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 1920,
+      "size_bytes": 130306,
+      "sha256": "0f682f7d6712ba1dc861d7c25c69665f93369d998d15a409233f4f039911d0c0",
+      "notes": "Botella de agua transparente sola, fondo azul liso."
+    },
+    {
+      "id": "pexels-plastic-04",
+      "file": "pexels-plastic-04-18541871.jpg",
+      "expected_class": "PLASTIC",
+      "url": "https://images.pexels.com/photos/18541871/pexels-photo-18541871.jpeg?auto=compress&cs=tinysrgb&w=1280",
+      "page": "https://www.pexels.com/photo/texture-plastic-plastic-wrap-18541871/",
+      "author": "Resource Boy (Pexels)",
+      "license": "Pexels License (gratis, uso comercial y modificación permitidos, sin atribución obligatoria): https://www.pexels.com/license/",
+      "width": 1280,
+      "height": 1220,
+      "size_bytes": 238260,
+      "sha256": "c5f8f0e7f05ce049d26a850bde56b6b5dc20ecbba4da9f333788a646057d3e86",
+      "notes": "Plástico blando arrugado (film/bolsa negra) que llena el cuadro, sin forma fija."
     }
   ]
 }
