@@ -281,6 +281,17 @@ python src/build_yolo_seg_dataset.py --copy                # o con copias (Colab
 yolo segment train data=data/processed/garbage-seg/data.yaml model=yolo11s-seg.pt imgsz=416
 ```
 
+### 13. Imágenes externas al dataset (T4.1)
+
+[`data/external_images.json`](data/external_images.json) lista 24 fotos de Pexels (cuatro por clase) con su URL, autor, licencia, SHA-256, clase esperada y qué condición prueba cada una. Se bajan a `data/external/` (no versionado) y se pasan por el detector y el segmentador:
+
+```bash
+python src/download_external_images.py               # baja y verifica las imágenes
+python src/external_inference.py --device mps        # registra results/E4/imagenes-externas.json
+```
+
+Usa los pesos de `weights-t2.2` y `weights-t3.4` en sus rutas por defecto (`--det-weights` y `--seg-weights` para otras). Las imágenes con las predicciones dibujadas quedan en `data/external/predicciones/` y también están en el release [`external-t4.1`](https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/tag/external-t4.1). El análisis está en la bitácora de la épica 4.
+
 ## CI de consistencia
 
 Cada PR corre el workflow **CI de consistencia** (`.github/workflows/ci.yml`): checks rápidos, sin dataset ni GPU, que mantienen el repo de acuerdo con las reglas de [`AGENTS.md`](AGENTS.md). También corre en cada push a `main`, sin los dos checks que dependen del PR.
