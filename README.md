@@ -216,6 +216,8 @@ Abrí `TP_VPC_II.ipynb` y ejecutalo de arriba abajo. El notebook lee el dataset 
 
 ### 8. Bajar los videos de la demo
 
+**Video de la demo:** [Ver en YouTube](https://www.youtube.com/watch?v=ExMOMieIAtA).
+
 Los videos fuente de la demo no se versionan. [`data/videos.json`](data/videos.json) registra de dónde sale cada uno, con su autor, su licencia y su SHA-256, y el script los deja en `data/videos/`:
 
 ```bash
