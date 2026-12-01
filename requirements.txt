@@ -10,6 +10,7 @@ opencv-python==5.0.0.93
 
 # Dataset
 roboflow==1.7.3
+gdown==6.5.2
 
 # Datos, análisis y visualización
 numpy==2.4.6

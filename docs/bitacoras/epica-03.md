@@ -68,6 +68,40 @@ Total completado: <X>/<Y> story points.
 - **Resultado:** de 74.090 máscaras se excluyen 1.304 (1,8 %): 1.281 por el umbral de T3.2 (578 repartidas en piezas, 510 con área menor a 0,20 de su caja, 121 con área mayor a 1,30, 56 rectángulos de reserva y 16 sin piezas tras la apertura) y 23 de la única imagen sin etiqueta de SAM. Quedan 72.786 máscaras en 10.268 de 10.464 imágenes (se sacan 195 por quedar sin máscaras y 1 por falla): train 7.192 imágenes y 51.094 máscaras, valid 1.521 y 10.813, test 1.555 y 10.879. Por clase se pierde 5,6 % de PAPER, 3,7 % de CARDBOARD y entre 1,3 % y 1,7 % del resto. Ultralytics cargó las tres particiones con 0 etiquetas corruptas y sin advertencias, y todas las imágenes tienen segmentos. Dos corridas seguidas dan etiquetas idénticas (mismo hash). JSON: [`dataset-yolo-seg`](../../results/E3/dataset-yolo-seg.json).
 - **Decisión:** este es el dataset de entrenamiento de T3.4 y T3.5. Límites: en 692 imágenes se descartó alguna máscara pero no todas, así que quedan objetos sin etiqueta dentro de imágenes que sí se usan (ruido de etiqueta); el valid y el test sufren la misma exclusión, así que las métricas de segmentación se miden sobre las máscaras que pasaron el umbral y no son comparables punto a punto con las de detección, que usan las 74.090 cajas. Las 196 imágenes que se sacan salen de los tres splits y cambian apenas sus tamaños (T1.3 los fijó en 7.335 / 1.552 / 1.577).
 
+### T3.4 · Entrenamiento de yolo11s-seg con las máscaras de SAM-B
+
+- **Hipótesis:** entrenar `yolo11s-seg` con las máscaras pseudoetiquetadas de T3.3 permite segmentar los residuos con una calidad usable y no empeora la detección respecto del baseline `yolo11s` (T2.2), en las mismas condiciones.
+- **Configuración:** [`configs/yolo11s-seg.yaml`](../../configs/yolo11s-seg.yaml): `yolo11s-seg.pt` preentrenado en COCO, **50 épocas, igual que el baseline**, `imgsz` 416, lote 16, semilla 42, `deterministic`, dataset `garbage-seg` de T3.3 (72.786 máscaras). MPS (Apple M5 Pro), una sola sesión de 2,75 h. Pesos (mejor época, la 50) en el release [`weights-t3.4`](https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/tag/weights-t3.4). `src/train.py` ahora registra además las métricas de máscara en `metrics.mask` y `metrics.test.mask`.
+- **Resultado:** máscara, mAP50 y mAP50-95: valid 0,659 y 0,461; test 0,621 y 0,431 (precisión 0,710 y recall 0,568 en test). Caja en test: mAP50 0,671 y mAP50-95 0,527, contra 0,647 y 0,459 del baseline. Máscara en test por clase (mAP50-95): METAL 0,541, GLASS 0,505, PLASTIC 0,431, PAPER 0,388, BIODEGRADABLE 0,384, CARDBOARD 0,334. Caja en test por clase (mAP50-95, seg contra baseline): BIODEGRADABLE 0,461 · 0,322, CARDBOARD 0,447 · 0,448, GLASS 0,574 · 0,488, METAL 0,613 · 0,547, PAPER 0,492 · 0,468, PLASTIC 0,573 · 0,483. La mejor época fue la última y la curva seguía subiendo: +0,019 de mAP50-95 de caja en valid en las últimas 10 épocas. Curvas por época en `extra.curves`. JSON: [`yolo11s-seg`](../../results/E3/yolo11s-seg.json).
+- **Decisión:** `yolo11s-seg` sirve como modelo de segmentación de partida para T3.5 y para el informe. Cuidado al interpretarlo:
+  - **Caja contra baseline no es punto a punto:** valid y test del dataset de segmentación no tienen las 196 imágenes ni las 1.304 máscaras que T3.3 descartó, y las cajas se derivan de los polígonos; la mejora de caja (+0,07 de mAP50-95 en test) puede deberse en parte a ese cambio de conjunto de evaluación y no solo al modelo.
+  - **Sin baseline de máscara:** no hay un valor de referencia contra el cual comparar 0,431; la métrica mide el acuerdo con máscaras de SAM-B, que tienen ruido de etiqueta (T3.2: 11,7 % malas y 19,2 % parciales en la muestra), no con máscaras manuales.
+  - **No convergió:** con 50 épocas, igual que el baseline, la curva seguía mejorando; más épocas darían algo más.
+  - **Una sola corrida y una sola semilla.** Además, Ultralytics subió `max_det` de 300 a 316 en valid y a 349 en test; no se verificó si el baseline tuvo el mismo ajuste.
+  - **Desbalance:** sin tratar; CARDBOARD es la peor clase tanto en máscara (0,334) como en caja (0,447), y no mejora respecto del baseline.
+
+### T3.5 · Comparación A: detección contra segmentación
+
+- **Hipótesis:** entrenar con máscaras (`yolo11s-seg`) mejora la detección respecto del baseline `yolo11s` y cuesta algo de velocidad. Misma arquitectura base, 50 épocas, `imgsz` 416, semilla 42.
+- **Configuración:** `src/compare_det_seg.py measure` evalúa los dos modelos sobre **el mismo** valid y test (dataset `garbage-seg` de T3.3, con las cajas derivadas de los polígonos), y `src/benchmark.py` mide la latencia de los dos en la misma sesión (lote de 1, 10 pasadas de *warm-up*, 100 imágenes del test con semilla 42, MPS). `report` arma la tabla y la figura solo desde los JSON: [`docs/figuras/comparacion-a.md`](../figuras/comparacion-a.md) y [`comparacion-a.png`](../figuras/comparacion-a.png). JSON: [`comparacion-a`](../../results/E3/comparacion-a.json), [`benchmark-comparacion-a-yolo11s`](../../results/E3/benchmark-comparacion-a-yolo11s.json), [`benchmark-comparacion-a-yolo11s-seg`](../../results/E3/benchmark-comparacion-a-yolo11s-seg.json).
+- **Resultado:**
+
+  | Métrica | yolo11s | yolo11s-seg |
+  |---|---|---|
+  | mAP50 de caja, test | 0,650 | 0,671 |
+  | mAP50-95 de caja, test | 0,462 | 0,527 |
+  | mAP50 / mAP50-95 de máscara, test | — | 0,621 / 0,431 |
+  | Latencia mediana (p95) | 20,6 ms (21,8) | 27,4 ms (31,0) |
+  | FPS | 48,5 | 36,5 |
+  | Parámetros / pesos | 9,4 M / 19,2 MB | 10,1 M / 20,5 MB |
+
+  Con el mismo conjunto de evaluación, la caja del modelo de segmentación mejora +0,021 en mAP50 y +0,065 en mAP50-95 (test; en valid +0,012 y +0,066). El baseline da 0,462 en este test contra 0,459 en el test original de T2.2, así que el cambio de conjunto casi no mueve la cifra. La mejora de mAP50-95 en test aparece en las seis clases: BIODEGRADABLE +0,101, PLASTIC +0,091, GLASS +0,076, METAL +0,069, PAPER +0,034, CARDBOARD +0,017. El costo es 6,8 ms más de latencia mediana (+33 %): unos 6,4 ms en la inferencia (la cabeza de máscara) y 0,4 ms en el postprocesado; los pesos casi no crecen (+1,3 MB).
+- **Decisión:** entrenar con máscaras no empeora la detección y la mejora en mAP50-95, a cambio de un tercio más de latencia; el modelo sigue siendo en tiempo real en esta máquina (36 FPS). Cuidado al interpretarlo:
+  - **El mAP de máscara se mide contra máscaras de SAM-B, no contra anotaciones manuales.** Mide cuánto reproduce el modelo lo que hizo SAM-B, que tiene ruido (T3.2: 11,7 % de malas y 19,2 % de parciales en la muestra revisada). No es la fidelidad a la forma real del objeto, y no hay baseline de máscara con que compararlo.
+  - **La mejora de caja no se atribuye solo a las máscaras:** los dos modelos se evalúan contra cajas derivadas de los polígonos, que son más ajustadas que las anotadas a mano, y el modelo de segmentación se entrenó con ese mismo tipo de caja mientras el baseline se entrenó con las originales. Parte de la ganancia en mAP50-95 (que premia el ajuste de la caja) puede venir de ahí. Además el entrenamiento de segmentación usa 195 imágenes menos (sin máscaras).
+  - **Una sola corrida y una sola semilla por modelo;** la diferencia de mAP50-95 (0,065) es mayor que lo que vimos por azar entre repeticiones (menos de 0,01), pero no se repitió con otras semillas.
+  - **Latencia sobre MPS con lote de 1:** sirve para comparar los dos modelos en esta máquina, no como cifra absoluta (ver T3.6).
+
 ### T3.6 · Comparación B: RT-DETR-L contra el baseline YOLO11 (opcional)
 
 - **Hipótesis:** una arquitectura de otra familia (RT-DETR, basada en transformers) puede igualar o mejorar la precisión del baseline `yolo11s` (T2.2), a costa de más latencia. La comparación pide mismo split, misma semilla y el mismo presupuesto de épocas.

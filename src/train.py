@@ -233,25 +233,34 @@ def record_session(run_dir: Path, started_at_epoch: int) -> list[dict[str, Any]]
     return sessions
 
 
-def metrics_from_results(results: Any, names: Mapping[int, str]) -> dict[str, Any]:
-    """Convierte las métricas de `YOLO.val` (DetMetrics o SegmentMetrics) al formato de `log_run`.
-
-    Usa las métricas de cajas. Una clase sin instancias en el conjunto evaluado queda con 0.
-    """
-    box = results.box
+def _scores(part: Any, results: Any, names: Mapping[int, str]) -> dict[str, Any]:
+    """mAP50, mAP50-95, precisión, recall y mAP por clase de una parte de las métricas (`results.box` o `.seg`)."""
     per_class = {name: {"map50": 0.0, "map50_95": 0.0} for name in CLASSES}
     for i, cls in enumerate(results.ap_class_index):
         name = names[int(cls)]
         if name not in per_class:
             raise ValueError(f"clase desconocida en el modelo: {name!r} (esperadas: {CLASSES})")
-        per_class[name] = {"map50": float(box.ap50[i]), "map50_95": float(box.ap[i])}
+        per_class[name] = {"map50": float(part.ap50[i]), "map50_95": float(part.ap[i])}
     return {
-        "map50": float(box.map50),
-        "map50_95": float(box.map),
-        "precision": float(box.mp),
-        "recall": float(box.mr),
+        "map50": float(part.map50),
+        "map50_95": float(part.map),
+        "precision": float(part.mp),
+        "recall": float(part.mr),
         "per_class": per_class,
     }
+
+
+def metrics_from_results(results: Any, names: Mapping[int, str]) -> dict[str, Any]:
+    """Convierte las métricas de `YOLO.val` (DetMetrics o SegmentMetrics) al formato de `log_run`.
+
+    Las métricas de primer nivel son las de cajas. Si el modelo es de segmentación, las de máscara quedan en
+    `metrics["mask"]` con la misma estructura. Una clase sin instancias en el conjunto evaluado queda con 0.
+    """
+    metrics = _scores(results.box, results, names)
+    seg = getattr(results, "seg", None)
+    if seg is not None and len(getattr(seg, "ap50", [])):
+        metrics["mask"] = _scores(seg, results, names)
+    return metrics
 
 
 def read_curves(results_csv: Path) -> dict[str, list[float]]:
@@ -372,7 +381,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     data = (args.data or Path(config["data"])).resolve()
     if not data.is_file():
-        print(f"No existe {data}. Armá el split con `python src/build_yolo_split.py`.", file=sys.stderr)
+        hint = "src/build_yolo_seg_dataset.py" if "seg" in data.parent.name else "src/build_yolo_split.py"
+        print(f"No existe {data}. Armalo con `python {hint}`.", file=sys.stderr)
         return 1
 
     overwrite = False

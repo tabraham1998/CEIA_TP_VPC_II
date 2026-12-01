@@ -94,6 +94,22 @@ def test_metrics_from_results_maps_classes():
     assert set(metrics["per_class"]) == set(CLASSES)
 
 
+def test_metrics_from_results_adds_mask_metrics_for_segmentation():
+    results = fake_results([0, 2, 5])
+    results.seg = SimpleNamespace(map50=0.55, map=0.35, mp=0.65, mr=0.45, ap50=[0.2, 0.3, 0.4], ap=[0.1, 0.15, 0.2])
+    metrics = train.metrics_from_results(results, NAMES)
+    assert metrics["map50"] == 0.6  # las de primer nivel siguen siendo las de caja
+    assert metrics["mask"]["map50"] == 0.55 and metrics["mask"]["map50_95"] == 0.35
+    assert metrics["mask"]["per_class"]["GLASS"]["map50"] == pytest.approx(0.3)
+    assert metrics["mask"]["per_class"]["CARDBOARD"] == {"map50": 0.0, "map50_95": 0.0}
+    record_metrics = {**metrics, "test": metrics}
+    assert "mask" in record_metrics["test"]
+
+
+def test_metrics_from_results_detection_has_no_mask():
+    assert "mask" not in train.metrics_from_results(fake_results([0, 2, 5]), NAMES)
+
+
 def test_metrics_from_results_unknown_class():
     with pytest.raises(ValueError, match="clase desconocida"):
         train.metrics_from_results(fake_results([0]), {0: "PERRO"})
