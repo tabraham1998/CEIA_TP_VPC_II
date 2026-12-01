@@ -168,6 +168,17 @@ def build(work: Path, out: Path, tomas: Path | None = None, audio: Path | None =
     if not BACKGROUND.is_file():
         raise FileNotFoundError(f"falta {BACKGROUND}: generalo con `build_demo_video.py background`")
     background = cv2.imread(str(BACKGROUND))
+    sources = {}
+    for i, scene in enumerate(scenes):  # se verifican todas las entradas antes de abrir ffmpeg
+        if scene["kind"] == "tomas":
+            if tomas is None or not tomas.is_file():
+                raise FileNotFoundError("falta la demo de Tomás (--tomas) para la escena 1")
+            sources[i] = [tomas]
+        else:
+            sources[i] = [work / f"{scene['name']}-{m}.mp4" for m in MODELS]
+            for p in sources[i]:
+                if not p.is_file():
+                    raise FileNotFoundError(f"falta {p}")
     out.parent.mkdir(parents=True, exist_ok=True)
     total = sum(int(s["dur"] * FPS) for s in scenes) / FPS
     cmd = [find_ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s",
@@ -180,18 +191,12 @@ def build(work: Path, out: Path, tomas: Path | None = None, audio: Path | None =
             "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     try:
-        for scene in scenes:
+        for i, scene in enumerate(scenes):
             count = int(scene["dur"] * FPS)
             if scene["kind"] == "tomas":
-                if tomas is None or not tomas.is_file():
-                    raise FileNotFoundError("falta la demo de Tomás (--tomas) para la escena 1")
-                pairs = tomas_tiles(tomas, scene["start"], count)
+                pairs = tomas_tiles(sources[i][0], scene["start"], count)
             else:
-                paths = [work / f"{scene['name']}-{m}.mp4" for m in MODELS]
-                for p in paths:
-                    if not p.is_file():
-                        raise FileNotFoundError(f"falta {p}")
-                pairs = zip(*(read_frames(p, scene["start"], count, FPS) for p in paths))
+                pairs = zip(*(read_frames(p, scene["start"], count, FPS) for p in sources[i]))
             for left, right in pairs:
                 proc.stdin.write(slide(background, scene["title"], left, right).tobytes())
     finally:
