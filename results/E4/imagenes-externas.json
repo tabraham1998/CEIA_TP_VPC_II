@@ -1,0 +1,2644 @@
+{
+  "schema_version": 1,
+  "run_id": "imagenes-externas",
+  "epic": "E4",
+  "kind": "analysis",
+  "status": "ok",
+  "created_at": "2026-11-29T11:29:14Z",
+  "notes": "T4.1: detector (yolo11s, T2.2) y segmentador (yolo11s-seg, T3.4) sobre imágenes externas al dataset. Análisis cualitativo: los conteos describen la muestra, no estiman precisión.",
+  "git": {
+    "commit": "801266feadb37a6132b45abcca2495744d5563a0",
+    "dirty": true
+  },
+  "seed": 42,
+  "split_hash": "sha256:937ca50301801f6ec0626eabcb4ee3109f094fb0a13619b8fd952fcf899a6dbd",
+  "config": null,
+  "model": {
+    "name": "yolo11s+yolo11s-seg",
+    "task": "segment",
+    "weights_url": null
+  },
+  "hyperparams": {
+    "conf": 0.25,
+    "imgsz": 416,
+    "max_box_area": 0.6
+  },
+  "metrics": {
+    "images": 24,
+    "yolo11s": {
+      "outcomes": {
+        "acierto": 12,
+        "detectada": 1,
+        "otra_clase": 10,
+        "nada": 1
+      },
+      "hit_rate": 0.5,
+      "outcomes_filtrado": {
+        "acierto": 11,
+        "detectada": 0,
+        "otra_clase": 6,
+        "nada": 7
+      },
+      "hit_rate_filtrado": 0.4583333333333333,
+      "outcomes_by_class": {
+        "BIODEGRADABLE": {
+          "acierto": 2,
+          "detectada": 0,
+          "otra_clase": 2,
+          "nada": 0
+        },
+        "CARDBOARD": {
+          "acierto": 2,
+          "detectada": 0,
+          "otra_clase": 2,
+          "nada": 0
+        },
+        "GLASS": {
+          "acierto": 3,
+          "detectada": 0,
+          "otra_clase": 0,
+          "nada": 1
+        },
+        "METAL": {
+          "acierto": 1,
+          "detectada": 0,
+          "otra_clase": 3,
+          "nada": 0
+        },
+        "PAPER": {
+          "acierto": 3,
+          "detectada": 1,
+          "otra_clase": 0,
+          "nada": 0
+        },
+        "PLASTIC": {
+          "acierto": 1,
+          "detectada": 0,
+          "otra_clase": 3,
+          "nada": 0
+        }
+      },
+      "predicted_classes": {
+        "BIODEGRADABLE": 31,
+        "PAPER": 25,
+        "GLASS": 10,
+        "CARDBOARD": 4,
+        "METAL": 4,
+        "PLASTIC": 2
+      },
+      "predictions_per_image": 3.1666666666666665
+    },
+    "yolo11s-seg": {
+      "outcomes": {
+        "acierto": 11,
+        "detectada": 2,
+        "otra_clase": 10,
+        "nada": 1
+      },
+      "hit_rate": 0.4583333333333333,
+      "outcomes_filtrado": {
+        "acierto": 10,
+        "detectada": 1,
+        "otra_clase": 8,
+        "nada": 5
+      },
+      "hit_rate_filtrado": 0.4166666666666667,
+      "outcomes_by_class": {
+        "BIODEGRADABLE": {
+          "acierto": 2,
+          "detectada": 0,
+          "otra_clase": 2,
+          "nada": 0
+        },
+        "CARDBOARD": {
+          "acierto": 2,
+          "detectada": 0,
+          "otra_clase": 2,
+          "nada": 0
+        },
+        "GLASS": {
+          "acierto": 1,
+          "detectada": 1,
+          "otra_clase": 1,
+          "nada": 1
+        },
+        "METAL": {
+          "acierto": 2,
+          "detectada": 0,
+          "otra_clase": 2,
+          "nada": 0
+        },
+        "PAPER": {
+          "acierto": 2,
+          "detectada": 1,
+          "otra_clase": 1,
+          "nada": 0
+        },
+        "PLASTIC": {
+          "acierto": 2,
+          "detectada": 0,
+          "otra_clase": 2,
+          "nada": 0
+        }
+      },
+      "predicted_classes": {
+        "BIODEGRADABLE": 84,
+        "METAL": 19,
+        "PAPER": 13,
+        "GLASS": 6,
+        "CARDBOARD": 5,
+        "PLASTIC": 3
+      },
+      "predictions_per_image": 5.416666666666667
+    }
+  },
+  "hardware": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.15",
+    "device": "mps",
+    "torch": "2.15.0"
+  },
+  "extra": {
+    "manifest": "data/external_images.json",
+    "weights": {
+      "yolo11s": {
+        "file": "best.pt",
+        "url": "https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.2/baseline-yolo11s.pt"
+      },
+      "yolo11s-seg": {
+        "file": "yolo11s-seg.pt",
+        "url": null
+      }
+    },
+    "per_image": [
+      {
+        "id": "pexels-biodegradable-01",
+        "file": "pexels-biodegradable-01-31416063.jpg",
+        "expected_class": "BIODEGRADABLE",
+        "yolo11s": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "nada",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.8741,
+              "box_xyxyn": [
+                0.0061,
+                0.0,
+                1.0,
+                0.9995
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "nada",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.535,
+              "box_xyxyn": [
+                0.0114,
+                0.0005,
+                0.9965,
+                0.9992
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-biodegradable-02",
+        "file": "pexels-biodegradable-02-7512962.jpg",
+        "expected_class": "BIODEGRADABLE",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3775,
+              "box_xyxyn": [
+                0.2135,
+                0.1217,
+                0.6816,
+                0.5376
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2913,
+              "box_xyxyn": [
+                0.1232,
+                0.3051,
+                0.3434,
+                0.5905
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "nada",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.6337,
+              "box_xyxyn": [
+                0.0091,
+                0.0002,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-biodegradable-03",
+        "file": "pexels-biodegradable-03-4114126.jpg",
+        "expected_class": "BIODEGRADABLE",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.8197,
+              "box_xyxyn": [
+                0.3953,
+                0.0637,
+                0.7187,
+                0.3456
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.7693,
+              "box_xyxyn": [
+                0.3808,
+                0.1682,
+                0.677,
+                0.5635
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5005,
+              "box_xyxyn": [
+                0.365,
+                0.3682,
+                0.4843,
+                0.6438
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4677,
+              "box_xyxyn": [
+                0.3884,
+                0.6393,
+                0.5367,
+                0.9157
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4205,
+              "box_xyxyn": [
+                0.2414,
+                0.5861,
+                0.3558,
+                0.9279
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2579,
+              "box_xyxyn": [
+                0.3048,
+                0.6394,
+                0.4834,
+                0.9186
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.8868,
+              "box_xyxyn": [
+                0.4101,
+                0.0672,
+                0.7152,
+                0.3416
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.6305,
+              "box_xyxyn": [
+                0.3713,
+                0.3745,
+                0.4854,
+                0.6122
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5822,
+              "box_xyxyn": [
+                0.4785,
+                0.177,
+                0.6675,
+                0.5618
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5311,
+              "box_xyxyn": [
+                0.3023,
+                0.61,
+                0.5322,
+                0.9069
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3554,
+              "box_xyxyn": [
+                0.1993,
+                0.0835,
+                0.6925,
+                0.9217
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3348,
+              "box_xyxyn": [
+                0.2595,
+                0.5984,
+                0.3518,
+                0.8758
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-biodegradable-04",
+        "file": "pexels-biodegradable-04-31416070.jpg",
+        "expected_class": "BIODEGRADABLE",
+        "yolo11s": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "nada",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.9656,
+              "box_xyxyn": [
+                0.003,
+                0.0008,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.326,
+              "box_xyxyn": [
+                0.7307,
+                0.6933,
+                0.9976,
+                1.0
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.2958,
+              "box_xyxyn": [
+                0.0006,
+                0.0,
+                0.9951,
+                1.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-cardboard-01",
+        "file": "pexels-cardboard-01-7350056.jpg",
+        "expected_class": "CARDBOARD",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "CARDBOARD",
+              "conf": 0.8274,
+              "box_xyxyn": [
+                0.0031,
+                0.0889,
+                0.7764,
+                0.959
+              ]
+            },
+            {
+              "class": "CARDBOARD",
+              "conf": 0.3306,
+              "box_xyxyn": [
+                0.7724,
+                0.767,
+                0.9981,
+                0.8916
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "CARDBOARD",
+              "conf": 0.7765,
+              "box_xyxyn": [
+                0.0,
+                0.0923,
+                0.766,
+                0.9627
+              ]
+            },
+            {
+              "class": "CARDBOARD",
+              "conf": 0.4867,
+              "box_xyxyn": [
+                0.0026,
+                0.0892,
+                0.6336,
+                0.3347
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-cardboard-02",
+        "file": "pexels-cardboard-02-5997291.jpg",
+        "expected_class": "CARDBOARD",
+        "yolo11s": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.9367,
+              "box_xyxyn": [
+                0.0,
+                0.0007,
+                0.9999,
+                1.0
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.3005,
+              "box_xyxyn": [
+                0.0982,
+                0.4488,
+                0.4205,
+                0.9937
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.25,
+              "box_xyxyn": [
+                0.0,
+                0.1844,
+                0.1681,
+                0.262
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.6561,
+              "box_xyxyn": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.4856,
+              "box_xyxyn": [
+                0.4506,
+                0.5842,
+                0.9958,
+                1.0
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.2522,
+              "box_xyxyn": [
+                0.4136,
+                0.0,
+                0.7501,
+                0.1472
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-cardboard-03",
+        "file": "pexels-cardboard-03-4498127.jpg",
+        "expected_class": "CARDBOARD",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "nada",
+          "predictions": [
+            {
+              "class": "CARDBOARD",
+              "conf": 0.4957,
+              "box_xyxyn": [
+                0.0019,
+                0.1293,
+                0.9997,
+                0.9996
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "nada",
+          "predictions": [
+            {
+              "class": "CARDBOARD",
+              "conf": 0.7824,
+              "box_xyxyn": [
+                0.0007,
+                0.0,
+                0.9878,
+                1.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-cardboard-04",
+        "file": "pexels-cardboard-04-13670950.jpg",
+        "expected_class": "CARDBOARD",
+        "yolo11s": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "METAL",
+              "conf": 0.7812,
+              "box_xyxyn": [
+                0.5527,
+                0.0553,
+                0.8761,
+                0.5825
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5708,
+              "box_xyxyn": [
+                0.7221,
+                0.7967,
+                0.7962,
+                0.8699
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4527,
+              "box_xyxyn": [
+                0.1955,
+                0.6709,
+                0.2609,
+                0.7593
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.4451,
+              "box_xyxyn": [
+                0.0003,
+                0.0069,
+                0.499,
+                0.998
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4412,
+              "box_xyxyn": [
+                0.1523,
+                0.8451,
+                0.2324,
+                0.9617
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4396,
+              "box_xyxyn": [
+                0.7315,
+                0.915,
+                0.8217,
+                0.9945
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.367,
+              "box_xyxyn": [
+                0.7303,
+                0.8601,
+                0.7887,
+                0.9235
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3517,
+              "box_xyxyn": [
+                0.1405,
+                0.7078,
+                0.1953,
+                0.7724
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3421,
+              "box_xyxyn": [
+                0.6601,
+                0.8053,
+                0.7269,
+                0.8976
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3299,
+              "box_xyxyn": [
+                0.5644,
+                0.8985,
+                0.6507,
+                0.995
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3255,
+              "box_xyxyn": [
+                0.8554,
+                0.9393,
+                0.8922,
+                0.9949
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3135,
+              "box_xyxyn": [
+                0.5948,
+                0.816,
+                0.6336,
+                0.9008
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3093,
+              "box_xyxyn": [
+                0.1164,
+                0.9444,
+                0.1717,
+                0.9958
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3059,
+              "box_xyxyn": [
+                0.2303,
+                0.7587,
+                0.2819,
+                0.8365
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3001,
+              "box_xyxyn": [
+                0.5685,
+                0.2595,
+                0.6155,
+                0.344
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2925,
+              "box_xyxyn": [
+                0.81,
+                0.1675,
+                0.8472,
+                0.2485
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2919,
+              "box_xyxyn": [
+                0.0001,
+                0.6615,
+                0.064,
+                0.7466
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.291,
+              "box_xyxyn": [
+                0.6155,
+                0.1035,
+                0.6412,
+                0.1548
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.288,
+              "box_xyxyn": [
+                0.6484,
+                0.8863,
+                0.7315,
+                0.9945
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2745,
+              "box_xyxyn": [
+                0.4675,
+                0.7768,
+                0.9317,
+                1.0
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2683,
+              "box_xyxyn": [
+                0.8134,
+                0.9583,
+                0.8628,
+                0.9952
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.266,
+              "box_xyxyn": [
+                0.563,
+                0.2217,
+                0.5885,
+                0.2637
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2631,
+              "box_xyxyn": [
+                0.1856,
+                0.8996,
+                0.2553,
+                0.9949
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2611,
+              "box_xyxyn": [
+                0.1338,
+                0.6314,
+                0.1758,
+                0.6895
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2554,
+              "box_xyxyn": [
+                0.5995,
+                0.1412,
+                0.6281,
+                0.1868
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.7948,
+              "box_xyxyn": [
+                0.722,
+                0.798,
+                0.793,
+                0.867
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.7107,
+              "box_xyxyn": [
+                0.5571,
+                0.077,
+                0.868,
+                0.5774
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.6588,
+              "box_xyxyn": [
+                0.0202,
+                0.9124,
+                0.0737,
+                0.9978
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5684,
+              "box_xyxyn": [
+                0.1981,
+                0.6731,
+                0.2599,
+                0.7617
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5616,
+              "box_xyxyn": [
+                0.7277,
+                0.1131,
+                0.7546,
+                0.1556
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5604,
+              "box_xyxyn": [
+                0.6185,
+                0.1035,
+                0.6433,
+                0.1553
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5574,
+              "box_xyxyn": [
+                0.0008,
+                0.6636,
+                0.062,
+                0.745
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5561,
+              "box_xyxyn": [
+                0.0,
+                0.9485,
+                0.02,
+                0.9963
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5345,
+              "box_xyxyn": [
+                0.0348,
+                0.6257,
+                0.0847,
+                0.6812
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.534,
+              "box_xyxyn": [
+                0.682,
+                0.1409,
+                0.705,
+                0.192
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5282,
+              "box_xyxyn": [
+                0.5969,
+                0.8234,
+                0.6402,
+                0.9023
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.5182,
+              "box_xyxyn": [
+                0.5631,
+                0.2262,
+                0.5858,
+                0.2593
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4979,
+              "box_xyxyn": [
+                0.7355,
+                0.9253,
+                0.8165,
+                0.9981
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.496,
+              "box_xyxyn": [
+                0.7244,
+                0.4137,
+                0.7576,
+                0.4448
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4916,
+              "box_xyxyn": [
+                0.5678,
+                0.2603,
+                0.6147,
+                0.3477
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4872,
+              "box_xyxyn": [
+                0.7306,
+                0.2914,
+                0.7589,
+                0.3281
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.479,
+              "box_xyxyn": [
+                0.6713,
+                0.8065,
+                0.7254,
+                0.9043
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4693,
+              "box_xyxyn": [
+                0.7381,
+                0.8676,
+                0.7892,
+                0.9249
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4667,
+              "box_xyxyn": [
+                0.2683,
+                0.8379,
+                0.3129,
+                0.9035
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4644,
+              "box_xyxyn": [
+                0.6705,
+                0.2671,
+                0.7127,
+                0.3335
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4521,
+              "box_xyxyn": [
+                0.8148,
+                0.1742,
+                0.8455,
+                0.2581
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4325,
+              "box_xyxyn": [
+                0.7191,
+                0.3743,
+                0.7485,
+                0.411
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4305,
+              "box_xyxyn": [
+                0.7781,
+                0.8569,
+                0.8222,
+                0.9272
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4283,
+              "box_xyxyn": [
+                0.1014,
+                0.6497,
+                0.1368,
+                0.7233
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4138,
+              "box_xyxyn": [
+                0.6636,
+                0.0846,
+                0.6969,
+                0.1368
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.413,
+              "box_xyxyn": [
+                0.1463,
+                0.7137,
+                0.1938,
+                0.7787
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4126,
+              "box_xyxyn": [
+                0.1613,
+                0.8551,
+                0.2248,
+                0.9496
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4111,
+              "box_xyxyn": [
+                0.8284,
+                0.8941,
+                0.876,
+                0.9533
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4081,
+              "box_xyxyn": [
+                0.7069,
+                0.3228,
+                0.7329,
+                0.346
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4066,
+              "box_xyxyn": [
+                0.6459,
+                0.13,
+                0.6756,
+                0.1785
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3973,
+              "box_xyxyn": [
+                0.7927,
+                0.3196,
+                0.8196,
+                0.3577
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3923,
+              "box_xyxyn": [
+                0.5997,
+                0.1469,
+                0.6241,
+                0.1832
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3819,
+              "box_xyxyn": [
+                0.7611,
+                0.3745,
+                0.7908,
+                0.4309
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3809,
+              "box_xyxyn": [
+                0.2365,
+                0.7696,
+                0.2785,
+                0.8336
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3808,
+              "box_xyxyn": [
+                0.2723,
+                0.9335,
+                0.3036,
+                0.9955
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3802,
+              "box_xyxyn": [
+                0.5766,
+                0.1742,
+                0.6102,
+                0.2401
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3768,
+              "box_xyxyn": [
+                0.1195,
+                0.9509,
+                0.1694,
+                0.9981
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3758,
+              "box_xyxyn": [
+                0.0,
+                0.6367,
+                0.0175,
+                0.6807
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3721,
+              "box_xyxyn": [
+                0.1336,
+                0.6294,
+                0.1697,
+                0.6711
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3565,
+              "box_xyxyn": [
+                0.7035,
+                0.2611,
+                0.7308,
+                0.3091
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.345,
+              "box_xyxyn": [
+                0.568,
+                0.8571,
+                0.5994,
+                0.9248
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3426,
+              "box_xyxyn": [
+                0.2344,
+                0.6811,
+                0.2651,
+                0.7575
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3379,
+              "box_xyxyn": [
+                0.2438,
+                0.8382,
+                0.2782,
+                0.9076
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3374,
+              "box_xyxyn": [
+                0.1795,
+                0.8095,
+                0.2182,
+                0.8538
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3331,
+              "box_xyxyn": [
+                0.6514,
+                0.9218,
+                0.728,
+                0.9963
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.332,
+              "box_xyxyn": [
+                0.0075,
+                0.8037,
+                0.0576,
+                0.8681
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3276,
+              "box_xyxyn": [
+                0.2518,
+                0.9522,
+                0.2761,
+                0.9971
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3275,
+              "box_xyxyn": [
+                0.7034,
+                0.135,
+                0.7274,
+                0.1701
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3176,
+              "box_xyxyn": [
+                0.6764,
+                0.3494,
+                0.7108,
+                0.3903
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3138,
+              "box_xyxyn": [
+                0.6733,
+                0.1969,
+                0.7248,
+                0.2652
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3119,
+              "box_xyxyn": [
+                0.5662,
+                0.2153,
+                0.6089,
+                0.2538
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3064,
+              "box_xyxyn": [
+                0.1614,
+                0.7778,
+                0.1893,
+                0.8197
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.3059,
+              "box_xyxyn": [
+                0.0501,
+                0.7222,
+                0.1478,
+                0.8746
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.302,
+              "box_xyxyn": [
+                0.7621,
+                0.1234,
+                0.7981,
+                0.169
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2993,
+              "box_xyxyn": [
+                0.6127,
+                0.1865,
+                0.6471,
+                0.2471
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2973,
+              "box_xyxyn": [
+                0.0,
+                0.4866,
+                0.0178,
+                0.5586
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2931,
+              "box_xyxyn": [
+                0.2111,
+                0.9099,
+                0.2523,
+                0.9948
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2907,
+              "box_xyxyn": [
+                0.6438,
+                0.8255,
+                0.6735,
+                0.8785
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2896,
+              "box_xyxyn": [
+                0.7605,
+                0.3309,
+                0.7918,
+                0.3674
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2817,
+              "box_xyxyn": [
+                0.073,
+                0.949,
+                0.1104,
+                0.9975
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2775,
+              "box_xyxyn": [
+                0.0849,
+                0.5683,
+                0.13,
+                0.6373
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2768,
+              "box_xyxyn": [
+                0.2222,
+                0.8196,
+                0.2479,
+                0.862
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2759,
+              "box_xyxyn": [
+                0.649,
+                0.2004,
+                0.6698,
+                0.2519
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2748,
+              "box_xyxyn": [
+                0.8605,
+                0.9495,
+                0.8881,
+                0.9979
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2739,
+              "box_xyxyn": [
+                0.6716,
+                0.3424,
+                0.7077,
+                0.3745
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2719,
+              "box_xyxyn": [
+                0.8515,
+                0.9061,
+                0.8801,
+                0.9488
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2675,
+              "box_xyxyn": [
+                0.757,
+                0.2589,
+                0.7997,
+                0.3239
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2671,
+              "box_xyxyn": [
+                0.7965,
+                0.1293,
+                0.821,
+                0.1887
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.266,
+              "box_xyxyn": [
+                0.518,
+                0.9162,
+                0.5647,
+                0.9984
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2591,
+              "box_xyxyn": [
+                0.256,
+                0.912,
+                0.2886,
+                0.9478
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2572,
+              "box_xyxyn": [
+                0.6867,
+                0.1384,
+                0.728,
+                0.1892
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2569,
+              "box_xyxyn": [
+                0.6793,
+                0.954,
+                0.731,
+                0.9975
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2567,
+              "box_xyxyn": [
+                0.7378,
+                0.3749,
+                0.7602,
+                0.4124
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.2527,
+              "box_xyxyn": [
+                0.8017,
+                0.1299,
+                0.836,
+                0.1986
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-glass-01",
+        "file": "pexels-glass-01-8287258.jpg",
+        "expected_class": "GLASS",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "GLASS",
+              "conf": 0.5465,
+              "box_xyxyn": [
+                0.1802,
+                0.5801,
+                0.764,
+                0.9521
+              ]
+            },
+            {
+              "class": "GLASS",
+              "conf": 0.4217,
+              "box_xyxyn": [
+                0.7371,
+                0.5761,
+                0.9764,
+                0.8225
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.3598,
+              "box_xyxyn": [
+                0.0532,
+                0.2092,
+                0.9813,
+                0.7538
+              ]
+            },
+            {
+              "class": "GLASS",
+              "conf": 0.2617,
+              "box_xyxyn": [
+                0.4963,
+                0.3996,
+                0.9254,
+                0.6121
+              ]
+            },
+            {
+              "class": "GLASS",
+              "conf": 0.2537,
+              "box_xyxyn": [
+                0.543,
+                0.5148,
+                0.9927,
+                0.9994
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "detectada",
+          "outcome_filtrado": "detectada",
+          "predictions": [
+            {
+              "class": "METAL",
+              "conf": 0.6462,
+              "box_xyxyn": [
+                0.3095,
+                0.6013,
+                0.7304,
+                0.9465
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.6066,
+              "box_xyxyn": [
+                0.4681,
+                0.4002,
+                0.9162,
+                0.6484
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.3925,
+              "box_xyxyn": [
+                0.7456,
+                0.5832,
+                0.9535,
+                0.8033
+              ]
+            },
+            {
+              "class": "GLASS",
+              "conf": 0.3709,
+              "box_xyxyn": [
+                0.7447,
+                0.582,
+                0.9554,
+                0.8058
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.3689,
+              "box_xyxyn": [
+                0.5666,
+                0.7819,
+                0.7957,
+                0.9992
+              ]
+            },
+            {
+              "class": "GLASS",
+              "conf": 0.3644,
+              "box_xyxyn": [
+                0.3039,
+                0.5899,
+                0.7378,
+                0.9499
+              ]
+            },
+            {
+              "class": "GLASS",
+              "conf": 0.2675,
+              "box_xyxyn": [
+                0.5673,
+                0.782,
+                0.8006,
+                0.9995
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-glass-02",
+        "file": "pexels-glass-02-34148317.jpg",
+        "expected_class": "GLASS",
+        "yolo11s": {
+          "outcome": "nada",
+          "outcome_filtrado": "nada",
+          "predictions": []
+        },
+        "yolo11s-seg": {
+          "outcome": "nada",
+          "outcome_filtrado": "nada",
+          "predictions": []
+        }
+      },
+      {
+        "id": "pexels-glass-03",
+        "file": "pexels-glass-03-38826526.jpg",
+        "expected_class": "GLASS",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "GLASS",
+              "conf": 0.9257,
+              "box_xyxyn": [
+                0.1671,
+                0.0826,
+                0.6274,
+                0.9231
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.6659,
+              "box_xyxyn": [
+                0.6442,
+                0.6329,
+                0.9994,
+                0.914
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "GLASS",
+              "conf": 0.9496,
+              "box_xyxyn": [
+                0.1674,
+                0.0914,
+                0.6229,
+                0.8109
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.6844,
+              "box_xyxyn": [
+                0.6422,
+                0.6438,
+                1.0,
+                0.9084
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-glass-04",
+        "file": "pexels-glass-04-4113617.jpg",
+        "expected_class": "GLASS",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "GLASS",
+              "conf": 0.445,
+              "box_xyxyn": [
+                0.0006,
+                0.334,
+                0.9932,
+                0.9546
+              ]
+            },
+            {
+              "class": "GLASS",
+              "conf": 0.3464,
+              "box_xyxyn": [
+                0.6501,
+                0.2802,
+                0.9959,
+                0.7253
+              ]
+            },
+            {
+              "class": "GLASS",
+              "conf": 0.3054,
+              "box_xyxyn": [
+                0.0036,
+                0.4025,
+                0.512,
+                0.9562
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "METAL",
+              "conf": 0.7593,
+              "box_xyxyn": [
+                0.0058,
+                0.3998,
+                0.4662,
+                0.9208
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.5867,
+              "box_xyxyn": [
+                0.3333,
+                0.3414,
+                0.8539,
+                0.8094
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.4949,
+              "box_xyxyn": [
+                0.6584,
+                0.2858,
+                1.0,
+                0.7271
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-metal-01",
+        "file": "pexels-metal-01-8287259.jpg",
+        "expected_class": "METAL",
+        "yolo11s": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "nada",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.8654,
+              "box_xyxyn": [
+                0.1221,
+                0.064,
+                1.0,
+                0.9997
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "nada",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.5584,
+              "box_xyxyn": [
+                0.1044,
+                0.0806,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-metal-02",
+        "file": "pexels-metal-02-27312902.jpg",
+        "expected_class": "METAL",
+        "yolo11s": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.8971,
+              "box_xyxyn": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.5022,
+              "box_xyxyn": [
+                0.5288,
+                0.2546,
+                0.9979,
+                0.6733
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.4284,
+              "box_xyxyn": [
+                0.7501,
+                0.0,
+                1.0,
+                0.3525
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.2713,
+              "box_xyxyn": [
+                0.4006,
+                0.1706,
+                0.7603,
+                0.5272
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "METAL",
+              "conf": 0.758,
+              "box_xyxyn": [
+                0.5406,
+                0.2586,
+                0.9977,
+                0.6552
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.5663,
+              "box_xyxyn": [
+                0.7498,
+                0.6531,
+                0.9978,
+                0.849
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.5521,
+              "box_xyxyn": [
+                0.283,
+                0.5102,
+                0.6977,
+                0.7502
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.5383,
+              "box_xyxyn": [
+                0.1831,
+                0.3239,
+                0.4074,
+                0.5028
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.3903,
+              "box_xyxyn": [
+                0.757,
+                0.0199,
+                0.9987,
+                0.3455
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-metal-03",
+        "file": "pexels-metal-03-12635780.jpg",
+        "expected_class": "METAL",
+        "yolo11s": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "nada",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.407,
+              "box_xyxyn": [
+                0.0,
+                0.0634,
+                0.7227,
+                0.9995
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "METAL",
+              "conf": 0.8828,
+              "box_xyxyn": [
+                0.0004,
+                0.0005,
+                0.5026,
+                0.9943
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.6494,
+              "box_xyxyn": [
+                0.5065,
+                0.0,
+                0.9999,
+                1.0
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.4841,
+              "box_xyxyn": [
+                0.4013,
+                0.217,
+                0.6934,
+                0.643
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-metal-04",
+        "file": "pexels-metal-04-20791048.jpg",
+        "expected_class": "METAL",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "METAL",
+              "conf": 0.7897,
+              "box_xyxyn": [
+                0.3123,
+                0.2774,
+                0.6578,
+                0.7398
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "CARDBOARD",
+              "conf": 0.5323,
+              "box_xyxyn": [
+                0.315,
+                0.2828,
+                0.6545,
+                0.7338
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.4979,
+              "box_xyxyn": [
+                0.3124,
+                0.2837,
+                0.6556,
+                0.7346
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-paper-01",
+        "file": "pexels-paper-01-6913203.jpg",
+        "expected_class": "PAPER",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.8126,
+              "box_xyxyn": [
+                0.9022,
+                0.0415,
+                1.0,
+                0.2207
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.705,
+              "box_xyxyn": [
+                0.317,
+                0.2704,
+                0.6686,
+                0.7708
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.663,
+              "box_xyxyn": [
+                0.0752,
+                0.2761,
+                0.1723,
+                0.5046
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.4538,
+              "box_xyxyn": [
+                0.4802,
+                0.303,
+                0.6192,
+                0.4592
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.4444,
+              "box_xyxyn": [
+                0.3438,
+                0.5444,
+                0.4698,
+                0.7343
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.2953,
+              "box_xyxyn": [
+                0.3579,
+                0.4116,
+                0.4419,
+                0.5353
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.2702,
+              "box_xyxyn": [
+                0.4606,
+                0.5955,
+                0.5532,
+                0.755
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.2702,
+              "box_xyxyn": [
+                0.3735,
+                0.2798,
+                0.4837,
+                0.4343
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.5484,
+              "box_xyxyn": [
+                0.9068,
+                0.0472,
+                1.0,
+                0.2215
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.5425,
+              "box_xyxyn": [
+                0.0805,
+                0.2858,
+                0.1726,
+                0.4985
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.4968,
+              "box_xyxyn": [
+                0.0839,
+                0.0095,
+                0.8134,
+                0.8847
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.4428,
+              "box_xyxyn": [
+                0.3214,
+                0.273,
+                0.6568,
+                0.766
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-paper-02",
+        "file": "pexels-paper-02-6632865.jpg",
+        "expected_class": "PAPER",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.3583,
+              "box_xyxyn": [
+                0.3684,
+                0.2772,
+                0.8536,
+                0.4495
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4847,
+              "box_xyxyn": [
+                0.3709,
+                0.2816,
+                0.8446,
+                0.4492
+              ]
+            },
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.4065,
+              "box_xyxyn": [
+                0.118,
+                0.5316,
+                0.9198,
+                0.6925
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-paper-03",
+        "file": "pexels-paper-03-6913208.jpg",
+        "expected_class": "PAPER",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.8642,
+              "box_xyxyn": [
+                0.2209,
+                0.1136,
+                0.7359,
+                0.8345
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.751,
+              "box_xyxyn": [
+                0.2267,
+                0.1181,
+                0.7273,
+                0.8361
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-paper-04",
+        "file": "pexels-paper-04-21388531.jpg",
+        "expected_class": "PAPER",
+        "yolo11s": {
+          "outcome": "detectada",
+          "outcome_filtrado": "nada",
+          "predictions": [
+            {
+              "class": "CARDBOARD",
+              "conf": 0.7364,
+              "box_xyxyn": [
+                0.0,
+                0.0,
+                0.9933,
+                1.0
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.5565,
+              "box_xyxyn": [
+                0.0008,
+                0.0012,
+                0.9996,
+                1.0
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "detectada",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "BIODEGRADABLE",
+              "conf": 0.6622,
+              "box_xyxyn": [
+                0.1268,
+                0.4916,
+                0.5854,
+                0.8395
+              ]
+            },
+            {
+              "class": "CARDBOARD",
+              "conf": 0.2891,
+              "box_xyxyn": [
+                0.0016,
+                0.0,
+                0.302,
+                0.6586
+              ]
+            },
+            {
+              "class": "PAPER",
+              "conf": 0.2571,
+              "box_xyxyn": [
+                0.0669,
+                0.0,
+                0.997,
+                0.9991
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-plastic-01",
+        "file": "pexels-plastic-01-12551344.jpg",
+        "expected_class": "PLASTIC",
+        "yolo11s": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "GLASS",
+              "conf": 0.3913,
+              "box_xyxyn": [
+                0.0919,
+                0.4965,
+                0.9163,
+                0.7438
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "PLASTIC",
+              "conf": 0.2967,
+              "box_xyxyn": [
+                0.1457,
+                0.5023,
+                0.6454,
+                0.7226
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-plastic-02",
+        "file": "pexels-plastic-02-3457243.jpg",
+        "expected_class": "PLASTIC",
+        "yolo11s": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.3415,
+              "box_xyxyn": [
+                0.2853,
+                0.2693,
+                0.7661,
+                0.6812
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.3387,
+              "box_xyxyn": [
+                0.2858,
+                0.2883,
+                0.4971,
+                0.6727
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-plastic-03",
+        "file": "pexels-plastic-03-11860559.jpg",
+        "expected_class": "PLASTIC",
+        "yolo11s": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "PLASTIC",
+              "conf": 0.9304,
+              "box_xyxyn": [
+                0.3468,
+                0.1559,
+                0.667,
+                0.8917
+              ]
+            },
+            {
+              "class": "PLASTIC",
+              "conf": 0.4798,
+              "box_xyxyn": [
+                0.4433,
+                0.1552,
+                0.5504,
+                0.1913
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "acierto",
+          "outcome_filtrado": "acierto",
+          "predictions": [
+            {
+              "class": "PLASTIC",
+              "conf": 0.9478,
+              "box_xyxyn": [
+                0.3488,
+                0.1585,
+                0.6621,
+                0.8971
+              ]
+            },
+            {
+              "class": "PLASTIC",
+              "conf": 0.3826,
+              "box_xyxyn": [
+                0.4462,
+                0.1594,
+                0.5452,
+                0.1849
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pexels-plastic-04",
+        "file": "pexels-plastic-04-18541871.jpg",
+        "expected_class": "PLASTIC",
+        "yolo11s": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "PAPER",
+              "conf": 0.3939,
+              "box_xyxyn": [
+                0.0043,
+                0.038,
+                0.9943,
+                0.9084
+              ]
+            },
+            {
+              "class": "GLASS",
+              "conf": 0.293,
+              "box_xyxyn": [
+                0.7286,
+                0.3348,
+                0.9415,
+                0.5609
+              ]
+            }
+          ]
+        },
+        "yolo11s-seg": {
+          "outcome": "otra_clase",
+          "outcome_filtrado": "otra_clase",
+          "predictions": [
+            {
+              "class": "GLASS",
+              "conf": 0.6069,
+              "box_xyxyn": [
+                0.5939,
+                0.2301,
+                0.7081,
+                0.4113
+              ]
+            },
+            {
+              "class": "GLASS",
+              "conf": 0.3939,
+              "box_xyxyn": [
+                0.7406,
+                0.3484,
+                0.8794,
+                0.5664
+              ]
+            },
+            {
+              "class": "METAL",
+              "conf": 0.32,
+              "box_xyxyn": [
+                0.0129,
+                0.0678,
+                0.9909,
+                0.9342
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

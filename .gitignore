@@ -39,3 +39,6 @@ CLAUDE.local.md
 
 # Salidas de compilación del paper (se generan con `make paper`)
 paper/build/
+
+# Imágenes externas de T4.1: se bajan con src/download_external_images.py (manifiesto en data/external_images.json)
+data/external/
