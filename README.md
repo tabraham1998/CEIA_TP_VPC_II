@@ -216,6 +216,8 @@ Abrí `TP_VPC_II.ipynb` y ejecutalo de arriba abajo. El notebook lee el dataset 
 
 ### 8. Bajar los videos de la demo
 
+**Video de la demo:** [Ver en YouTube](https://www.youtube.com/watch?v=Gh9iLfAW5QA).
+
 Los videos fuente de la demo no se versionan. [`data/videos.json`](data/videos.json) registra de dónde sale cada uno, con su autor, su licencia y su SHA-256, y el script los deja en `data/videos/`:
 
 ```bash
@@ -224,6 +226,14 @@ python src/download_video.py --verify-only   # solo verifica
 ```
 
 El video principal de la demo es una grabación propia (`propio-repasador-20261123`, un objeto por vez sobre un repasador). No tiene URL de descarga directa: se baja a mano desde el enlace de Google Drive de su campo `source`, se guarda como `data/videos/propio-repasador-20261123.mp4` y el script verifica su hash. Los tres clips de internet (Pixabay y Pexels, con licencias libres) muestran escenas reales donde el baseline falla por cambio de dominio, y se usan para la parte de limitaciones. El campo `notes` de cada video dice qué se ve y qué detecta el baseline.
+
+Los videos de prueba generados con IA y sus versiones procesadas están en una carpeta compartida de Drive. Con la carpeta habilitada para **cualquier persona con el enlace**, descargalos (incluidas sus subcarpetas) con:
+
+```bash
+python src/download_demo_drive.py
+```
+
+El script guarda el contenido en `data/videos/drive-demo/`, fuera de Git. Para cambiar la carpeta o el destino, usá `--url` o `--dest`. Si Drive rechaza el acceso, verificá los permisos de uso compartido; si la descarga se interrumpe, volvé a ejecutar el mismo comando para reanudarla.
 
 ### 9. Pasar el modelo por un video
 
@@ -281,7 +291,16 @@ python src/build_yolo_seg_dataset.py --copy                # o con copias (Colab
 yolo segment train data=data/processed/garbage-seg/data.yaml model=yolo11s-seg.pt imgsz=416
 ```
 
-### 13. Imágenes externas al dataset (T4.1)
+### 13. Comparación A: detección contra segmentación (T3.5)
+
+Evalúa `yolo11s` (release `weights-t2.2`) y `yolo11s-seg` (release `weights-t3.4`) sobre el mismo valid y test del dataset de segmentación, y arma la tabla y la figura solo desde los JSON de `results/E3/`. La latencia sale de `src/benchmark.py` (ver los `run_id` `benchmark-comparacion-a-*`). El mAP de máscara se mide contra máscaras de SAM-B, no contra anotaciones manuales.
+
+```bash
+python src/compare_det_seg.py measure --baseline <yolo11s.pt> --seg <yolo11s-seg.pt>   # registra results/E3/comparacion-a.json
+python src/compare_det_seg.py report                                                     # docs/figuras/comparacion-a.{md,png}
+```
+
+### 14. Imágenes externas al dataset (T4.1)
 
 [`data/external_images.json`](data/external_images.json) lista 24 fotos de Pexels (cuatro por clase) con su URL, autor, licencia, SHA-256, clase esperada y qué condición prueba cada una. Se bajan a `data/external/` (no versionado) y se pasan por el detector y el segmentador:
 
