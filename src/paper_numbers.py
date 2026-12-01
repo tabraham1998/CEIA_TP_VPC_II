@@ -46,6 +46,9 @@ RESULTS = {
     "sam": "results/E3/sam-masks-sam_b.json",
     "mask_review": "results/E3/validacion-mascaras.json",
     "seg_dataset": "results/E3/dataset-yolo-seg.json",
+    "comp_a": "results/E3/comparacion-a.json",
+    "bench_a_det": "results/E3/benchmark-comparacion-a-yolo11s.json",
+    "bench_a_seg": "results/E3/benchmark-comparacion-a-yolo11s-seg.json",
 }
 SAM_PILOT_GLOB = "results/E3/sam-pilot-sam_{model}-*.json"
 
@@ -150,6 +153,8 @@ def result_macros(r: Mapping[str, Mapping[str, Any]], aug_config: Mapping[str, A
         raise ValueError(f"la revisión de máscaras no tiene la misma cantidad por clase: {sizes}")
     per_class_n = sizes.pop()
     sam_pilot_images = sam_pilot["images"]
+    det_a, seg_a = m["comp_a"]["models"]["yolo11s"]["test"], m["comp_a"]["models"]["yolo11s-seg"]["test"]
+    lat_a_det, lat_a_seg = m["bench_a_det"]["latency_ms"], m["bench_a_seg"]["latency_ms"]
     return {
         # Baseline yolo11s a 416 px (T2.2)
         "BaseMapTest": fmt_dec(base_test["map50_95"], 3),
@@ -223,6 +228,22 @@ def result_macros(r: Mapping[str, Mapping[str, Any]], aug_config: Mapping[str, A
         "SegDescartadasPct": fmt_pct(seg["masks_dropped"] / seg["masks_in"], 1),
         "SegMascaras": fmt_int(seg["masks_out"]),
         "SegImagenes": fmt_int(seg["images_out"]),
+        # Comparación A: yolo11s contra yolo11s-seg sobre el test del dataset de segmentación (T3.5)
+        "CompDetMapTest": fmt_dec(det_a["map50_95"], 3),
+        "CompDetMapCincuentaTest": fmt_dec(det_a["map50"], 3),
+        "CompSegMapTest": fmt_dec(seg_a["map50_95"], 3),
+        "CompSegMapCincuentaTest": fmt_dec(seg_a["map50"], 3),
+        "CompMascaraMapTest": fmt_dec(seg_a["mask"]["map50_95"], 3),
+        "CompMascaraMapCincuentaTest": fmt_dec(seg_a["mask"]["map50"], 3),
+        "CompSegCardboard": fmt_dec(seg_a["per_class"]["CARDBOARD"]["map50_95"], 3),
+        "CompDetCardboard": fmt_dec(det_a["per_class"]["CARDBOARD"]["map50_95"], 3),
+        "CompSegBio": fmt_dec(seg_a["per_class"]["BIODEGRADABLE"]["map50_95"], 3),
+        "CompDetBio": fmt_dec(det_a["per_class"]["BIODEGRADABLE"]["map50_95"], 3),
+        "LatCompDet": fmt_dec(lat_a_det, 1),
+        "FpsCompDet": fmt_dec(m["bench_a_det"]["fps"], 1),
+        "LatCompSeg": fmt_dec(lat_a_seg, 1),
+        "FpsCompSeg": fmt_dec(m["bench_a_seg"]["fps"], 1),
+        "LatCompExtraPct": fmt_pct(lat_a_seg / lat_a_det - 1),
     }
 
 

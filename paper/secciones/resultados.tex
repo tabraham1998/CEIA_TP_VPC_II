@@ -68,7 +68,21 @@ la opción práctica.
 \subsection{Comparación A: detección contra segmentación}
 \label{sec:comparacion-a}
 
-\pendiente{comparación A con \texttt{yolo11s-seg}, T3.5 (\#17).}
+Para comparar en igualdad de condiciones, los dos modelos se evaluaron sobre el mismo test del dataset de
+segmentación, donde las cajas de referencia se derivan de los polígonos de SAM. Allí, \texttt{yolo11s-seg}
+obtiene un mAP50 de caja de \CompSegMapCincuentaTest{} y un mAP50-95 de \CompSegMapTest{}, contra
+\CompDetMapCincuentaTest{} y \CompDetMapTest{} de \texttt{yolo11s}. La mejora se concentra en el mAP50-95, es
+decir, en cajas más ajustadas, y es mayor en BIODEGRADABLE (\CompSegBio{} contra \CompDetBio{}); CARDBOARD sigue
+siendo la clase más difícil (\CompSegCardboard{} contra \CompDetCardboard{}). Una explicación posible es que la
+supervisión con máscaras le enseña al modelo el contorno del objeto, que es lo que mide el mAP50-95; pero
+las cajas de referencia también salen de las máscaras, lo que favorece al segmentador.
+
+Las máscaras alcanzan un mAP50 de \CompMascaraMapCincuentaTest{} y un mAP50-95 de \CompMascaraMapTest{}. Esta
+cifra mide el acuerdo con las máscaras de SAM-B, que tienen ruido de etiqueta (sección~\ref{sec:sam}),
+no con anotaciones manuales, y no hay un valor de referencia contra el cual compararla. El costo es moderado:
+en la misma máquina, la mediana de latencia pasa de \LatCompDet{}~ms (\FpsCompDet{} FPS) a \LatCompSeg{}~ms
+(\FpsCompSeg{} FPS), un \LatCompExtraPct{} más, y los dos siguen en tiempo real. Si la aplicación necesita la
+forma del residuo (por ejemplo, para guiar un brazo robótico), el segmentador la agrega sin perder detección.
 
 \subsection{Imágenes externas}
 \label{sec:externas}
