@@ -64,8 +64,12 @@ que la configuración cambie la partición ni la semilla. El baseline entrena \E
 píxeles, la resolución nativa del dataset, con lote de \Lote{} y el \emph{augmentation} por defecto de
 Ultralytics. Como entrenar a mayor resolución solo agranda imágenes que ya son de $416\times416$, se hizo una
 ablación de resolución con el mismo presupuesto de épocas para justificar la elección
-(Sección~\ref{sec:resultados}). Se evalúa el mejor \emph{checkpoint} de cada corrida, el de mayor
-\emph{fitness} de Ultralytics, que pondera sobre todo el mAP50-95.
+(Sección~\ref{sec:resultados}). Contra el desbalance se probaron dos estrategias sobre RT-DETR-L, el mejor
+detector, con la misma receta: sobremuestrear las imágenes que tienen clases raras (\emph{repeat factor
+sampling} sobre la frecuencia de instancias) y aumentar la variación de escala (\AugEscala{}) y el
+\emph{mixup} (\AugMixup{}) para exponer al modelo a más objetos chicos y escenas cargadas. Se evalúa el mejor
+\emph{checkpoint} de cada corrida, el de mayor \emph{fitness} de Ultralytics, que pondera sobre todo el
+mAP50-95.
 
 Las métricas son mAP50 y mAP50-95, globales y por clase, sobre validación y test. El análisis de errores
 empareja predicciones y etiquetas con IoU $\ge 0{,}5$ en validación, al umbral de confianza que maximiza el F1
@@ -85,10 +89,18 @@ Como el dataset solo tiene cajas, las máscaras para entrenar el modelo de segme
 automáticamente con \emph{Segment Anything} (SAM)~\cite{kirillov2023sam}, usando cada caja anotada como
 \emph{prompt}. SAM produce máscaras de buena calidad para objetos que no vio en su entrenamiento, y la caja
 resuelve qué objeto segmentar, lo que evita anotar a mano miles de máscaras. Así, detección y segmentación se
-entrenan sobre las mismas imágenes, la misma partición y los mismos objetos. La variante de SAM se elige
-comparando \texttt{sam\_b}, \texttt{sam\_l} y \texttt{sam\_h} en una muestra piloto, y la calidad de las
-máscaras se revisa visualmente sobre una muestra por clase antes de convertirlas al formato YOLO-seg. Estas
-máscaras son pseudoetiquetas: sus errores se trasladan al modelo de segmentación y a su evaluación, una
+entrenan sobre las mismas imágenes, la misma partición y los mismos objetos.
+
+La variante se eligió en una muestra piloto de \SamPilotoImagenes{} imágenes: SAM-B y SAM-L devolvieron una
+máscara por caja, y SAM-B tardó \SamPilotoB{}~s por imagen contra \SamPilotoL{}~s de SAM-L en la misma CPU
+(SAM-H no llegó a cargarse), así que se usó SAM-B. Sobre el dataset completo devolvió \SamPoligonos{}
+polígonos para \SamCajas{} cajas (\SamCobertura{}). Una revisión manual de \RevMascaras{} máscaras
+(\RevPorClase{} por clase) las clasificó en \RevBuenasPct{} buenas, \RevParcialesPct{} parciales y
+\RevMalasPct{} malas (intervalo de confianza del 95\,\% para las malas: \RevMalasMin{} a \RevMalasMax{}). Los
+chequeos automáticos, el área de la máscara respecto de su caja y las piezas sueltas, no separan bien las
+malas de las buenas, así que solo se descartan los casos extremos: el \SegDescartadasPct{} de las máscaras. El
+dataset de segmentación queda con \SegMascaras{} máscaras en \SegImagenes{} imágenes, con la misma partición.
+Estas máscaras son pseudoetiquetas: sus errores se trasladan al modelo de segmentación y a su evaluación, una
 limitación que se discute en las conclusiones.
 
 \subsection{Reproducibilidad}
