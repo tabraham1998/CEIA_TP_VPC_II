@@ -19,7 +19,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 import yaml
 
@@ -49,6 +49,7 @@ RESULTS = {
     "comp_a": "results/E3/comparacion-a.json",
     "bench_a_det": "results/E3/benchmark-comparacion-a-yolo11s.json",
     "bench_a_seg": "results/E3/benchmark-comparacion-a-yolo11s-seg.json",
+    "externas": "results/E4/imagenes-externas.json",
 }
 SAM_PILOT_GLOB = "results/E3/sam-pilot-sam_{model}-*.json"
 
@@ -136,6 +137,13 @@ def errors_summary(err: Mapping[str, Any]) -> dict[str, float]:
     return {"missed": missed, "confused": confused, "wrong": missed + confused}
 
 
+def full_image_boxes(per_image: Sequence[Mapping[str, Any]], model: str, cls: str = "PAPER", min_area: float = 0.6) -> int:
+    """Imágenes externas con alguna caja de `cls` que cubre más de `min_area` de la imagen (T4.1)."""
+    def area(b: Sequence[float]) -> float:
+        return max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+    return sum(any(p["class"] == cls and area(p["box_xyxyn"]) > min_area for p in r[model]["predictions"]) for r in per_image)
+
+
 def result_macros(r: Mapping[str, Mapping[str, Any]], aug_config: Mapping[str, Any], sam_pilot: Mapping[str, Any]) -> dict[str, str]:
     """Cifras de los resultados (T5.3) y de las máscaras (T3.1 a T3.3), leídas de los JSON de `RESULTS`."""
     m = {key: run["metrics"] for key, run in r.items()}
@@ -155,6 +163,7 @@ def result_macros(r: Mapping[str, Mapping[str, Any]], aug_config: Mapping[str, A
     sam_pilot_images = sam_pilot["images"]
     det_a, seg_a = m["comp_a"]["models"]["yolo11s"]["test"], m["comp_a"]["models"]["yolo11s-seg"]["test"]
     lat_a_det, lat_a_seg = m["bench_a_det"]["latency_ms"], m["bench_a_seg"]["latency_ms"]
+    ext, ext_images = m["externas"], r["externas"]["extra"]["per_image"]
     return {
         # Baseline yolo11s a 416 px (T2.2)
         "BaseMapTest": fmt_dec(base_test["map50_95"], 3),
@@ -244,6 +253,15 @@ def result_macros(r: Mapping[str, Mapping[str, Any]], aug_config: Mapping[str, A
         "LatCompSeg": fmt_dec(lat_a_seg, 1),
         "FpsCompSeg": fmt_dec(m["bench_a_seg"]["fps"], 1),
         "LatCompExtraPct": fmt_pct(lat_a_seg / lat_a_det - 1),
+        # Imágenes externas al dataset (T4.1)
+        "ExtImagenes": fmt_int(ext["images"]),
+        "ExtPorClase": fmt_int(ext["images"] // len(ext["yolo11s"]["outcomes_by_class"])),
+        "ExtAciertosDet": fmt_int(ext["yolo11s"]["outcomes"]["acierto"]),
+        "ExtAciertosSeg": fmt_int(ext["yolo11s-seg"]["outcomes"]["acierto"]),
+        "ExtCajaEnteraDet": fmt_int(full_image_boxes(ext_images, "yolo11s")),
+        "ExtCajaEnteraSeg": fmt_int(full_image_boxes(ext_images, "yolo11s-seg")),
+        "ExtBioDet": fmt_int(ext["yolo11s"]["predicted_classes"].get("BIODEGRADABLE", 0)),
+        "ExtBioSeg": fmt_int(ext["yolo11s-seg"]["predicted_classes"].get("BIODEGRADABLE", 0)),
     }
 
 

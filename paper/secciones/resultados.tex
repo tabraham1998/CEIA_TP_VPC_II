@@ -87,4 +87,17 @@ forma del residuo (por ejemplo, para guiar un brazo robótico), el segmentador l
 \subsection{Imágenes externas}
 \label{sec:externas}
 
-\pendiente{prueba con imágenes fuera del dataset y cambio de dominio, T4.1 (\#19).}
+Para ver cómo se comportan los modelos fuera del dataset, se probaron \ExtImagenes{} fotos de Pexels,
+\ExtPorClase{} por clase, elegidas para cubrir condiciones que el dataset casi no tiene: fondos cargados,
+objetos en la mano, objetos transparentes o deformados, poca luz y escenas densas. La predicción de mayor
+confianza coincidió con la clase del residuo principal en \ExtAciertosDet{} imágenes con \texttt{yolo11s} y en
+\ExtAciertosSeg{} con \texttt{yolo11s-seg}; con esta muestra, elegida a mano, los conteos describen los casos y
+no estiman una precisión. Los dos modelos aciertan en las fotos parecidas a las del dataset, con un solo objeto
+sobre un fondo liso, y fallan de formas repetidas. En fondos cargados predicen una caja de PAPER que cubre toda
+la imagen (en \ExtCajaEnteraDet{} y \ExtCajaEnteraSeg{} imágenes), el mismo artefacto de las etiquetas que cubren
+la imagen entera. Las caras y las manos se confunden con residuos orgánicos, sobre todo en el segmentador
+(\ExtBioSeg{} cajas BIODEGRADABLE contra \ExtBioDet{} del detector). El plástico transparente o blando se toma
+por vidrio o papel, y el primer plano de muchas botellas verdes no da ninguna detección. El segmentador marca
+además como metal las botellas de vidrio oscuro que el detector acierta, pero resuelve mejor las latas
+aplastadas y los restos de comida sobre un tacho. Estos fallos indican que, para usarlo en condiciones reales,
+el sistema necesita datos de esos dominios.

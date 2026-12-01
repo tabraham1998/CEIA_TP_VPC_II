@@ -47,3 +47,14 @@ def test_errors_summary_splits_missed_and_confused():
     }}
     # No detectadas: columna FONDO de las clases reales (3 + 6). Confundidas: fuera de la diagonal (1 + 2).
     assert paper_numbers.errors_summary(err) == {"missed": 9, "confused": 3, "wrong": 12}
+
+
+def test_full_image_boxes_counts_images_with_a_large_box_of_the_class():
+    def rec(*preds):
+        return {"m": {"predictions": [{"class": c, "box_xyxyn": b} for c, b in preds]}}
+    images = [
+        rec(("PAPER", [0.0, 0.0, 1.0, 1.0]), ("PAPER", [0.0, 0.0, 1.0, 0.9])),  # cuenta una sola vez
+        rec(("PAPER", [0.1, 0.1, 0.3, 0.3])),  # chica
+        rec(("METAL", [0.0, 0.0, 1.0, 1.0])),  # otra clase
+    ]
+    assert paper_numbers.full_image_boxes(images, "m") == 1
