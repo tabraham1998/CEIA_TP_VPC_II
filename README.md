@@ -250,6 +250,42 @@ Escribe un `.mp4` anotado en `runs/video/` (o donde indique `--out`) e imprime l
 
 Los FPS que se ven en el video son un promedio móvil de la inferencia y dependen de qué más esté corriendo en la máquina. Para comparar modelos se usa el benchmark común (`src/benchmark.py`).
 
+### Comparación de modelos sobre el video de la demo (T4.6)
+
+Las cuatro corridas se hacen sobre `data/videos/objetos-random.mp4`, en la misma máquina y con los ajustes de la demo (`imgsz` 416, confianza 0,25, filtro de caja 0,6, seguimiento, salida a 0,75x y margen 0,12). Se verifica que todas usen el mismo archivo mediante el SHA-256 registrado en cada JSON. El FPS de cada modelo incluye la inferencia del detector y, para SAM, también la inferencia de segmentación. Cada ejecución escribe su registro con `log_run` en `results/E4/`.
+
+```bash
+VIDEO=data/videos/objetos-random.mp4
+BASELINE=runs/E2/baseline-yolo11s/weights/baseline-yolo11s.pt
+mkdir -p runs/E3/rtdetr-l-b50/weights
+gh release download weights-t3.6 -p rtdetr-l-b50.pt -D runs/E3/rtdetr-l-b50/weights
+RTDETR=runs/E3/rtdetr-l-b50/weights/rtdetr-l-b50.pt
+SEG=runs/E3/yolo11s-seg/weights/yolo11s-seg.pt # release weights-t3.4
+
+python src/predict_video.py --video "$VIDEO" --weights "$BASELINE" \
+    --weights-url https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.2/baseline-yolo11s.pt \
+    --label yolo11s \
+    --run-id video-demo-yolo11s --out runs/video/demo-yolo11s.mp4 --speed 0.75 --margin 0.12
+python src/predict_video.py --video "$VIDEO" --weights "$RTDETR" \
+    --weights-url https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t3.6/rtdetr-l-b50.pt \
+    --label rtdetr-l \
+    --run-id video-demo-rtdetr-l --out runs/video/demo-rtdetr-l.mp4 --speed 0.75 --margin 0.12
+python src/predict_video.py --video "$VIDEO" --weights "$BASELINE" \
+    --weights-url https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t2.2/baseline-yolo11s.pt \
+    --label yolo11s-sam-b --sam sam_b \
+    --run-id video-demo-yolo11s-sam_b --out runs/video/demo-yolo11s-sam-b.mp4 --speed 0.75 --margin 0.12
+python src/predict_video.py --video "$VIDEO" --weights "$SEG" \
+    --weights-url https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/download/weights-t3.4/yolo11s-seg.pt \
+    --label yolo11s-seg \
+    --run-id video-demo-yolo11s-seg --out runs/video/demo-yolo11s-seg.mp4 --speed 0.75 --margin 0.12
+
+python src/compare_demo.py report
+python src/compare_demo.py compose --clips runs/video/demo-yolo11s.mp4 runs/video/demo-rtdetr-l.mp4 \
+    runs/video/demo-yolo11s-sam-b.mp4 runs/video/demo-yolo11s-seg.mp4
+```
+
+`--sam sam_b` (o `sam_l`) usa las cajas detectadas como prompts de SAM; los pesos se pueden indicar con `--sam-weights` y la resolución con `--sam-imgsz`. La tabla se genera exclusivamente desde los cuatro JSON de resultados y queda en [`docs/figuras/comparacion-demo.md`](docs/figuras/comparacion-demo.md). El video compuesto se escribe en `runs/video/comparacion-demo.mp4`, fuera de Git. El video comparativo y las salidas están en esta [carpeta de Drive](https://drive.google.com/drive/u/0/folders/1v3W1oIjRl6Oc9QUPa0z2hJAQ2UohscwG).
+
 ### 10. Máscaras de segmentación con SAM (T3.1)
 
 El dataset solo trae cajas. Las máscaras para entrenar el modelo de segmentación se generan con SAM-B, usando cada caja como indicación, y se publican en el release [`masks-t3.1`](https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/tag/masks-t3.1) (`sam_b-masks-yolo-seg.zip`, 51 MB). El zip tiene las etiquetas YOLO-seg con la misma estructura que el dataset (`train/`, `valid/` y `test/`, cada una con `labels/`), más `failures.json` y `fallbacks.jsonl` con las imágenes y cajas sin máscara de SAM.

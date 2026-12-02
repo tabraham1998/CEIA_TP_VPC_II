@@ -24,6 +24,7 @@ Códigos de salida: 0 todo bien, 1 error de entrada.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -167,6 +168,14 @@ def resolve_video(value: str) -> Path:
     return path
 
 
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def to_detections(result) -> list[Detection]:
     boxes = result.boxes
     if boxes is None or len(boxes) == 0:
@@ -181,6 +190,26 @@ def to_detections(result) -> list[Detection]:
 
         masks = [cv2.resize(m, (w, h)) > 0.5 for m in result.masks.data.cpu().numpy()]
     return [Detection(xyxyn[i], int(cls[i]), float(conf[i]), masks[i] if masks else None) for i in range(len(cls))]
+
+
+def add_sam_masks(
+    frame: np.ndarray, detections: Sequence[Detection], sam_model, device: str | None = None, imgsz: int = 1024
+) -> None:
+    """Completa cada detección con una máscara SAM usando su caja como prompt."""
+    prompted = [d for d in detections if d.box is not None]
+    if not prompted:
+        return
+    height, width = frame.shape[:2]
+    boxes = [(d.box * [width, height, width, height]).tolist() for d in prompted]
+    result = sam_model.predict(source=frame, bboxes=boxes, device=device, imgsz=imgsz, verbose=False)[0]
+    masks = getattr(result, "masks", None)
+    if masks is None:
+        return
+    import cv2
+
+    data = masks.data.cpu().numpy()
+    for detection, mask in zip(prompted, data):
+        detection.mask = cv2.resize(mask, (width, height), interpolation=cv2.INTER_NEAREST) > 0.5
 
 
 def draw(frame: np.ndarray, items, names: dict[int, str], fps: float, model_label: str) -> np.ndarray:
@@ -216,6 +245,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Detección o segmentación sobre un video, con salida .mp4 anotada.")
     parser.add_argument("--video", required=True, help="ruta al video o id de data/videos.json")
     parser.add_argument("--weights", required=True, help="pesos del modelo (.pt)")
+    parser.add_argument("--weights-url", help="release o ubicación pública de los pesos del detector")
+    parser.add_argument("--sam", choices=("sam_b", "sam_l"), help="genera máscaras con SAM usando las cajas del detector")
+    parser.add_argument("--sam-weights", type=Path, help="pesos SAM (por defecto sam_b.pt o sam_l.pt)")
+    parser.add_argument("--sam-weights-url", help="ubicación pública de los pesos SAM")
+    parser.add_argument("--sam-imgsz", type=int, default=1024, help="resolución de entrada de SAM")
+    parser.add_argument("--run-id", help="id único para registrar esta corrida en results/E4/")
     parser.add_argument("--out", type=Path, help="video de salida (por defecto runs/video/<video>-<modelo>.mp4)")
     parser.add_argument("--imgsz", type=int, default=416)
     parser.add_argument("--conf", type=float, default=0.25, help="confianza mínima")
@@ -247,9 +282,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     import cv2
-    from ultralytics import YOLO
+    from ultralytics import SAM, YOLO
 
     model = YOLO(args.weights)
+    sam_model = None
+    if args.sam:
+        sam_model = SAM(str(args.sam_weights or f"{args.sam}.pt"))
     model_label = args.label or model_name(Path(args.weights))
     cap = cv2.VideoCapture(str(video))
     src_fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
@@ -271,9 +309,11 @@ def main(argv: list[str] | None = None) -> int:
             break
         start = time.perf_counter()
         result = model.predict(frame, imgsz=args.imgsz, conf=args.conf, device=args.device, verbose=False)[0]
-        times.append(time.perf_counter() - start)
         detections = to_detections(result)
         kept = filter_large(detections, args.max_box_area)
+        if sam_model is not None:
+            add_sam_masks(frame, kept, sam_model, args.device, args.sam_imgsz)
+        times.append(time.perf_counter() - start)
         dropped += len(detections) - len(kept)
         items = kept if tracker is None else tracker.update(kept)
         recent = times[-30:]  # promedio móvil: el valor de un solo cuadro salta mucho
@@ -289,6 +329,29 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(times)} cuadros, {mean_fps:.1f} FPS promedio de inferencia ({model_label}, imgsz {args.imgsz}). "
           f"Cajas descartadas por cubrir más del {args.max_box_area:.0%} del cuadro: {dropped}.")
     print(f"Video anotado en {out_path} (velocidad {args.speed:g}x).")
+    from utils.log_run import log_run
+
+    label = model_label.lower().replace(" ", "-")
+    run_id = args.run_id or f"video-demo-{label}{'-' + args.sam if args.sam else ''}"
+    total_seconds = sum(times)
+    video_sha256 = file_sha256(video)
+    path = log_run(
+        "E4", "benchmark", run_id=run_id,
+        model={"name": f"{label}+{args.sam}" if args.sam else label,
+               "task": "segment" if args.sam or "seg" in label else "detect", "weights_url": args.weights_url},
+        metrics={"latency_ms": total_seconds / len(times) * 1000, "fps": mean_fps,
+                 "frames": len(times), "inference_seconds": total_seconds},
+        notes=f"T4.6: inferencia sobre {video.name}; dispositivo {args.device or 'automático'}.",
+        extra={"video": str(video.relative_to(REPO_ROOT)) if video.is_relative_to(REPO_ROOT) else video.name,
+               "video_sha256": f"sha256:{video_sha256}",
+               "output": str(out_path.relative_to(REPO_ROOT)) if out_path.is_relative_to(REPO_ROOT) else str(out_path),
+               "imgsz": args.imgsz, "conf": args.conf, "max_box_area": args.max_box_area,
+               "sam": args.sam, "sam_imgsz": args.sam_imgsz,
+               "sam_weights": str(args.sam_weights) if args.sam_weights else None,
+               "sam_weights_url": args.sam_weights_url,
+               "device_arg": args.device, "source_fps": src_fps, "speed": args.speed},
+    )
+    print(f"Corrida registrada en {path}.")
     return 0
 
 
