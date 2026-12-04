@@ -1,6 +1,17 @@
-% Resumen y palabras clave. Se completa en T5.4 (#27).
+% Resumen y palabras clave (T5.4, #27). Las cifras son macros de generated/datos.tex.
 \begin{abstract}
-\pendiente{resumen, T5.4 (\#27).}
+Se estudia la detección y la segmentación de residuos reciclables en seis clases sobre un dataset público de
+\NumImagenes{} imágenes que solo trae cajas delimitadoras. Sobre una partición propia sin casi duplicados, el
+detector \texttt{yolo11s} alcanza un mAP50-95 de \BaseMapTest{} en test con \LatYolo{}~ms por imagen;
+RT-DETR-L llega a \RtMapTest{}, pero es unas \LatRazonRt{} veces más lento. El análisis de errores muestra que
+los dos modelos fallan sobre todo por objetos no detectados en escenas densas con objetos chicos, no por
+confusiones entre clases ni por la cantidad de ejemplos de cada clase, y que ni el sobremuestreo ni una mayor
+resolución lo corrigen. Para segmentar sin anotar a mano, las máscaras se generaron con SAM a partir de las
+cajas: \texttt{yolo11s-seg} entrenado con ellas obtiene un mAP50-95 de máscara de \CompMascaraMapTest{} y
+mejora el de caja de \CompDetMapTest{} a \CompSegMapTest{}, con un \LatCompExtraPct{} más de latencia. En
+\ExtImagenes{} fotos externas al dataset, los dos modelos aciertan la clase principal en cerca de la mitad de
+los casos y fallan con fondos cargados, manos en cuadro y plástico transparente, lo que marca el cambio de
+dominio como el principal límite para un uso real.
 \end{abstract}
 
 \begin{IEEEkeywords}
