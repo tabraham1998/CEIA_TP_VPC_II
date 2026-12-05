@@ -30,7 +30,7 @@ partición \NumImagenesMovidas{} imágenes (\PctImagenesMovidas{}).
 La partición queda fija en un manifiesto versionado (\texttt{data/splits.json}), generado con semilla
 \Semilla{}, y su \emph{hash} se registra en cada corrida para garantizar que todas las comparaciones usan
 exactamente los mismos datos. Validación se usa para todas las decisiones (elección del umbral, análisis de
-errores, estrategias contra el desbalance) y test solo para reportar, para no ajustar el método a los datos de
+errores, cambios en la receta de entrenamiento) y test solo para reportar, para no ajustar el método a los datos de
 evaluación.
 
 El desbalance es marcado pero engañoso: BIODEGRADABLE concentra el \PctInstanciasBiodegradable{} de las
@@ -64,12 +64,12 @@ que la configuración cambie la partición ni la semilla. El baseline entrena \E
 píxeles, la resolución nativa del dataset, con lote de \Lote{} y el \emph{augmentation} por defecto de
 Ultralytics. Como entrenar a mayor resolución solo agranda imágenes que ya son de $416\times416$, se hizo una
 ablación de resolución con el mismo presupuesto de épocas para justificar la elección
-(Sección~\ref{sec:resultados}). Contra el desbalance se probaron dos estrategias sobre RT-DETR-L, el mejor
-detector, con la misma receta: sobremuestrear las imágenes que tienen clases raras (\emph{repeat factor
-sampling} sobre la frecuencia de instancias) y aumentar la variación de escala (\AugEscala{}) y el
-\emph{mixup} (\AugMixup{}) para exponer al modelo a más objetos chicos y escenas cargadas. Se evalúa el mejor
-\emph{checkpoint} de cada corrida, el de mayor \emph{fitness} de Ultralytics, que pondera sobre todo el
-mAP50-95.
+(Sección~\ref{sec:resultados}). Sobre RT-DETR-L, el mejor detector, se probaron además dos cambios por
+separado, con el resto de la receta igual. Contra el desbalance, se sobremuestrearon las imágenes que tienen
+clases raras (\emph{repeat factor sampling} sobre la frecuencia de instancias). Contra los objetos chicos y
+las escenas cargadas, se aumentaron la variación de escala (\AugEscala{}) y el \emph{mixup} (\AugMixup{}).
+Se evalúa el mejor \emph{checkpoint} de cada corrida, el de mayor \emph{fitness} de Ultralytics, que es el
+mAP50-95 en validación (en el segmentador, la suma del de caja y el de máscara).
 
 Las métricas son mAP50 y mAP50-95, globales y por clase, sobre validación y test. El análisis de errores
 empareja predicciones y etiquetas con IoU $\ge 0{,}5$ en validación, al umbral de confianza que maximiza el F1
