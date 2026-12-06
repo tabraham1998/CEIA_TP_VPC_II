@@ -50,7 +50,12 @@ RESULTS = {
     "bench_a_det": "results/E3/benchmark-comparacion-a-yolo11s.json",
     "bench_a_seg": "results/E3/benchmark-comparacion-a-yolo11s-seg.json",
     "externas": "results/E4/imagenes-externas.json",
+    "video_yolo": "results/E4/video-demo-yolo11s.json",
+    "video_seg": "results/E4/video-demo-yolo11s-seg.json",
+    "video_rtdetr": "results/E4/video-demo-rtdetr-l.json",
+    "video_sam": "results/E4/video-demo-yolo11s-sam_b.json",
 }
+VIDEO_RUNS = ("video_yolo", "video_seg", "video_rtdetr", "video_sam")
 SAM_PILOT_GLOB = "results/E3/sam-pilot-sam_{model}-*.json"
 
 MACRO_NAME_RE = re.compile(r"^[A-Za-z]+$")  # LaTeX: los nombres de macro solo llevan letras
@@ -144,9 +149,20 @@ def full_image_boxes(per_image: Sequence[Mapping[str, Any]], model: str, cls: st
     return sum(any(p["class"] == cls and area(p["box_xyxyn"]) > min_area for p in r[model]["predictions"]) for r in per_image)
 
 
+def check_same_video(r: Mapping[str, Mapping[str, Any]]) -> None:
+    """Las corridas de la demo (T4.6) solo se comparan si usaron el mismo video, los mismos cuadros y la misma máquina."""
+    keys = {
+        (r[k]["extra"]["video_sha256"], r[k]["metrics"]["frames"], r[k]["hardware"]["processor"], r[k]["hardware"]["device"])
+        for k in VIDEO_RUNS
+    }
+    if len(keys) != 1:
+        raise ValueError(f"las corridas de la demo no son comparables (video, cuadros, procesador, dispositivo): {keys}")
+
+
 def result_macros(r: Mapping[str, Mapping[str, Any]], aug_config: Mapping[str, Any], sam_pilot: Mapping[str, Any]) -> dict[str, str]:
     """Cifras de los resultados (T5.3) y de las máscaras (T3.1 a T3.3), leídas de los JSON de `RESULTS`."""
     m = {key: run["metrics"] for key, run in r.items()}
+    check_same_video(r)
     base_test, rt_test = m["base"]["test"], m["rtdetr"]["test"]
     base_classes = {c: v["map50_95"] for c, v in base_test["per_class"].items()}
     best, worst = max(base_classes, key=base_classes.get), min(base_classes, key=base_classes.get)
@@ -262,6 +278,14 @@ def result_macros(r: Mapping[str, Mapping[str, Any]], aug_config: Mapping[str, A
         "ExtCajaEnteraSeg": fmt_int(full_image_boxes(ext_images, "yolo11s-seg")),
         "ExtBioDet": fmt_int(ext["yolo11s"]["predicted_classes"].get("BIODEGRADABLE", 0)),
         "ExtBioSeg": fmt_int(ext["yolo11s-seg"]["predicted_classes"].get("BIODEGRADABLE", 0)),
+        # Demo en video: FPS de inferencia de cada modelo sobre el mismo clip, en CPU (T4.6)
+        "VidCuadros": fmt_int(m["video_yolo"]["frames"]),
+        "VidFpsYolo": fmt_dec(m["video_yolo"]["fps"], 1),
+        "VidFpsSeg": fmt_dec(m["video_seg"]["fps"], 1),
+        "VidFpsRt": fmt_dec(m["video_rtdetr"]["fps"], 1),
+        "VidFpsSam": fmt_dec(m["video_sam"]["fps"], 2),
+        "VidSegSamSeg": fmt_int(round(m["video_sam"]["latency_ms"] / 1000)),
+        "VidRazonSam": fmt_int(round(m["video_sam"]["latency_ms"] / m["video_seg"]["latency_ms"])),
     }
 
 
