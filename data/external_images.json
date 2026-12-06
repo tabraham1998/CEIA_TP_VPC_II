@@ -14,6 +14,7 @@
       "height": 1920,
       "size_bytes": 189150,
       "sha256": "c121f81fd7c694a17bdbde1d46ee604d7cc9495a6eabae9cb3d8c8fb89188399",
+      "content_sha256": "c9b688d456fe7e8b7ebce6c2c1c41eaa2b15002f091f6377fa55d37b26252b45",
       "notes": "Restos orgánicos en un balde, en una cocina."
     },
     {
@@ -28,6 +29,7 @@
       "height": 1920,
       "size_bytes": 185456,
       "sha256": "57c6a5452aef51d203945e407c35645f9f840b2b6e981a282f968c96aa126f1d",
+      "content_sha256": "334ad61b56ea26d04d493e1f127ae8a8d75a076bf54361eca4b296dc3aee1035",
       "notes": "Persona sosteniendo una cáscara de banana, con la cara en cuadro."
     },
     {
@@ -42,6 +44,7 @@
       "height": 853,
       "size_bytes": 50181,
       "sha256": "d1294f916a5fedf733406031b8d1964afb2e4c33d852281b28f25d31117838d9",
+      "content_sha256": "0747d74428a5c9b460c3e0d4b329373c5bfe95363d68501a751033eef31f972f",
       "notes": "Banana pelada con su cáscara en un plato. Caso típico."
     },
     {
@@ -56,6 +59,7 @@
       "height": 1920,
       "size_bytes": 146897,
       "sha256": "39f491987f5b40cb7f397942ab54734d155bff1cb2fc9bd9b3a352a7079f29b3",
+      "content_sha256": "17595005e8feb8f2ac13e08443e9e0b4b7930bb536fed59439aea8ea9227d56a",
       "notes": "Restos de comida en un bowl sobre un tacho de compost, con mano: escena cargada."
     },
     {
@@ -70,6 +74,7 @@
       "height": 1600,
       "size_bytes": 276435,
       "sha256": "a462695c509f8d6b80bbc18d4223dd5266bc2da8542f148ed5dad5088160bd63",
+      "content_sha256": "9f55d363bef1f4d479d00b6b82c78a8bd68ae7724b500e2c7b9d797ee7c8cd10",
       "notes": "Cajas de cartón dentro de un contenedor de obra, al aire libre."
     },
     {
@@ -84,6 +89,7 @@
       "height": 960,
       "size_bytes": 301478,
       "sha256": "517966d6ef5ffe01a0ab4ad7536475edcb076f4be34132b60bee2b39716a190c",
+      "content_sha256": "04d85ede202c690d72366982724dd90a6be7fb8b1e5e9c874dd5a7c964e0f448",
       "notes": "Pila grande de cartón aplastado en la calle, escena densa."
     },
     {
@@ -98,6 +104,7 @@
       "height": 1920,
       "size_bytes": 207775,
       "sha256": "4da50ef486cd4aad86e26e218268ac8ba19b2be3405f980c6aed29662bc0b8f6",
+      "content_sha256": "adb7722a9a5e4493f5948d5c0430cd4b6f620e702e676098dccab32cee3bd06d",
       "notes": "Caja de cartón abierta con libros adentro, ocupa casi todo el cuadro."
     },
     {
@@ -112,6 +119,7 @@
       "height": 853,
       "size_bytes": 172277,
       "sha256": "8963f7e6f4290c002ece50a1ccd78fccf4bfce4348a7604e805d386496318edc",
+      "content_sha256": "7dcd22bd7ee2d8e660cf6f51ea1df14043bf7e60bbd4275c3672935f1b200f14",
       "notes": "Caja de cereal con marca y colores, junto a un bowl con comida."
     },
     {
@@ -126,6 +134,7 @@
       "height": 1920,
       "size_bytes": 189264,
       "sha256": "8404e8423bef9cdd4a8a4f35156f6b2f6317f1cab7bca3cf9a7ec99a9fc0e0c3",
+      "content_sha256": "6fa9af855e043dda9b409cac92961771dd83cd93aa34b4e2766830ec8bc4423c",
       "notes": "Mano agarrando una botella de vidrio entre otras en un cajón."
     },
     {
@@ -140,6 +149,7 @@
       "height": 1920,
       "size_bytes": 329849,
       "sha256": "7a090d523ae3aab3022db28599f07a5c765c9a5bd07106bd20b42340537a7724",
+      "content_sha256": "cf936b0d69caec6fcc22b75cc52147f6bd96d51ba73bcf477f901ec205e3eaa8",
       "notes": "Primer plano de botellas de vidrio verde con etiqueta, amontonadas."
     },
     {
@@ -154,6 +164,7 @@
       "height": 853,
       "size_bytes": 102715,
       "sha256": "152d32996373988891b10bf2f72ad6d396960ea1325adc0df5d255db51530f6f",
+      "content_sha256": "d50673c0bbe3208ae814d8c374d911b0488e3cdf0c20751205c76817441c1ad8",
       "notes": "Frasco de vidrio vacío y transparente sobre fondo azul: reflejos."
     },
     {
@@ -168,6 +179,7 @@
       "height": 1920,
       "size_bytes": 165154,
       "sha256": "28e208d610e93457dae99ca9a8b3c3af3b245848a98acca2a4444a33f8cf518b",
+      "content_sha256": "e9c51b7181aa174491c94da83c0ce1c16afe22f31fab176c4136793a7bf0c3c5",
       "notes": "Botellas de vidrio oscuro de gaseosa, iluminación baja y fondo negro."
     },
     {
@@ -182,6 +194,7 @@
       "height": 1920,
       "size_bytes": 151174,
       "sha256": "0024ee1e6a332aeb97af87cdcaa3a58f0c778722fd589374c9550f309346416b",
+      "content_sha256": "a19a16dad0ff7b6cae0ab157cfcf09536c34fd7c6eda208e98f5aaf1823e0cb1",
       "notes": "Mano con una lata aplastada sobre un cajón con latas."
     },
     {
@@ -196,6 +209,7 @@
       "height": 1707,
       "size_bytes": 679863,
       "sha256": "67f8c08b7e12b60878d976f14fa7069bcc5823bcff77154b0ad1843f4aae0628",
+      "content_sha256": "405483fa9ff09340c02aacb4eb08f9949ac01c258ffe3886652b66d0998b2d27",
       "notes": "Latas aplastadas amontonadas, con marcas a la vista, escena densa."
     },
     {
@@ -210,6 +224,7 @@
       "height": 1666,
       "size_bytes": 815406,
       "sha256": "0083342dce5c426de4230b662ceafb5afc8233c6c2bc94bfe555b02d01ff39e7",
+      "content_sha256": "fcad2f48c3ec218efcfca9a06f93d5b524048f19911f1548f111349bf92f4f94",
       "notes": "Lata sana en la mano, con marca."
     },
     {
@@ -224,6 +239,7 @@
       "height": 1924,
       "size_bytes": 111252,
       "sha256": "087a30c2e5981bc92857a89ba1c22138ca1cd7cecf70bbf6a15f9afbbde8cd7c",
+      "content_sha256": "eaa47f2a1fd5fa3ddb1b66f3707a112ba5576a09e5a127603d61d75e33a60416",
       "notes": "Lata aplastada sobre fondo blanco: objeto deformado."
     },
     {
@@ -238,6 +254,7 @@
       "height": 853,
       "size_bytes": 233238,
       "sha256": "50b23ccdf5a8dd7fe8f75507f80faef2ee31ee1e4f56e7293959f8f478a6d3a3",
+      "content_sha256": "7e36f519019560a33120846bda73047d38b24898af9b26c39cfec46cfab849ad",
       "notes": "Papeles arrugados dentro de un cesto, vista cenital."
     },
     {
@@ -252,6 +269,7 @@
       "height": 1920,
       "size_bytes": 64581,
       "sha256": "c1eb909a319b5bacb1f20cb784ce1759d38b2754ac5d1e5f3705dcda876d6447",
+      "content_sha256": "77d511b005dc0e46bb6ceda8bf1da2787b10c02bc9e4aebabfa269ddc8431049",
       "notes": "Mano rompiendo papel sobre una mesa blanca."
     },
     {
@@ -266,6 +284,7 @@
       "height": 853,
       "size_bytes": 129254,
       "sha256": "1c955d5d6e5ace37069e3f8f7fe7a31c6dd8bb46f45505f2abb61e6874ab60e2",
+      "content_sha256": "9fb5ba4446bfae44ec7ffef2a736e37e4a8884bbd6ccb6d6e76f2a007cd8895f",
       "notes": "Bollo de papel solo sobre el piso, fondo liso. Caso fácil."
     },
     {
@@ -280,6 +299,7 @@
       "height": 1600,
       "size_bytes": 264276,
       "sha256": "ef227aeb1239c815c2be33ecdec5422cb2f9baa8950397fc3714d4291ad9180f",
+      "content_sha256": "1d344e742ae3810c2df61dd0b04b12f8c46c4fb7ecfce268b73e585db0739571",
       "notes": "Diario en la mano: mano en cuadro y texto impreso."
     },
     {
@@ -294,6 +314,7 @@
       "height": 1920,
       "size_bytes": 681656,
       "sha256": "d1f22c83a9f6689fefecbedc1a9132138d40b61273d3ce97bbf11122cf9615df",
+      "content_sha256": "967175bffb59b9ab1e96871a565a1b476e5ef2eec458964e4107054389c4dcac",
       "notes": "Botella de plástico vacía sobre tierra y pasto, al aire libre."
     },
     {
@@ -308,6 +329,7 @@
       "height": 853,
       "size_bytes": 52374,
       "sha256": "e7b335a4dc931a1a2d8501c3a356046dc2c886c8413fedec52ac3e3673660601",
+      "content_sha256": "604e822f0b66b532ad5704ef8f51410776ed32ecb394d92145b4e16bcf61ec63",
       "notes": "Botella de plástico aplastada sobre fondo amarillo liso."
     },
     {
@@ -322,6 +344,7 @@
       "height": 1920,
       "size_bytes": 130306,
       "sha256": "0f682f7d6712ba1dc861d7c25c69665f93369d998d15a409233f4f039911d0c0",
+      "content_sha256": "2a4c221dc5c040477f15fdbc25fe76fff99eab04c555cf006bca7fb0235284f0",
       "notes": "Botella de agua transparente sola, fondo azul liso."
     },
     {
@@ -336,6 +359,7 @@
       "height": 1220,
       "size_bytes": 238260,
       "sha256": "c5f8f0e7f05ce049d26a850bde56b6b5dc20ecbba4da9f333788a646057d3e86",
+      "content_sha256": "40a51ae5a7091867c0b2c2def56165ea941c68cdf9b32e42fb1b5fdd9dad931c",
       "notes": "Plástico blando arrugado (film/bolsa negra) que llena el cuadro, sin forma fija."
     }
   ]
