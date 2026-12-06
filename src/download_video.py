@@ -70,13 +70,24 @@ def http_download(url: str, target: Path) -> None:
         shutil.copyfileobj(response, out)
 
 
+def matches_file_hash(path: Path, entry: Mapping[str, Any]) -> bool:
+    return sha256(path) == entry["sha256"]
+
+
 def ensure(
-    video: Mapping[str, Any], dest: Path, verify_only: bool, downloader: Callable[[str, Path], None] = http_download
+    video: Mapping[str, Any],
+    dest: Path,
+    verify_only: bool,
+    downloader: Callable[[str, Path], None] = http_download,
+    matches: Callable[[Path, Mapping[str, Any]], bool] = matches_file_hash,
 ) -> str | None:
-    """Deja el video en `dest` y verifica su hash. Devuelve un mensaje de error, o None si está bien."""
+    """Deja el archivo en `dest` y lo verifica con `matches` (por defecto, el SHA-256 del archivo entero).
+
+    Devuelve un mensaje de error, o None si está bien.
+    """
     target = dest / video["file"]
     if target.is_file():
-        if sha256(target) == video["sha256"]:
+        if matches(target, video):
             return None
         if verify_only or not video.get("url"):
             return f"{video['id']}: el SHA-256 de {target} no coincide con el manifiesto"
@@ -91,8 +102,8 @@ def ensure(
         partial = Path(tmp) / video["file"]
         print(f"{video['id']}: bajando {video['url']} ...")
         downloader(video["url"], partial)
-        got = sha256(partial)
-        if got != video["sha256"]:
+        if not matches(partial, video):
+            got = sha256(partial)
             return f"{video['id']}: el SHA-256 de la descarga ({got[:12]}…) no coincide con el manifiesto"
         partial.replace(target)
     return None

@@ -6,6 +6,12 @@ el manifiesto guarda de dónde sale cada una, su autor, su licencia, la clase es
 deja en `data/external/`. Las fotos propias del grupo no tienen `url`: se copian a mano desde la carpeta que indica
 su campo `source` y el script solo las verifica.
 
+Cada imagen se verifica primero por el SHA-256 del archivo y, si no coincide, por `content_sha256`: el hash del
+JPEG sin los segmentos de metadatos (APPn y COM). Pexels a veces sirve la misma foto con los metadatos en otro
+orden (pasó con `pexels-cardboard-03`): los píxeles no cambian, pero el hash del archivo sí. El hash del contenido
+cubre las tablas de cuantización y Huffman, el encabezado del cuadro y los datos comprimidos, así que no depende
+del decodificador instalado y cualquier cambio en la imagen lo rompe.
+
 Uso (desde la raíz del repo):
 
     python src/download_external_images.py                 # baja las que falten y verifica todas
@@ -16,17 +22,52 @@ Códigos de salida: 0 todo bien, 1 falta alguna imagen o no coincide su hash.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
 from typing import Any
 
-from download_video import REPO_ROOT, ensure
+from download_video import REPO_ROOT, ensure, sha256
 from utils.log_run import CLASSES
 
 MANIFEST = REPO_ROOT / "data" / "external_images.json"
 DEST = REPO_ROOT / "data" / "external"
 REQUIRED_KEYS = {"id", "file", "expected_class", "author", "license", "sha256"}
+
+
+def jpeg_content_sha256(path: Path) -> str | None:
+    """SHA-256 del JPEG sin los segmentos APPn (EXIF, XMP, IPTC, ICC) ni COM. None si no es un JPEG válido."""
+    data = path.read_bytes()
+    if data[:2] != b"\xff\xd8":
+        return None
+    digest = hashlib.sha256(data[:2])
+    pos = 2
+    while pos + 4 <= len(data):
+        if data[pos] != 0xFF:
+            return None
+        marker = data[pos + 1]
+        if marker == 0xFF:  # relleno entre segmentos
+            pos += 1
+            continue
+        length = int.from_bytes(data[pos + 2:pos + 4], "big")
+        end = pos + 2 + length
+        if length < 2 or end > len(data):
+            return None
+        if marker == 0xDA:  # SOS: desde acá van los datos comprimidos hasta el final
+            digest.update(data[pos:])
+            return digest.hexdigest()
+        if not (0xE0 <= marker <= 0xEF or marker == 0xFE):
+            digest.update(data[pos:end])
+        pos = end
+    return None
+
+
+def matches_image(path: Path, image: dict[str, Any]) -> bool:
+    if sha256(path) == image["sha256"]:
+        return True
+    expected = image.get("content_sha256")
+    return expected is not None and jpeg_content_sha256(path) == expected
 
 
 def load_manifest(path: Path = MANIFEST) -> list[dict[str, Any]]:
@@ -63,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError) as exc:
         print(f"Manifiesto inválido: {exc}", file=sys.stderr)
         return 1
-    errors = [e for image in images if (e := ensure(image, args.dest, args.verify_only))]
+    errors = [e for image in images if (e := ensure(image, args.dest, args.verify_only, matches=matches_image))]
     for error in errors:
         print(error, file=sys.stderr)
     if not errors:

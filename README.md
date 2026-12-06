@@ -313,7 +313,7 @@ python src/compare_det_seg.py report                                            
 
 ### 14. Imágenes externas al dataset (T4.1)
 
-[`data/external_images.json`](data/external_images.json) lista 24 fotos de Pexels (cuatro por clase) con su URL, autor, licencia, SHA-256, clase esperada y qué condición prueba cada una. Se bajan a `data/external/` (no versionado) y se pasan por el detector y el segmentador:
+[`data/external_images.json`](data/external_images.json) lista 24 fotos de Pexels (cuatro por clase) con su URL, autor, licencia, SHA-256 (del archivo y del contenido sin metadatos), clase esperada y qué condición prueba cada una. Se bajan a `data/external/` (no versionado) y se pasan por el detector y el segmentador:
 
 ```bash
 python src/download_external_images.py               # baja y verifica las imágenes
