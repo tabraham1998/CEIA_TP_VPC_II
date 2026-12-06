@@ -215,7 +215,20 @@ def to_detections(result) -> list[Detection]:
 
         masks = [cv2.resize(m, (w, h)) > 0.5 for m in result.masks.data.cpu().numpy()]
     return [Detection(xyxyn[i], int(cls[i]), float(conf[i]), masks[i] if masks else None) for i in range(len(cls))]
-
+    
+def add_sam_masks(
+    frame: np.ndarray, detections: Sequence[Detection], sam_model, device: str | None = None, imgsz: int = 1024
+) -> None:
+    """Completa cada detección con una máscara SAM usando su caja como prompt."""
+    prompted = [d for d in detections if d.box is not None]
+    if not prompted:
+        return
+    height, width = frame.shape[:2]
+    boxes = [(d.box * [width, height, width, height]).tolist() for d in prompted]
+    result = sam_model.predict(source=frame, bboxes=boxes, device=device, imgsz=imgsz, verbose=False)[0]
+    masks = getattr(result, "masks", None)
+    if masks is None:
+        return
 
 def draw_panel(out: np.ndarray, lines: list[str], scale: float) -> np.ndarray:
     """Dibuja `lines` en un recuadro semitransparente abajo a la izquierda."""
