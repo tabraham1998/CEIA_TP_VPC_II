@@ -1,4 +1,42 @@
-% Conclusiones (al menos 5, respaldadas por métricas) y limitaciones. Se completa en T5.4 (#27).
+% Conclusiones (al menos 5, respaldadas por métricas) y limitaciones (T5.4, #27).
+% Las cifras son macros de generated/datos.tex.
 \section{Conclusiones}
 \label{sec:conclusiones}
-\pendiente{conclusiones y limitaciones (máscaras automáticas, origen del dataset, cambio de dominio), T5.4 (\#27).}
+
+\begin{enumerate}
+  \item \textbf{Un detector chico alcanza para tiempo real.} \texttt{yolo11s} a la resolución nativa obtiene un
+        mAP50-95 de \BaseMapTest{} en test con \LatYolo{}~ms por imagen (\FpsYolo{} FPS), suficiente para una
+        cinta transportadora.
+  \item \textbf{El límite está en los datos, no en la arquitectura.} RT-DETR-L sube el mAP50-95 a \RtMapTest{},
+        pero es unas \LatRazonRt{} veces más lento y comete los mismos errores: el \RtNoDetectadasPct{} de sus
+        fallos también son objetos sin detectar, con recall bajo en objetos chicos y escenas densas.
+  \item \textbf{Los errores son objetos no vistos en escenas densas, no desbalance.} El \ErrNoDetectadasPct{}
+        de los fallos del baseline son objetos sin detectar, y el recall cae de \ErrRecallPocos{} en imágenes
+        con pocos objetos a \ErrRecallDensas{} en las más densas. En consecuencia, sobremuestrear clases raras
+        (\RfsMapTest{}) o aumentar la escala y el \emph{mixup} (\AugMapTest{}) no mejoran a RT-DETR-L
+        (\RtMapTest{}).
+  \item \textbf{Más resolución no ayuda.} Entrenar a 640~px da \ResMapTest{} contra \BaseMapTest{} a 416~px y
+        duplica la latencia (\LatSeis{} contra \LatCuatro{}~ms), porque las imágenes ya son de
+        $416\times416$.
+  \item \textbf{SAM permite segmentar sin anotar máscaras.} Con máscaras generadas desde las cajas,
+        \texttt{yolo11s-seg} alcanza un mAP50-95 de máscara de \CompMascaraMapTest{} y no pierde detección
+        (\CompSegMapTest{} de caja contra \CompDetMapTest{}), con un \LatCompExtraPct{} más de latencia
+        (\LatCompSeg{} contra \LatCompDet{}~ms).
+  \item \textbf{El cambio de dominio es el principal riesgo para un uso real.} En \ExtImagenes{} fotos externas,
+        la clase principal se acierta en \ExtAciertosDet{} con el detector y \ExtAciertosSeg{} con el
+        segmentador; los fallos se concentran en fondos cargados, manos en cuadro y plástico transparente.
+\end{enumerate}
+
+\textbf{Limitaciones.} Las máscaras son pseudoetiquetas: en la revisión manual, el \RevMalasPct{} eran malas y
+el \RevParcialesPct{} parciales, y el mAP de máscara mide el acuerdo con SAM, no con anotaciones manuales. El
+dataset viene de internet, con fotos mayormente limpias y etiquetas ruidosas, como \ErrCajasImagen{} cajas que
+cubren casi toda la imagen, lo que explica parte de los fallos fuera de dominio. Cada configuración se
+entrenó con una sola semilla, así que las diferencias menores a un punto de mAP no se distinguen del ruido, y
+las latencias se midieron en una computadora personal con GPU integrada, por lo que sirven para comparar
+modelos, no como valores absolutos.
+
+\textbf{Trabajo futuro.} El paso con más impacto sería sumar imágenes del dominio de uso, como las de una
+planta real~\cite{bashkirova2022zerowaste}, y anotar a mano un subconjunto de máscaras para medir la calidad
+de la segmentación sin depender de SAM. También convendría repetir las corridas con varias semillas y
+anotar los cuadros de un video para medir con métricas el sistema completo con seguimiento entre cuadros,
+que la demo solo muestra de forma cualitativa.

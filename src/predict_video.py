@@ -13,7 +13,11 @@ Por cada cuadro:
 3. Sigue los objetos entre cuadros para que las etiquetas no parpadeen: cada objeto conserva una caja suavizada
    y la clase que más votos (confianza acumulada) juntó, se muestra recién después de `--min-hits` cuadros y se
    mantiene `--hold` cuadros aunque el modelo deje de verlo. Con `--no-track` se dibuja la salida cruda.
-4. Dibuja las cajas (y las máscaras, si el modelo segmenta) y los FPS de inferencia en pantalla.
+4. Dibuja en pantalla los FPS de inferencia y las detecciones: con un modelo de detección, las cajas; con uno de
+   segmentación, solo las máscaras y su clase (la caja se usa por dentro para seguir el objeto y ubicar la etiqueta).
+5. Muestra un panel con 3 métricas del modelo: mAP50-95 de caja y de máscara en el test (leídas de
+   `results/E3/comparacion-a.json`, T3.5, no escritas a mano) y los FPS medidos en este mismo video. Con
+   `--no-metrics` no se dibuja. Si el modelo no es `yolo11s` ni `yolo11s-seg`, pasá `--metrics-model`.
 
 `--speed` cambia la velocidad del video de salida (0,75 = un 25 % más lento) para que se lean las etiquetas, y
 `--margin` deja un borde alrededor del video para que no se vea tan encima.
@@ -49,6 +53,27 @@ CLASS_COLORS = {
     "PLASTIC": (60, 60, 220),
 }
 DEFAULT_COLOR = (0, 200, 255)
+METRICS_JSON = REPO_ROOT / "results" / "E3" / "comparacion-a.json"
+METRICS_MODELS = ("yolo11s", "yolo11s-seg")
+
+
+def load_metrics(model_key: str, path: Path = METRICS_JSON) -> dict[str, float | None]:
+    """mAP50-95 de caja y de máscara en test del modelo `model_key`, desde el JSON de la comparación A (T3.5)."""
+    models = json.loads(path.read_text(encoding="utf-8"))["metrics"]["models"]
+    if model_key not in models:
+        raise KeyError(f"{model_key!r} no está en {path.name} (modelos: {', '.join(models)})")
+    test = models[model_key]["test"]
+    mask = test.get("mask")
+    return {"box": test["map50_95"], "mask": mask["map50_95"] if mask else None}
+
+
+def metric_lines(metrics: dict[str, float | None] | None, fps: float, fps_label: str = "FPS en este video") -> list[str]:
+    """Las 3 líneas del panel. En un modelo de detección la máscara figura como «n/a» (la fuente de OpenCV no
+    dibuja «—»), para que los paneles de los dos modelos tengan la misma forma."""
+    if metrics is None:
+        return []
+    mask = "n/a" if metrics["mask"] is None else f"{metrics['mask']:.3f}"
+    return [f"mAP50-95 caja (test): {metrics['box']:.3f}", f"mAP50-95 mascara (test): {mask}", f"{fps_label}: {fps:.0f}"]
 
 
 @dataclass
@@ -192,27 +217,28 @@ def to_detections(result) -> list[Detection]:
     return [Detection(xyxyn[i], int(cls[i]), float(conf[i]), masks[i] if masks else None) for i in range(len(cls))]
 
 
-def add_sam_masks(
-    frame: np.ndarray, detections: Sequence[Detection], sam_model, device: str | None = None, imgsz: int = 1024
-) -> None:
-    """Completa cada detección con una máscara SAM usando su caja como prompt."""
-    prompted = [d for d in detections if d.box is not None]
-    if not prompted:
-        return
-    height, width = frame.shape[:2]
-    boxes = [(d.box * [width, height, width, height]).tolist() for d in prompted]
-    result = sam_model.predict(source=frame, bboxes=boxes, device=device, imgsz=imgsz, verbose=False)[0]
-    masks = getattr(result, "masks", None)
-    if masks is None:
-        return
+def draw_panel(out: np.ndarray, lines: list[str], scale: float) -> np.ndarray:
+    """Dibuja `lines` en un recuadro semitransparente abajo a la izquierda."""
     import cv2
 
-    data = masks.data.cpu().numpy()
-    for detection, mask in zip(prompted, data):
-        detection.mask = cv2.resize(mask, (width, height), interpolation=cv2.INTER_NEAREST) > 0.5
+    if not lines:
+        return out
+    h = out.shape[0]
+    font, size, line_thick = cv2.FONT_HERSHEY_SIMPLEX, 0.7 * scale, max(1, int(2 * scale))
+    sizes = [cv2.getTextSize(t, font, size, line_thick)[0] for t in lines]
+    row = max(t[1] for t in sizes) + 14
+    box_w, box_h = max(t[0] for t in sizes) + 28, row * len(lines) + 12
+    x0, y0 = 10, h - 10 - box_h
+    panel = out.copy()
+    cv2.rectangle(panel, (x0, y0), (x0 + box_w, y0 + box_h), (0, 0, 0), -1)
+    out = cv2.addWeighted(panel, 0.65, out, 0.35, 0)
+    for i, text in enumerate(lines):
+        cv2.putText(out, text, (x0 + 14, y0 + 6 + row * (i + 1) - 8), font, size, (255, 255, 255), line_thick)
+    return out
 
 
-def draw(frame: np.ndarray, items, names: dict[int, str], fps: float, model_label: str) -> np.ndarray:
+def draw(frame: np.ndarray, items, names: dict[int, str], fps: float, model_label: str,
+         segmentation: bool = False, metrics: dict[str, float | None] | None = None) -> np.ndarray:
     import cv2
 
     h, w = frame.shape[:2]
@@ -222,12 +248,19 @@ def draw(frame: np.ndarray, items, names: dict[int, str], fps: float, model_labe
     for item in items:
         name = names[item.cls]
         color = CLASS_COLORS.get(name, DEFAULT_COLOR)
-        if item.mask is not None:
+        if segmentation:
+            # En modelos de segmentación se dibuja únicamente la máscara y su clase.
+            # La caja se conserva internamente para el seguimiento y para ubicar la etiqueta.
+            if item.mask is None:
+                continue
             overlay = out.copy()
             overlay[item.mask] = color
             out = cv2.addWeighted(overlay, 0.35, out, 0.65, 0)
-        x1, y1, x2, y2 = (item.box * [w, h, w, h]).astype(int)
-        cv2.rectangle(out, (x1, y1), (x2, y2), color, thick)
+            x1, y1 = (item.box[:2] * [w, h]).astype(int)
+        else:
+            # En modelos de detección se mantiene la visualización original.
+            x1, y1, x2, y2 = (item.box * [w, h, w, h]).astype(int)
+            cv2.rectangle(out, (x1, y1), (x2, y2), color, thick)
         label = f"{name} {item.conf:.2f}"
         (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.9 * scale, thick)
         y_text = max(th + 10, y1)
@@ -238,7 +271,7 @@ def draw(frame: np.ndarray, items, names: dict[int, str], fps: float, model_labe
     (tw, th), _ = cv2.getTextSize(hud, cv2.FONT_HERSHEY_SIMPLEX, 0.9 * scale, thick)
     cv2.rectangle(out, (10, 10), (30 + tw, 30 + th), (0, 0, 0), -1)
     cv2.putText(out, hud, (20, 20 + th), cv2.FONT_HERSHEY_SIMPLEX, 0.9 * scale, (0, 255, 255), thick)
-    return out
+    return draw_panel(out, metric_lines(metrics, fps), scale)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -264,6 +297,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min-hits", type=int, default=3, help="cuadros seguidos antes de mostrar un objeto")
     parser.add_argument("--hold", type=int, default=8, help="cuadros que se mantiene un objeto perdido")
     parser.add_argument("--device", help="dispositivo de Ultralytics (por defecto el que elija)")
+    parser.add_argument("--no-metrics", action="store_true", help="no dibujar el panel de métricas")
+    parser.add_argument("--metrics-model", choices=METRICS_MODELS,
+                        help="de qué modelo de results/E3/comparacion-a.json salen las métricas (por defecto, según la tarea)")
     parser.add_argument("--label", help="nombre del modelo en pantalla (por defecto, el de la corrida o el archivo)")
     args = parser.parse_args(argv)
 
@@ -300,6 +336,15 @@ def main(argv: list[str] | None = None) -> int:
     if not writer.isOpened():
         writer = cv2.VideoWriter(str(out_path), cv2.VideoWriter_fourcc(*"mp4v"), src_fps * args.speed, (out_w, out_h))
 
+    metrics = None
+    if not args.no_metrics:
+        key = args.metrics_model or ("yolo11s-seg" if model.task == "segment" else "yolo11s")
+        try:
+            metrics = load_metrics(key)
+        except (OSError, KeyError, ValueError) as exc:
+            print(f"No pude leer las métricas ({exc}). Usá --no-metrics para omitir el panel.", file=sys.stderr)
+            return 1
+
     tracker = None if args.no_track else Tracker(min_hits=args.min_hits, hold=args.hold)
     times: list[float] = []
     dropped = 0
@@ -317,7 +362,8 @@ def main(argv: list[str] | None = None) -> int:
         dropped += len(detections) - len(kept)
         items = kept if tracker is None else tracker.update(kept)
         recent = times[-30:]  # promedio móvil: el valor de un solo cuadro salta mucho
-        annotated = draw(frame, items, model.names, len(recent) / sum(recent), model_label)
+        annotated = draw(frame, items, model.names, len(recent) / sum(recent), model_label,
+                          segmentation=(model.task == "segment"), metrics=metrics)
         writer.write(with_margin(annotated, out_w, out_h, args.margin))
     cap.release()
     writer.release()

@@ -36,7 +36,7 @@ cajas que cubren más del 90\,\% de la imagen, a veces junto a las cajas de los 
 \subsection{Desbalance y resolución}
 \label{sec:desbalance}
 
-Ninguna de las dos estrategias contra el desbalance mejora a RT-DETR-L (Tabla~\ref{tab:deteccion}): el
+Ninguno de los dos cambios mejora a RT-DETR-L (Tabla~\ref{tab:deteccion}): el
 mAP50-95 en test pasa de \RtMapTest{} a \RfsMapTest{} con sobremuestreo y a \AugMapTest{} con más escala y
 \emph{mixup}. El sobremuestreo sube algunas clases y baja otras, entre ellas CARDBOARD, una de las que buscaba
 ayudar. Con una sola semilla por corrida, diferencias de menos de un punto no se distinguen del ruido, así que

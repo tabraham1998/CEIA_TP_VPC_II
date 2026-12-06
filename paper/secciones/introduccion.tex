@@ -1,4 +1,40 @@
-% Introducción con el caso real de T5.1. Se completa en T5.4 (#27).
+% Introducción con el caso real de T5.1 (T5.4, #27). Las cifras son macros de generated/datos.tex.
 \section{Introducción}
 \label{sec:introduccion}
-\pendiente{introducción con el caso real \cite{ampone2024rds} y el estado del arte, T5.4 (\#27).}
+
+La separación de residuos reciclables sigue siendo, en gran parte, una tarea manual: operarios que retiran
+objetos de una cinta transportadora, con un ritmo limitado y una calidad que depende del cansancio. La visión
+por computadora ya se usa para automatizarla a escala industrial. En mayo de 2024, el centro de reciclaje de
+Pitt County (Carolina del Norte, Estados Unidos), operado por RDS, instaló un sistema de AMP Robotics que
+clasifica con IA unas 10.000 toneladas anuales de reciclaje mezclado~\cite{ampone2024rds}. Los brazos
+robóticos guiados por visión de la misma empresa alcanzan unos 80 objetos por minuto, cerca del doble que un
+operario~\cite{recyco2021amp}, y otras soluciones usan cámaras con IA para caracterizar el flujo de residuos
+antes de decidir qué separar~\cite{greyparrot2024waste}. En todos los casos, el núcleo es el mismo: detectar
+cada residuo, decidir su material y hacerlo en tiempo real.
+
+La investigación siguió un camino parecido. Los primeros trabajos clasificaban una imagen con un solo objeto,
+como TrashNet~\cite{yang2016trashnet}; las revisiones de IA aplicada a la gestión de residuos muestran el paso
+a modelos que localizan varios objetos por imagen~\cite{abdallah2020ai}. Los detectores de una sola etapa como
+YOLO~\cite{redmon2016yolo} hacen posible el tiempo real, y los basados en \emph{transformers} como
+RT-DETR~\cite{zhao2024rtdetr} compiten hoy en esa misma franja de velocidad. Para guiar un brazo robótico
+interesa además la forma del objeto, no solo su caja, pero las máscaras son caras de anotar: datasets como
+ZeroWaste~\cite{bashkirova2022zerowaste} las tienen para escenas reales de una planta, mientras que la mayoría
+de los datasets públicos solo traen cajas. Modelos de segmentación generales como
+SAM~\cite{kirillov2023sam} abren la posibilidad de generar esas máscaras a partir de las cajas.
+
+Este trabajo estudia ese problema con un dataset público de \NumImagenes{} imágenes y \NumClases{} clases de
+residuos~\cite{roboflow2022garbage}. Sus aportes son:
+\begin{itemize}
+  \item una partición propia sin casi duplicados entre entrenamiento y evaluación, estratificada por clase;
+  \item un baseline de detección con YOLO11 y su comparación con RT-DETR-L en precisión y latencia, medida en
+        la misma máquina (comparación~B);
+  \item un análisis de errores que separa el efecto de la clase del efecto del tamaño y la densidad de los
+        objetos;
+  \item un modelo de segmentación entrenado con máscaras generadas por SAM a partir de las cajas, y su
+        comparación con el detector (comparación~A);
+  \item una prueba con imágenes externas al dataset y una demo en video que muestran los límites del sistema
+        fuera de su dominio.
+\end{itemize}
+La Sección~\ref{sec:metodologia} describe los datos, los modelos y el protocolo de evaluación; la
+Sección~\ref{sec:resultados}, los resultados, y la Sección~\ref{sec:conclusiones}, las conclusiones y las
+limitaciones.

@@ -27,3 +27,4 @@ ipykernel==7.4.0
 # Calidad (check `calidad` del CI y `make check`)
 ruff==0.17.5
 pytest==9.2.0
+imageio-ffmpeg==0.8.2  # ffmpeg para src/build_demo_video.py si no está instalado en el sistema

@@ -73,3 +73,30 @@ def test_with_margin_keeps_size_and_centers_frame():
     assert (out[0, 0] == 30).all()  # borde
     assert (out[50, 100] == 255).all()  # centro: el video
     assert pv.with_margin(frame, 100, 50, margin=0).shape == (50, 100, 3)
+
+
+def test_load_metrics_reads_comparison_json(tmp_path):
+    import json
+
+    test = {"map50_95": 0.5, "mask": {"map50_95": 0.4}}
+    path = tmp_path / "c.json"
+    path.write_text(json.dumps({"metrics": {"models": {"yolo11s": {"test": {"map50_95": 0.46}},
+                                                        "yolo11s-seg": {"test": test}}}}), encoding="utf-8")
+    assert pv.load_metrics("yolo11s", path) == {"box": 0.46, "mask": None}
+    assert pv.load_metrics("yolo11s-seg", path) == {"box": 0.5, "mask": 0.4}
+    try:
+        pv.load_metrics("otro", path)
+    except KeyError:
+        pass
+    else:
+        raise AssertionError("debía fallar con un modelo desconocido")
+
+
+def test_metric_lines_has_three_rows_and_na_for_detection():
+    lines = pv.metric_lines({"box": 0.462, "mask": None}, 48.4)
+    assert lines == ["mAP50-95 caja (test): 0.462", "mAP50-95 mascara (test): n/a", "FPS en este video: 48"]
+    assert pv.metric_lines(None, 10.0) == []
+
+
+def test_real_comparison_json_has_the_metrics():
+    assert pv.load_metrics("yolo11s-seg")["mask"] is not None

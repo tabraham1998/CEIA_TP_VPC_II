@@ -286,6 +286,17 @@ python src/compare_demo.py compose --clips runs/video/demo-yolo11s.mp4 runs/vide
 
 `--sam sam_b` (o `sam_l`) usa las cajas detectadas como prompts de SAM; los pesos se pueden indicar con `--sam-weights` y la resolución con `--sam-imgsz`. La tabla se genera exclusivamente desde los cuatro JSON de resultados y queda en [`docs/figuras/comparacion-demo.md`](docs/figuras/comparacion-demo.md). El video compuesto se escribe en `runs/video/comparacion-demo.mp4`, fuera de Git. El video comparativo y las salidas están en esta [carpeta de Drive](https://drive.google.com/drive/u/0/folders/1v3W1oIjRl6Oc9QUPa0z2hJAQ2UohscwG).
 
+`predict_video.py` unifica el estilo de la demo: con un modelo de detección dibuja la caja y la clase; con uno de segmentación, solo la máscara y la clase. Abajo a la izquierda muestra un panel con el mAP50-95 de caja y de máscara en test (de `results/E3/comparacion-a.json`, T3.5) y los FPS medidos en ese video; `--no-metrics` lo quita y `--metrics-model` elige de qué modelo salen las cifras.
+
+**Edición de la demo (T4.7).** `src/build_demo_video.py` monta la demo con el formato de la demo original (diapositiva con título, `Yolo11s` y `Yolo11s + sam-b` lado a lado y el panel de métricas). Las escenas 2 a 4 salen de los `.mp4` anotados (`<escena>-yolo11s.mp4` y `<escena>-yolo11s-seg.mp4`); la escena 2 es el video real propio. La escena 1 (objetos generados por IA) no tiene video fuente en el repo y se recorta de la demo original (`--tomas`); la música (`--audio`) no se versiona.
+
+```bash
+python src/predict_video.py --video propio-repasador-20261123 --weights <yolo11s.pt> --label yolo11s --metrics-model yolo11s --out work/propio-repasador-20261123-yolo11s.mp4
+python src/predict_video.py --video propio-repasador-20261123 --weights <yolo11s-seg.pt> --label yolo11s-seg --metrics-model yolo11s-seg --out work/propio-repasador-20261123-yolo11s-seg.mp4
+# lo mismo para las escenas cinta2 y cinta3 (--speed 0.75), y después:
+python src/build_demo_video.py build --work work --tomas <demo-original.mp4> --audio <musica> --out runs/video/demo.mp4
+```
+
 ### 10. Máscaras de segmentación con SAM (T3.1)
 
 El dataset solo trae cajas. Las máscaras para entrenar el modelo de segmentación se generan con SAM-B, usando cada caja como indicación, y se publican en el release [`masks-t3.1`](https://github.com/tabraham1998/CEIA_TP_VPC_II/releases/tag/masks-t3.1) (`sam_b-masks-yolo-seg.zip`, 51 MB). El zip tiene las etiquetas YOLO-seg con la misma estructura que el dataset (`train/`, `valid/` y `test/`, cada una con `labels/`), más `failures.json` y `fallbacks.jsonl` con las imágenes y cajas sin máscara de SAM.

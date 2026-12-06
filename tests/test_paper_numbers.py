@@ -33,7 +33,7 @@ def test_generated_file_is_up_to_date():
 def test_macros_used_in_paper_are_defined():
     paper = Path(__file__).resolve().parents[1] / "paper"
     defined = set(re.findall(r"\\newcommand\{\\(\w+)\}", (paper / "generated" / "datos.tex").read_text(encoding="utf-8")))
-    for name in ("metodologia", "resultados"):
+    for name in ("resumen", "introduccion", "metodologia", "resultados", "conclusiones"):
         text = (paper / "secciones" / f"{name}.tex").read_text(encoding="utf-8")
         used = {m for m in re.findall(r"\\([A-Z][A-Za-z]+)\{\}", text)}
         assert used, f"{name}.tex debería usar las macros de cifras"
