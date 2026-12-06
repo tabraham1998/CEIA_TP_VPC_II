@@ -51,6 +51,13 @@ Total completado: <X>/<Y> story points.
   - **Donde el segmentador gana:** las latas aplastadas en montón, la lata en la mano y los restos de comida sobre el tacho de compost, que el detector tapa con una caja de imagen entera.
 - **Decisión:** el análisis es cualitativo: con 4 imágenes por clase elegidas a mano, los conteos describen la muestra y no estiman una precisión, ni permiten decir que un modelo generaliza mejor que el otro. Lo que sí muestra es que los dos modelos funcionan en fotos parecidas al dataset (un objeto, fondo liso) y fallan con fondos cargados, personas en cuadro y plástico transparente. Para la demo de video (T4.3) se mantiene el filtro de cajas grandes y conviene encuadrar los residuos de cerca, sobre un fondo simple y con poca presencia de manos. El párrafo para el informe está en la sección 7.
 
+### T4.6 · Comparación de modelos sobre `objetos-random.mp4`
+
+- **Hipótesis:** las cuatro alternativas producen velocidades distintas en la misma entrada; SAM-B, que añade segmentación por cada caja detectada, será la más lenta.
+- **Configuración:** video `objetos-random.mp4`, 155 cuadros; `imgsz` 416, `conf` 0,25, filtro de cajas grandes 0,6, seguimiento activado, salida a 0,75x con margen 0,12. Las cuatro corridas se hicieron en Windows sobre CPU con el mismo SHA-256. Registros: [`video-demo-yolo11s`](../../results/E4/video-demo-yolo11s.json), [`video-demo-rtdetr-l`](../../results/E4/video-demo-rtdetr-l.json), [`video-demo-yolo11s-sam_b`](../../results/E4/video-demo-yolo11s-sam_b.json) y [`video-demo-yolo11s-seg`](../../results/E4/video-demo-yolo11s-seg.json).
+- **Resultado:** FPS promedio: `yolo11s` 13,82; RT-DETR-L 2,52; `yolo11s + SAM-B` 0,083; `yolo11s-seg` 9,96. Tabla generada desde los JSON: [`comparacion-demo.md`](../figuras/comparacion-demo.md). Video compuesto: `runs/video/comparacion-demo.mp4` (local, fuera de Git); video comparativo y salidas publicados en la [carpeta de Drive](https://drive.google.com/drive/u/0/folders/1v3W1oIjRl6Oc9QUPa0z2hJAQ2UohscwG).
+- **Decisión:** la comparación se hizo con el clip corto `objetos-random.mp4`, en lugar del video propio indicado originalmente, para poder completar las cuatro corridas en este equipo CPU. Los FPS describen este clip y este hardware; no se extrapolan al video propio ni a otras máquinas.
+
 ## 5. Aspectos relevantes
 
 <decisiones, problemas y desviaciones>

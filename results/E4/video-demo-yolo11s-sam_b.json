@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "run_id": "video-demo-yolo11s-sam_b",
+  "epic": "E4",
+  "kind": "benchmark",
+  "status": "ok",
+  "created_at": "2026-12-01T23:16:59Z",
+  "notes": "T4.6: inferencia sobre objetos-random.mp4; dispositivo autom?tico.",
+  "git": {
+    "commit": "78edfd0fb601bcbe7ff07f0a9ce65bdb07e4c570",
+    "dirty": true
+  },
+  "seed": 42,
+  "split_hash": "sha256:f6772d8dd121b950bafaacc7dbfc488d8fff802a5639bd1c1a27293a5c8e0b1c",
+  "config": null,
+  "model": {
+    "name": "yolo11s-sam-b+sam_b",
+    "task": "segment",
+    "weights_url": null
+  },
+  "hyperparams": null,
+  "metrics": {
+    "latency_ms": 11999.418489031603,
+    "fps": 0.08333737179964824,
+    "frames": 155,
+    "inference_seconds": 1859.9098657998984
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "python": "3.12.10",
+    "device": "cpu",
+    "torch": "2.15.0+cpu"
+  },
+  "extra": {
+    "video": "objetos-random.mp4",
+    "video_sha256": "sha256:27376da92001a04b7225d5387ea0e1de1541a8e7ac4efda2f7e0c62a2a5c873a",
+    "output": "runs\\video\\demo-yolo11s-sam-b.mp4",
+    "imgsz": 416,
+    "conf": 0.25,
+    "max_box_area": 0.6,
+    "sam": "sam_b",
+    "sam_imgsz": 1024,
+    "sam_weights": null,
+    "sam_weights_url": null,
+    "device_arg": null,
+    "source_fps": 30.0,
+    "speed": 0.75
+  }
+}
