@@ -84,6 +84,20 @@ en la misma máquina, la mediana de latencia pasa de \LatCompDet{}~ms (\FpsCompD
 (\FpsCompSeg{} FPS), un \LatCompExtraPct{} más, y los dos siguen en tiempo real. Si la aplicación necesita la
 forma del residuo (por ejemplo, para guiar un brazo robótico), el segmentador la agrega sin perder detección.
 
+\subsection{Demo en video}
+\label{sec:demo}
+
+La demo pasa los modelos por un video cuadro a cuadro, a 416~px. Descarta las cajas que cubren casi todo el
+cuadro, el mismo artefacto de las etiquetas que cubren la imagen entera, y sigue cada objeto entre cuadros para
+que su clase no parpadee: se muestra la que más confianza acumula. Sobre un mismo clip de \VidCuadros{} cuadros
+y en una misma CPU, \texttt{yolo11s} procesa \VidFpsYolo{} cuadros por segundo, \texttt{yolo11s-seg}
+\VidFpsSeg{} y RT-DETR-L \VidFpsRt{}. Correr SAM-B en cada cuadro, con las cajas del detector como
+indicaciones, baja a \VidFpsSam{} FPS (unos \VidSegSamSeg{}~s por cuadro), unas \VidRazonSam{} veces más lento
+que el segmentador: SAM sirve para generar las máscaras de entrenamiento, no para la inferencia, y por eso se
+entrenó \texttt{yolo11s-seg}. Son FPS de un clip corto en CPU, que sirven para comparar los modelos entre sí y
+no como velocidad absoluta. El video no tiene anotaciones, así que la demo muestra el sistema completo solo de
+forma cualitativa.
+
 \subsection{Imágenes externas}
 \label{sec:externas}
 

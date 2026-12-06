@@ -5,6 +5,8 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import paper_numbers  # noqa: E402
@@ -58,3 +60,15 @@ def test_full_image_boxes_counts_images_with_a_large_box_of_the_class():
         rec(("METAL", [0.0, 0.0, 1.0, 1.0])),  # otra clase
     ]
     assert paper_numbers.full_image_boxes(images, "m") == 1
+
+
+def test_check_same_video_rejects_runs_on_other_clip_or_machine():
+    def run(sha="a", frames=155, processor="cpu-x"):
+        return {"extra": {"video_sha256": sha}, "metrics": {"frames": frames},
+                "hardware": {"processor": processor, "device": "cpu"}}
+
+    runs = {k: run() for k in paper_numbers.VIDEO_RUNS}
+    paper_numbers.check_same_video(runs)
+    for change in ({"sha": "b"}, {"frames": 100}, {"processor": "otra"}):
+        with pytest.raises(ValueError, match="no son comparables"):
+            paper_numbers.check_same_video({**runs, "video_sam": run(**change)})
